@@ -2173,8 +2173,14 @@ function getTrainingPlayerPassword(player) {
 }
 
 function validateTrainingLogin(playerId, enteredPassword, appStateObj = null) {
-  const state = appStateObj || getAppState();
-  const player = (state.players || []).find(p => p.id === playerId);
+  const state = appStateObj || (typeof getAppState === 'function' ? getAppState() : null);
+  let player = (state && Array.isArray(state.players) ? state.players : []).find(p => p.id === playerId);
+  if (!player && typeof CLUB_MEMBERS_WBU !== 'undefined' && Array.isArray(CLUB_MEMBERS_WBU)) {
+    player = CLUB_MEMBERS_WBU.find(p => p.id === playerId);
+  }
+  if (!player && window.CLUB_MEMBERS_WBU && Array.isArray(window.CLUB_MEMBERS_WBU)) {
+    player = window.CLUB_MEMBERS_WBU.find(p => p.id === playerId);
+  }
   if (!player) return { success: false, message: "Spieler nicht gefunden." };
 
   const expectedPw = getTrainingPlayerPassword(player);
@@ -2191,10 +2197,17 @@ function validateTrainingLogin(playerId, enteredPassword, appStateObj = null) {
 }
 
 function getLoggedInTrainingPlayer(appStateObj = null) {
-  const state = appStateObj || getAppState();
+  const state = appStateObj || (typeof getAppState === 'function' ? getAppState() : null);
   const savedId = localStorage.getItem('paderbowler_training_logged_in_player');
   if (!savedId) return null;
-  return (state.players || []).find(p => p.id === savedId) || null;
+  let player = (state && Array.isArray(state.players) ? state.players : []).find(p => p.id === savedId);
+  if (!player && typeof CLUB_MEMBERS_WBU !== 'undefined' && Array.isArray(CLUB_MEMBERS_WBU)) {
+    player = CLUB_MEMBERS_WBU.find(p => p.id === savedId);
+  }
+  if (!player && window.CLUB_MEMBERS_WBU && Array.isArray(window.CLUB_MEMBERS_WBU)) {
+    player = window.CLUB_MEMBERS_WBU.find(p => p.id === savedId);
+  }
+  return player || null;
 }
 
 function logoutTrainingPlayer() {

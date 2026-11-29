@@ -11,7 +11,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <!-- Shared Theme Engine & Stats -->
-  <script src="shared-stats.js?v=31"></script>
+  <script src="shared-stats.js?v=32"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -1004,39 +1004,40 @@
 
   <!-- JAVASCRIPT LOGIK FÜR DAS TRAININGS-CENTER -->
   <script>
-    // Bowling Split-Erkennung nach offiziellen USBC & DBU Regeln
-    const isBowlingSplit = (typeof window.isBowlingSplit === 'function') ? window.isBowlingSplit : function(standingPins) {
-      if (!Array.isArray(standingPins)) return false;
-      const pins = standingPins.map(p => Number(p)).filter(p => !isNaN(p) && p >= 1 && p <= 10);
-      if (pins.length < 2 || pins.includes(1)) return false;
-      const adj = {
-        2: [3, 4, 5, 8], 3: [2, 5, 6, 9], 4: [2, 7, 8], 5: [2, 3, 8, 9],
-        6: [3, 9, 10], 7: [4], 8: [2, 4, 5], 9: [3, 5, 6], 10: [6]
-      };
-      const set = new Set(pins);
-      const visited = new Set();
-      let comp = 0;
-      for (let i = 0; i < pins.length; i++) {
-        if (!visited.has(pins[i])) {
-          comp++;
-          if (comp > 1) return true;
-          const q = [pins[i]];
-          visited.add(pins[i]);
-          while (q.length > 0) {
-            const cur = q.shift();
-            const nbrs = adj[cur] || [];
-            for (let j = 0; j < nbrs.length; j++) {
-              if (set.has(nbrs[j]) && !visited.has(nbrs[j])) {
-                visited.add(nbrs[j]);
-                q.push(nbrs[j]);
+    // Bowling Split-Erkennung nach offiziellen USBC & DBU Regeln (Fallback falls nicht in shared-stats.js)
+    if (typeof window.isBowlingSplit !== 'function') {
+      window.isBowlingSplit = function(standingPins) {
+        if (!Array.isArray(standingPins)) return false;
+        const pins = standingPins.map(p => Number(p)).filter(p => !isNaN(p) && p >= 1 && p <= 10);
+        if (pins.length < 2 || pins.includes(1)) return false;
+        const adj = {
+          2: [3, 4, 5, 8], 3: [2, 5, 6, 9], 4: [2, 7, 8], 5: [2, 3, 8, 9],
+          6: [3, 9, 10], 7: [4], 8: [2, 4, 5], 9: [3, 5, 6], 10: [6]
+        };
+        const set = new Set(pins);
+        const visited = new Set();
+        let comp = 0;
+        for (let i = 0; i < pins.length; i++) {
+          if (!visited.has(pins[i])) {
+            comp++;
+            if (comp > 1) return true;
+            const q = [pins[i]];
+            visited.add(pins[i]);
+            while (q.length > 0) {
+              const cur = q.shift();
+              const nbrs = adj[cur] || [];
+              for (let j = 0; j < nbrs.length; j++) {
+                if (set.has(nbrs[j]) && !visited.has(nbrs[j])) {
+                  visited.add(nbrs[j]);
+                  q.push(nbrs[j]);
+                }
               }
             }
           }
         }
-      }
-      return comp > 1;
-    };
-    window.isBowlingSplit = isBowlingSplit;
+        return comp > 1;
+      };
+    }
 
     let appState = null;
     let currentUser = null;
@@ -1055,42 +1056,39 @@
     let standingPinsState = []; // Array von 1..10 Pins die markiert sind
     let currentGameFrames = []; // 10 Frames Daten
 
-    // INIT
-    document.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      appState = getAppState();
-      initLoginDropdown();
-      checkAuthStatus();
-
-      // Echtzeit Cloud-Synchronisation Listener
-      window.addEventListener('paderbowler:cloud-sync', () => {
-        appState = getAppState();
-        initLoginDropdown();
-        if (currentUser) {
-          updateUserHeader();
-          renderPlayerStats();
-          renderClubStats();
-        }
-      });
-    });
-
     function initLoginDropdown() {
       const select = document.getElementById('loginPlayerSelect');
       if (!select) return;
+
+      const currentSelected = select.value;
       select.innerHTML = '<option value="">-- Bitte Spieler wählen --</option>';
 
-      const sortedPlayers = [...(appState.players || [])].sort((a,b) => (a.name || '').localeCompare(b.name || ''));
+      // Robuste Spieler-Ermittlung: App-Zustand oder fester WBU-Kader
+      let playerList = [];
+      if (appState && Array.isArray(appState.players) && appState.players.length > 0) {
+        playerList = appState.players;
+      } else if (typeof CLUB_MEMBERS_WBU !== 'undefined' && Array.isArray(CLUB_MEMBERS_WBU) && CLUB_MEMBERS_WBU.length > 0) {
+        playerList = CLUB_MEMBERS_WBU;
+      } else if (window.CLUB_MEMBERS_WBU && Array.isArray(window.CLUB_MEMBERS_WBU) && window.CLUB_MEMBERS_WBU.length > 0) {
+        playerList = window.CLUB_MEMBERS_WBU;
+      }
+
+      const sortedPlayers = [...playerList].sort((a,b) => (a.name || '').localeCompare(b.name || ''));
       sortedPlayers.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.id;
-        opt.textContent = formatPlayerDisplayName(p);
+        const dispName = (typeof formatPlayerDisplayName === 'function') ? formatPlayerDisplayName(p) : (p.name || p.id);
+        opt.textContent = dispName;
+        if (currentSelected && opt.value === currentSelected) {
+          opt.selected = true;
+        }
         select.appendChild(opt);
       });
     }
 
     function checkAuthStatus() {
       try {
-        currentUser = getLoggedInTrainingPlayer(appState);
+        currentUser = (typeof getLoggedInTrainingPlayer === 'function') ? getLoggedInTrainingPlayer(appState) : null;
         const loginSec = document.getElementById('loginSection');
         const appSec = document.getElementById('trainingAppContent');
 
@@ -1108,6 +1106,44 @@
         console.error("Fehler in checkAuthStatus:", err);
       }
     }
+
+    function initTrainingApp() {
+      try {
+        if (typeof initTheme === 'function') initTheme();
+        if (typeof getAppState === 'function') {
+          appState = getAppState();
+        }
+        if (!appState && window.defaultInitialAppState) {
+          appState = JSON.parse(JSON.stringify(window.defaultInitialAppState));
+        }
+      } catch (err) {
+        console.error("Fehler beim Initialisieren von appState:", err);
+      }
+      initLoginDropdown();
+      checkAuthStatus();
+    }
+
+    // INIT: Sofort ausführen wenn DOM geladen, sonst auf DOMContentLoaded warten
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTrainingApp);
+    } else {
+      initTrainingApp();
+    }
+
+    // Echtzeit Cloud-Synchronisation Listener
+    window.addEventListener('paderbowler:cloud-sync', () => {
+      try {
+        if (typeof getAppState === 'function') {
+          appState = getAppState();
+        }
+      } catch (e) {}
+      initLoginDropdown();
+      if (currentUser) {
+        updateUserHeader();
+        renderPlayerStats();
+        renderClubStats();
+      }
+    });
 
     function handleTrainingLogin() {
       const select = document.getElementById('loginPlayerSelect');
@@ -1139,6 +1175,7 @@
       if (confirm("Möchtest du dich wirklich abmelden / den Spieler wechseln?")) {
         logoutTrainingPlayer();
         currentUser = null;
+        initLoginDropdown();
         checkAuthStatus();
       }
     }

@@ -11,7 +11,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <!-- Shared Theme Engine & Stats -->
-  <script src="shared-stats.js?v=45"></script>
+  <script src="shared-stats.js?v=47"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -905,18 +905,32 @@
 
       </div>
 
-      <!-- Modal Footer: Spiel abschließen / nächstes Spiel -->
+      <!-- Modal Footer: Spiel abschließen / nächstes Spiel (bzw. Speichern bei nachträglicher Bearbeitung) -->
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-3 border-t border-[#A499A7]/50">
-        <button id="btnEditLastFrame" type="button" onclick="editLastRecordedFrame()" class="py-2 px-3 rounded-xl bg-white border-2 border-[#3E8370]/60 text-xs text-[#3E8370] font-black hover:bg-[#3E8370]/10 text-center touch-btn flex items-center justify-center gap-1.5" title="Den zuletzt eingetragenen Frame korrigieren">
-          <span>✏️ Letzten Frame bearbeiten</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnEditLastFrame" type="button" onclick="editLastRecordedFrame()" class="py-2 px-3 rounded-xl bg-white border-2 border-[#3E8370]/60 text-xs text-[#3E8370] font-black hover:bg-[#3E8370]/10 text-center touch-btn flex items-center justify-center gap-1.5" title="Den zuletzt eingetragenen Frame korrigieren">
+            <span>✏️ Letzten Frame bearbeiten</span>
+          </button>
+          <button id="btnResetEditGameFrames" type="button" onclick="resetEditingGameFrames()" class="hidden py-2 px-3 rounded-xl bg-white border-2 border-[#23548F]/60 text-xs text-[#23548F] font-black hover:bg-[#23548F]/10 text-center touch-btn" title="Alle 10 Frames von Frame 1 neu eingeben">
+            <span>Frames neu eintragen</span>
+          </button>
+        </div>
 
-        <div class="flex items-center gap-2 justify-end">
+        <div id="recorderNormalFooterActions" class="flex items-center gap-2 justify-end">
           <button type="button" onclick="saveCurrentGameAndNext()" class="py-2.5 px-4 rounded-xl bg-[#23548F] hover:bg-[#1a4270] text-white font-black text-xs border-2 border-[#23548F] shadow-md touch-btn">
             💾 Spiel speichern &amp; Nächstes
           </button>
           <button type="button" onclick="finishTrainingDayPrompt()" class="py-2.5 px-4 rounded-xl bg-[#E8C543] hover:bg-[#d8b535] text-slate-950 font-black text-xs border-2 border-[#cfae2e] shadow-md touch-btn">
             🏁 Trainingstag abschließen
+          </button>
+        </div>
+
+        <div id="recorderEditSavedFooterActions" class="hidden flex items-center gap-2 justify-end">
+          <button type="button" onclick="cancelEditSavedGame()" class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border-2 border-[#A499A7] shadow-sm touch-btn">
+            Abbrechen
+          </button>
+          <button id="btnSaveEditedSavedGame" type="button" onclick="saveEditedSavedGame()" class="py-2.5 px-5 rounded-xl bg-[#3E8370] hover:bg-[#326a5b] text-white font-black text-xs border-2 border-[#3E8370] shadow-md touch-btn">
+            Speichern
           </button>
         </div>
       </div>
@@ -1117,13 +1131,43 @@
         <!-- Dynamisch befüllt mit allen Spielen und Scoreboards -->
       </div>
 
-      <div class="pt-2 border-t border-[#A499A7]/40 flex items-center justify-between shrink-0">
-        <span class="text-[11px] font-bold text-slate-500">🔒 Dauerhaft archiviert (nicht löschbar)</span>
+      <div class="pt-2 border-t border-[#A499A7]/40 flex items-center justify-between gap-2 shrink-0">
+        <button id="btnDeleteDayFromDetail" type="button" onclick="openDeleteTrainingDayModal()" class="py-2 px-4 rounded-xl bg-white hover:bg-rose-50 text-[#DE4341] font-black text-xs border-2 border-[#DE4341] shadow-sm touch-btn">
+          Trainingstag löschen
+        </button>
         <button type="button" onclick="closeModal('modalTrainingDayDetail')" class="py-2 px-5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-md touch-btn">
           Schließen
         </button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- MODAL: TRAININGSTAG / SPIEL LÖSCHEN (SUPER-ADMIN)       -->
+  <!-- ======================================================= -->
+  <div id="modalDeleteTrainingDaySuperAdmin" class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#DE4341] rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-slate-900">
+      <div class="flex items-center justify-between border-b border-[#DE4341]/30 pb-3">
+        <h3 id="deleteTrainingDayModalTitle" class="font-bold text-base text-[#DE4341]">Trainingstag löschen</h3>
+        <button type="button" onclick="closeModal('modalDeleteTrainingDaySuperAdmin')" class="text-slate-500 hover:text-slate-900 text-lg font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <p id="deleteTrainingDayTargetInfo" class="text-slate-700">
+          Möchtest du diesen Trainingstag wirklich unwiderruflich löschen?
+        </p>
+        <div class="bg-[#E4D7CF]/30 p-3 rounded-xl border border-[#A499A7] space-y-1.5">
+          <label class="block text-slate-700 font-bold text-xs uppercase tracking-wider">Super-Admin-Passwort:</label>
+          <input type="password" id="deleteTrainingDayPasswordInput" placeholder="Passwort eingeben" class="w-full bg-white border-2 border-[#A499A7] rounded-lg p-2.5 text-slate-900 font-bold tracking-widest text-center focus:ring-2 focus:ring-[#DE4341] focus:outline-none" onkeydown="if(event.key==='Enter') confirmDeleteTrainingDayWithPassword()">
+          <span id="deleteTrainingDayError" class="text-[#DE4341] text-xs font-bold block hidden">Falsches Passwort! Nur unser Super-Admin kann löschen.</span>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-[#A499A7]/50">
+        <button type="button" onclick="closeModal('modalDeleteTrainingDaySuperAdmin')" class="px-4 py-2 rounded-lg bg-white border border-[#A499A7] text-xs text-slate-700 font-bold hover:bg-slate-50">Abbrechen</button>
+        <button id="btnConfirmSuperAdminTrainingAction" type="button" onclick="confirmDeleteTrainingDayWithPassword()" class="px-4 py-2 rounded-lg bg-[#DE4341] hover:bg-[#c23634] font-black text-xs text-white border-2 border-[#DE4341] shadow-md">Endgültig löschen</button>
+      </div>
     </div>
   </div>
 
@@ -1501,6 +1545,7 @@
       const centerVal = document.getElementById('trainCenterInput').value || 'PaderBowling (Heimatbahn)';
       const oilVal = document.getElementById('trainOilInput').value || 'Open';
 
+      editingSavedGameContext = null;
       currentDaySession = {
         id: `train_${Date.now()}`,
         playerId: currentUser.id,
@@ -1515,6 +1560,8 @@
     }
 
     function startNewGameInSession(gameIdx) {
+      editingSavedGameContext = null;
+      updateGameRecorderFooterButtons();
       currentGameIndex = gameIdx;
       currentFrameIndex = 1;
       currentRollIndex = 1;
@@ -1538,6 +1585,7 @@
       const secP = document.getElementById('pinDeckSection');
       const secQ = document.getElementById('quickScoreSection');
       const btnEditLast = document.getElementById('btnEditLastFrame');
+      const btnResetFrames = document.getElementById('btnResetEditGameFrames');
 
       if (mode === 'pindeck') {
         btnP.className = "px-2.5 py-1 rounded-lg text-xs font-black bg-white text-[#3E8370] shadow-sm";
@@ -1545,14 +1593,19 @@
         secP.classList.remove('hidden');
         secQ.classList.add('hidden');
         if (btnEditLast) btnEditLast.classList.remove('hidden');
+        if (btnResetFrames) btnResetFrames.classList.toggle('hidden', !editingSavedGameContext);
       } else {
         btnQ.className = "px-2.5 py-1 rounded-lg text-xs font-black bg-white text-[#3E8370] shadow-sm";
         btnP.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
         secQ.classList.remove('hidden');
         secP.classList.add('hidden');
         if (btnEditLast) btnEditLast.classList.add('hidden');
+        if (btnResetFrames) btnResetFrames.classList.add('hidden');
         const qInp = document.getElementById('quickScoreInput');
-        if (qInp) { qInp.value = ''; setTimeout(() => qInp.focus(), 100); }
+        if (qInp) {
+          if (!editingSavedGameContext) qInp.value = '';
+          setTimeout(() => qInp.focus(), 100);
+        }
       }
     }
 
@@ -2390,7 +2443,7 @@
     }
 
     function autoSaveActiveSession() {
-      if (!currentDaySession) return;
+      if (!currentDaySession || editingSavedGameContext) return;
       try {
         localStorage.setItem('paderbowler_active_training_draft', JSON.stringify(currentDaySession));
       } catch(e) {}
@@ -3138,12 +3191,29 @@
     // ==========================================
     // DETAIL-MODAL: SPIELE & SCOREBOARDS ANSEHEN
     // ==========================================
+    let activeDetailDayId = null;
+    let pendingDeleteDayId = null;
+    let pendingDeleteGameIdx = null;
+    let pendingSuperAdminMode = 'delete_day'; // 'delete_day' | 'delete_game' | 'edit_game'
+    let editingSavedGameContext = null; // { dayId, gameIndex }
+
+    function updateGameRecorderFooterButtons() {
+      const normalActions = document.getElementById('recorderNormalFooterActions');
+      const editActions = document.getElementById('recorderEditSavedFooterActions');
+      const btnResetFrames = document.getElementById('btnResetEditGameFrames');
+      const isEditing = !!editingSavedGameContext;
+      if (normalActions) normalActions.classList.toggle('hidden', isEditing);
+      if (editActions) editActions.classList.toggle('hidden', !isEditing);
+      if (btnResetFrames) btnResetFrames.classList.toggle('hidden', !(isEditing && currentRecordingMode === 'pindeck'));
+    }
+
     function openTrainingDayDetailModal(dayId) {
       const day = (appState.trainingDays || []).find(d => d.id === dayId);
       if (!day) {
         alert("Trainingstag nicht gefunden.");
         return;
       }
+      activeDetailDayId = dayId;
 
       document.getElementById('dayDetailTitle').textContent = `Trainingstag vom ${formatDate(day.date)}`;
       document.getElementById('dayDetailMeta').textContent = `${day.center || 'PaderBowling (Heimatbahn)'} • Ölbild: ${day.oilPattern || 'Open'}`;
@@ -3231,8 +3301,14 @@
                 <strong class="text-sm font-black text-slate-900">Spiel ${g.gameNumber || gIdx + 1}</strong>
                 ${modeBadge}
               </div>
-              <div class="text-right">
+              <div class="flex items-center gap-2">
                 <span class="text-base font-black text-[#3E8370]">${g.totalPins} Pins</span>
+                <button type="button" onclick="openEditTrainingGameAuthModal('${day.id}', ${gIdx})" class="text-[11px] font-bold text-[#23548F] hover:bg-blue-50 px-2 py-0.5 rounded-lg border border-[#23548F]/40 transition" title="Spiel nachträglich bearbeiten (Super-Admin)">
+                  Bearbeiten
+                </button>
+                <button type="button" onclick="openDeleteTrainingGameModal('${day.id}', ${gIdx})" class="text-[11px] font-bold text-[#DE4341] hover:bg-rose-50 px-2 py-0.5 rounded-lg border border-[#DE4341]/40 transition" title="Einzelnes Spiel löschen (Super-Admin)">
+                  Löschen
+                </button>
               </div>
             </div>
             ${framesHtml}
@@ -3243,6 +3319,267 @@
       }
 
       openModal('modalTrainingDayDetail');
+    }
+
+    function openDeleteTrainingDayModal(dayId = activeDetailDayId) {
+      if (!dayId) return;
+      const day = (appState.trainingDays || []).find(d => d.id === dayId);
+      if (!day) return;
+      pendingDeleteDayId = dayId;
+      pendingDeleteGameIdx = null;
+      pendingSuperAdminMode = 'delete_day';
+
+      const titleEl = document.getElementById('deleteTrainingDayModalTitle');
+      const infoEl = document.getElementById('deleteTrainingDayTargetInfo');
+      const pwInput = document.getElementById('deleteTrainingDayPasswordInput');
+      const errEl = document.getElementById('deleteTrainingDayError');
+      const confirmBtn = document.getElementById('btnConfirmSuperAdminTrainingAction');
+
+      if (titleEl) { titleEl.textContent = 'Trainingstag löschen'; titleEl.className = 'font-bold text-base text-[#DE4341]'; }
+      if (infoEl) infoEl.innerHTML = `Möchtest du den Trainingstag vom <strong>${formatDate(day.date)}</strong> (${(day.games || []).length} Spiele) wirklich unwiderruflich löschen?`;
+      if (confirmBtn) { confirmBtn.textContent = 'Endgültig löschen'; confirmBtn.className = 'px-4 py-2 rounded-lg bg-[#DE4341] hover:bg-[#c23634] font-black text-xs text-white border-2 border-[#DE4341] shadow-md'; }
+      if (pwInput) { pwInput.value = ''; pwInput.classList.remove('border-red-500'); }
+      if (errEl) errEl.classList.add('hidden');
+
+      openModal('modalDeleteTrainingDaySuperAdmin');
+      setTimeout(() => { if (pwInput) pwInput.focus(); }, 120);
+    }
+
+    function openDeleteTrainingGameModal(dayId, gameIdx) {
+      const day = (appState.trainingDays || []).find(d => d.id === dayId);
+      if (!day || !day.games || !day.games[gameIdx]) return;
+      pendingDeleteDayId = dayId;
+      pendingDeleteGameIdx = gameIdx;
+      pendingSuperAdminMode = 'delete_game';
+
+      const g = day.games[gameIdx];
+      const titleEl = document.getElementById('deleteTrainingDayModalTitle');
+      const infoEl = document.getElementById('deleteTrainingDayTargetInfo');
+      const pwInput = document.getElementById('deleteTrainingDayPasswordInput');
+      const errEl = document.getElementById('deleteTrainingDayError');
+      const confirmBtn = document.getElementById('btnConfirmSuperAdminTrainingAction');
+
+      if (titleEl) { titleEl.textContent = 'Einzelnes Spiel löschen'; titleEl.className = 'font-bold text-base text-[#DE4341]'; }
+      if (infoEl) infoEl.innerHTML = `Möchtest du <strong>Spiel ${g.gameNumber || gameIdx + 1}</strong> (${g.totalPins} Pins) vom <strong>${formatDate(day.date)}</strong> wirklich löschen?`;
+      if (confirmBtn) { confirmBtn.textContent = 'Endgültig löschen'; confirmBtn.className = 'px-4 py-2 rounded-lg bg-[#DE4341] hover:bg-[#c23634] font-black text-xs text-white border-2 border-[#DE4341] shadow-md'; }
+      if (pwInput) { pwInput.value = ''; pwInput.classList.remove('border-red-500'); }
+      if (errEl) errEl.classList.add('hidden');
+
+      openModal('modalDeleteTrainingDaySuperAdmin');
+      setTimeout(() => { if (pwInput) pwInput.focus(); }, 120);
+    }
+
+    function openEditTrainingGameAuthModal(dayId, gameIdx) {
+      const day = (appState.trainingDays || []).find(d => d.id === dayId);
+      if (!day || !day.games || !day.games[gameIdx]) return;
+      pendingDeleteDayId = dayId;
+      pendingDeleteGameIdx = gameIdx;
+      pendingSuperAdminMode = 'edit_game';
+
+      const g = day.games[gameIdx];
+      const titleEl = document.getElementById('deleteTrainingDayModalTitle');
+      const infoEl = document.getElementById('deleteTrainingDayTargetInfo');
+      const pwInput = document.getElementById('deleteTrainingDayPasswordInput');
+      const errEl = document.getElementById('deleteTrainingDayError');
+      const confirmBtn = document.getElementById('btnConfirmSuperAdminTrainingAction');
+
+      if (titleEl) { titleEl.textContent = 'Spiel bearbeiten (Super-Admin)'; titleEl.className = 'font-bold text-base text-[#23548F]'; }
+      if (infoEl) infoEl.innerHTML = `Gib das Super-Admin-Passwort ein, um <strong>Spiel ${g.gameNumber || gameIdx + 1}</strong> (${g.totalPins} Pins) vom <strong>${formatDate(day.date)}</strong> nachträglich zu ändern oder die Frames neu einzutragen:`;
+      if (confirmBtn) { confirmBtn.textContent = 'Freischalten'; confirmBtn.className = 'px-4 py-2 rounded-lg bg-[#23548F] hover:bg-[#1a4270] font-black text-xs text-white border-2 border-[#23548F] shadow-md'; }
+      if (pwInput) { pwInput.value = ''; pwInput.classList.remove('border-red-500'); }
+      if (errEl) errEl.classList.add('hidden');
+
+      openModal('modalDeleteTrainingDaySuperAdmin');
+      setTimeout(() => { if (pwInput) pwInput.focus(); }, 120);
+    }
+
+    function confirmDeleteTrainingDayWithPassword() {
+      const pwInput = document.getElementById('deleteTrainingDayPasswordInput');
+      const errEl = document.getElementById('deleteTrainingDayError');
+      const entered = pwInput ? pwInput.value.trim() : '';
+
+      if (entered !== 'SuperMarius' && entered.toLowerCase() !== 'supermarius') {
+        if (errEl) errEl.classList.remove('hidden');
+        if (pwInput) { pwInput.classList.add('border-red-500'); pwInput.focus(); }
+        return;
+      }
+
+      const dayIdx = (appState.trainingDays || []).findIndex(d => d.id === pendingDeleteDayId);
+      if (dayIdx === -1) {
+        closeModal('modalDeleteTrainingDaySuperAdmin');
+        return;
+      }
+
+      const day = appState.trainingDays[dayIdx];
+      if (pendingSuperAdminMode === 'edit_game' && pendingDeleteGameIdx !== null && Array.isArray(day.games) && day.games[pendingDeleteGameIdx]) {
+        const targetDayId = day.id;
+        const targetGameIdx = pendingDeleteGameIdx;
+        pendingDeleteDayId = null;
+        pendingDeleteGameIdx = null;
+        closeModal('modalDeleteTrainingDaySuperAdmin');
+        closeModal('modalTrainingDayDetail');
+        startEditingSavedGame(targetDayId, targetGameIdx);
+        return;
+      }
+
+      if (pendingSuperAdminMode === 'delete_game' && pendingDeleteGameIdx !== null && Array.isArray(day.games) && day.games.length > 1) {
+        day.games.splice(pendingDeleteGameIdx, 1);
+        day.games.forEach((g, idx) => { g.gameNumber = idx + 1; });
+        day._modifiedAt = Date.now();
+        saveAppState(appState);
+        closeModal('modalDeleteTrainingDaySuperAdmin');
+        openTrainingDayDetailModal(day.id);
+      } else {
+        appState.deletedTrainingDayIds = appState.deletedTrainingDayIds || [];
+        if (!appState.deletedTrainingDayIds.includes(day.id)) {
+          appState.deletedTrainingDayIds.push(day.id);
+        }
+        appState.trainingDays = appState.trainingDays.filter(d => d.id !== day.id);
+        saveAppState(appState);
+        closeModal('modalDeleteTrainingDaySuperAdmin');
+        closeModal('modalTrainingDayDetail');
+      }
+
+      pendingDeleteDayId = null;
+      pendingDeleteGameIdx = null;
+      if (typeof updateUserHeader === 'function') updateUserHeader();
+      renderPlayerStats();
+      renderClubStats();
+    }
+
+    function startEditingSavedGame(dayId, gameIndex) {
+      const day = (appState.trainingDays || []).find(d => d.id === dayId);
+      if (!day || !day.games || !day.games[gameIndex]) return;
+      const g = day.games[gameIndex];
+
+      editingSavedGameContext = { dayId, gameIndex };
+      currentDaySession = null;
+      currentGameIndex = g.gameNumber || (gameIndex + 1);
+
+      const isPinDeck = (g.mode === 'pindeck' || (Array.isArray(g.frames) && g.frames.length > 0));
+      if (isPinDeck && Array.isArray(g.frames)) {
+        currentGameFrames = [];
+        for (let i = 0; i < 10; i++) {
+          const src = g.frames[i];
+          if (src) {
+            currentGameFrames.push({
+              frameNumber: i + 1,
+              rolls: Array.isArray(src.rolls) ? [...src.rolls] : [],
+              standingRoll1: Array.isArray(src.standingRoll1) ? [...src.standingRoll1] : (Array.isArray(src.standingRolls?.[0]) ? [...src.standingRolls[0]] : []),
+              standingRoll2: Array.isArray(src.standingRoll2) ? [...src.standingRoll2] : (Array.isArray(src.standingRolls?.[1]) ? [...src.standingRolls[1]] : []),
+              standingRoll3: Array.isArray(src.standingRoll3) ? [...src.standingRoll3] : (Array.isArray(src.standingRolls?.[2]) ? [...src.standingRolls[2]] : []),
+              isStrike: !!src.isStrike,
+              isSpare: !!src.isSpare,
+              isOpen: !!src.isOpen,
+              score: src.score ?? null
+            });
+          } else {
+            currentGameFrames.push({
+              frameNumber: i + 1,
+              rolls: [],
+              standingRoll1: [],
+              standingRoll2: [],
+              standingRoll3: [],
+              isStrike: false,
+              isSpare: false,
+              isOpen: false,
+              score: null
+            });
+          }
+        }
+        let firstOpenIdx = currentGameFrames.findIndex(f => !f.rolls || f.rolls.length === 0);
+        currentFrameIndex = firstOpenIdx >= 0 ? (firstOpenIdx + 1) : 11;
+        currentRollIndex = 1;
+        standingPinsState = [];
+        setRecordingMode('pindeck');
+      } else {
+        initEmptyFrames();
+        currentFrameIndex = 1;
+        currentRollIndex = 1;
+        standingPinsState = [];
+        const qInp = document.getElementById('quickScoreInput');
+        if (qInp) qInp.value = g.totalPins ?? '';
+        setRecordingMode('quick');
+      }
+
+      updateGameRecorderFooterButtons();
+      document.getElementById('recorderGameTitle').textContent = `Spiel ${currentGameIndex} bearbeiten`;
+      document.getElementById('recorderMetaSubtitle').textContent = `${formatDate(day.date)} • ${day.center || 'PaderBowling'} • ${day.oilPattern || 'Open'}`;
+
+      computeBowlingScores();
+      renderScoreboard();
+      updatePinDeckVisuals();
+      openModal('modalGameRecorder');
+    }
+
+    function resetEditingGameFrames() {
+      initEmptyFrames();
+      currentFrameIndex = 1;
+      currentRollIndex = 1;
+      standingPinsState = [];
+      computeBowlingScores();
+      renderScoreboard();
+      updatePinDeckVisuals();
+    }
+
+    function cancelEditSavedGame() {
+      const ctx = editingSavedGameContext;
+      editingSavedGameContext = null;
+      updateGameRecorderFooterButtons();
+      closeModal('modalGameRecorder');
+      if (ctx && ctx.dayId) {
+        openTrainingDayDetailModal(ctx.dayId);
+      }
+    }
+
+    function saveEditedSavedGame() {
+      if (!editingSavedGameContext) return;
+      const { dayId, gameIndex } = editingSavedGameContext;
+      const day = (appState.trainingDays || []).find(d => d.id === dayId);
+      if (!day || !Array.isArray(day.games) || !day.games[gameIndex]) {
+        editingSavedGameContext = null;
+        updateGameRecorderFooterButtons();
+        closeModal('modalGameRecorder');
+        return;
+      }
+
+      let finalGamePins = 0;
+      let updatedFrames = null;
+      if (currentRecordingMode === 'quick') {
+        const val = parseInt(document.getElementById('quickScoreInput').value, 10);
+        if (isNaN(val) || val < 0 || val > 300) {
+          alert("Bitte eine gültige Holzzahl zwischen 0 und 300 eingeben.");
+          return;
+        }
+        finalGamePins = val;
+      } else {
+        finalGamePins = computeBowlingScores();
+        updatedFrames = JSON.parse(JSON.stringify(currentGameFrames));
+        updatedFrames.forEach(f => {
+          delete f.standingRolls;
+          if (!Array.isArray(f.standingRoll1)) f.standingRoll1 = [];
+          if (!Array.isArray(f.standingRoll2)) f.standingRoll2 = [];
+          if (!Array.isArray(f.standingRoll3)) f.standingRoll3 = [];
+        });
+      }
+
+      const prevGameNumber = day.games[gameIndex].gameNumber || (gameIndex + 1);
+      day.games[gameIndex] = {
+        gameNumber: prevGameNumber,
+        mode: currentRecordingMode,
+        totalPins: finalGamePins,
+        frames: updatedFrames
+      };
+      day._modifiedAt = Date.now();
+      saveAppState(appState);
+
+      editingSavedGameContext = null;
+      updateGameRecorderFooterButtons();
+      closeModal('modalGameRecorder');
+      if (typeof updateUserHeader === 'function') updateUserHeader();
+      renderPlayerStats();
+      renderClubStats();
+      openTrainingDayDetailModal(day.id);
     }
 
     function renderClubStats() {

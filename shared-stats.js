@@ -496,6 +496,13 @@ function syncClubState(appStateObj) {
     appStateObj.trainingDays = [];
     changed = true;
   } else {
+    const jensIds = new Set(['player_schniedermeier']);
+    appStateObj.players.forEach(p => {
+      if (p && p.id && normalizeMemberName(p.name) === 'jens schniedermeier') {
+        jensIds.add(p.id);
+      }
+    });
+
     appStateObj.trainingDays.forEach(d => {
       if (!d || typeof d !== 'object') return;
       const curOil = (d.oilPattern || '').trim();
@@ -510,7 +517,36 @@ function syncClubState(appStateObj) {
         d.oilPattern = 'Open';
         changed = true;
       }
+
+      // Einmalige Bereinigung: Spiel 5 am 02.12.2026 bei Jens Schniedermeier entfernen
+      if (jensIds.has(d.playerId) && d.date === '2026-12-02' && !d.removedGame5_20261202 && Array.isArray(d.games) && d.games.length >= 5) {
+        let idx5 = d.games.findIndex(g => Number(g && g.gameNumber) === 5);
+        if (idx5 < 0) idx5 = 4;
+        if (idx5 >= 0 && idx5 < d.games.length) {
+          d.games.splice(idx5, 1);
+          d.games.forEach((g, idx) => {
+            if (g && typeof g === 'object') g.gameNumber = idx + 1;
+          });
+          d.removedGame5_20261202 = true;
+          d._modifiedAt = Date.now();
+          changed = true;
+        }
+      }
     });
+
+    // Falls dadurch ein leerer Trainingstag entstanden ist, sauber bereinigen
+    const beforeEmptyFilter = appStateObj.trainingDays.length;
+    appStateObj.trainingDays = appStateObj.trainingDays.filter(d => {
+      if (d && d.removedGame5_20261202 && Array.isArray(d.games) && d.games.length === 0) {
+        appStateObj.deletedTrainingDayIds = appStateObj.deletedTrainingDayIds || [];
+        if (d.id && !appStateObj.deletedTrainingDayIds.includes(d.id)) {
+          appStateObj.deletedTrainingDayIds.push(d.id);
+        }
+        return false;
+      }
+      return true;
+    });
+    if (appStateObj.trainingDays.length !== beforeEmptyFilter) changed = true;
   }
 
   // Trainingsjahre (automatisch pro Kalenderjahr anlegen, niemals löschbar)
@@ -1665,7 +1701,9 @@ function applyIncomingCloudData(data) {
             const existing = trainingDaysMap[d.id];
             const localGamesCount = (d.games || []).length;
             const cloudGamesCount = (existing.games || []).length;
-            if (localGamesCount > cloudGamesCount) {
+            const cloudCleaned = !!(existing.removedGame5_20261202 || (existing._modifiedAt && existing._modifiedAt > (d._modifiedAt || 0)));
+            const localEditedNewer = !!(d._modifiedAt && d._modifiedAt > (existing._modifiedAt || 0));
+            if ((!cloudCleaned && localGamesCount > cloudGamesCount) || (d.removedGame5_20261202 && !existing.removedGame5_20261202) || localEditedNewer) {
               trainingDaysMap[d.id] = d;
               hasLocalNewDays = true;
             }
@@ -1675,12 +1713,11 @@ function applyIncomingCloudData(data) {
 
       data.hub.trainingDays = Object.values(trainingDaysMap);
 
-      syncClubState(data.hub);
+      const syncChanged = syncClubState(data.hub);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data.hub));
 
-      // Falls dieses Gerät neue Trainingstage hatte, die in der Cloud noch fehlten,
-      // pushen wir die kombinierte Liste nach kurzer Pause hoch!
-      if (hasLocalNewDays) {
+      // Falls dieses Gerät neue Trainingstage oder Bereinigungen hatte, pushen wir sie nach kurzer Pause hoch!
+      if (hasLocalNewDays || syncChanged) {
         setTimeout(() => triggerCloudSync(), 800);
       }
     }

@@ -1,5 +1,5 @@
 // Paderbowler Stats 2.0 - Service Worker für PWA Offline & Installation
-const CACHE_NAME = 'paderbowler-stats-v45';
+const CACHE_NAME = 'paderbowler-stats-v47';
 const ASSETS = [
   './index.html',
   './training.html',

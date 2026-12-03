@@ -3395,3 +3395,169 @@ window.closeOilPatternGalleryModal = closeOilPatternGalleryModal;
 window.showOilPatternListView = showOilPatternListView;
 window.showOilPatternDetailView = showOilPatternDetailView;
 window.stepOilPatternDetail = stepOilPatternDetail;
+
+// =========================================================================
+// 11. VOLLBILD-VIDEO-EINSPIELER (INTRO BEIM APP-START)
+// =========================================================================
+var INTRO_VIDEO_PLAYED_KEY = 'paderbowler_intro_played';
+var introFallbackTimer = null;
+
+function injectIntroVideoStyles() {
+  if (typeof document === 'undefined' || !document.head) return;
+  if (document.getElementById('paderbowler-intro-video-styles')) return;
+  const style = document.createElement('style');
+  style.id = 'paderbowler-intro-video-styles';
+  style.textContent = `
+    .intro-video-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9999;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+    .intro-video-overlay.intro-fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-video-player {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-color: #000000;
+      display: block;
+    }
+    @media (orientation: landscape) {
+      .intro-video-player {
+        object-fit: contain;
+      }
+    }
+    .intro-skip-btn {
+      position: fixed;
+      right: 16px;
+      bottom: max(20px, env(safe-area-inset-bottom, 20px));
+      z-index: 10000;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.55);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function shouldShowIntroVideo() {
+  try {
+    return sessionStorage.getItem(INTRO_VIDEO_PLAYED_KEY) !== '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function markIntroVideoPlayed() {
+  try {
+    sessionStorage.setItem(INTRO_VIDEO_PLAYED_KEY, '1');
+  } catch (e) {}
+}
+
+function dismissIntroVideo(immediate = false) {
+  if (introFallbackTimer) {
+    clearTimeout(introFallbackTimer);
+    introFallbackTimer = null;
+  }
+  markIntroVideoPlayed();
+
+  const overlay = document.getElementById('introVideoOverlay');
+  if (!overlay) return;
+
+  const video = document.getElementById('introVideoPlayer');
+  if (video && typeof video.pause === 'function') {
+    try { video.pause(); } catch (e) {}
+  }
+
+  if (immediate) {
+    overlay.style.display = 'none';
+    if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    return;
+  }
+
+  overlay.classList.add('intro-fade-out');
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+  }, 360);
+}
+
+function initIntroVideoOverlay() {
+  injectIntroVideoStyles();
+  const overlay = document.getElementById('introVideoOverlay');
+  if (!overlay) return;
+
+  if (!shouldShowIntroVideo()) {
+    dismissIntroVideo(true);
+    return;
+  }
+
+  const video = document.getElementById('introVideoPlayer');
+  if (!video) {
+    dismissIntroVideo(true);
+    return;
+  }
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+
+  // Sicherheits-Fallback, falls Autoplay oder Laden blockiert wird
+  if (introFallbackTimer) clearTimeout(introFallbackTimer);
+  introFallbackTimer = setTimeout(() => dismissIntroVideo(false), 5500);
+
+  video.addEventListener('loadedmetadata', () => {
+    if (video.duration && isFinite(video.duration) && video.duration > 0.5) {
+      if (introFallbackTimer) clearTimeout(introFallbackTimer);
+      const safeMs = Math.min(Math.max(Math.round(video.duration * 1000) + 1400, 2500), 10000);
+      introFallbackTimer = setTimeout(() => dismissIntroVideo(false), safeMs);
+    }
+  }, { once: true });
+
+  video.addEventListener('ended', () => dismissIntroVideo(false), { once: true });
+  video.addEventListener('error', () => dismissIntroVideo(true), { once: true });
+
+  const sourceEl = video.querySelector('source');
+  if (sourceEl) {
+    sourceEl.addEventListener('error', () => dismissIntroVideo(true), { once: true });
+  }
+
+  try {
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Falls Browser Autoplay komplett blockiert (z.B. iOS Stromsparmodus), sauber nach kurzer Zeit einblenden
+        if (introFallbackTimer) clearTimeout(introFallbackTimer);
+        introFallbackTimer = setTimeout(() => dismissIntroVideo(false), 2200);
+      });
+    }
+  } catch (e) {
+    dismissIntroVideo(true);
+  }
+}
+
+if (typeof document !== 'undefined') {
+  injectIntroVideoStyles();
+}
+
+window.shouldShowIntroVideo = shouldShowIntroVideo;
+window.dismissIntroVideo = dismissIntroVideo;
+window.initIntroVideoOverlay = initIntroVideoOverlay;

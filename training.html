@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de" class="h-full">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <!-- Shared Theme Engine & Stats -->
-  <script src="shared-stats.js?v=47"></script>
+  <script src="shared-stats.js?v=48"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -69,6 +69,17 @@
   </style>
 </head>
 <body class="min-h-full flex flex-col font-sans antialiased pb-24 bg-[#E4D7CF] text-slate-900 overflow-x-hidden w-full max-w-full">
+
+  <!-- ======================================================= -->
+  <!-- VOLLBILD VIDEO-EINSPIELER (BEIM APP-START)              -->
+  <!-- ======================================================= -->
+  <div id="introVideoOverlay" class="intro-video-overlay" onclick="dismissIntroVideo()" role="dialog" aria-label="Paderbowler Intro Video">
+    <video id="introVideoPlayer" class="intro-video-player" src="intro-video.mov" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+    <button type="button" onclick="event.stopPropagation(); dismissIntroVideo();" class="intro-skip-btn" aria-label="Intro überspringen">
+      Überspringen &rsaquo;
+    </button>
+  </div>
+  <script>if (typeof initIntroVideoOverlay === 'function') initIntroVideoOverlay();</script>
 
   <!-- ==================== HEADER ==================== -->
   <header class="bg-[#A499A7] border-b-2 border-[#8e8292] sticky top-0 z-40 px-3 sm:px-4 py-2.5 sm:py-3 shadow-md flex flex-wrap items-center justify-between gap-2.5">

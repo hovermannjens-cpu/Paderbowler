@@ -16,7 +16,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <!-- Shared Stats Engine & Cloud-Sync -->
-  <script src="shared-stats.js?v=32"></script>
+  <script src="shared-stats.js?v=45"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -98,9 +98,11 @@
       <a href="pdf-report.html" id="navLinkPdf" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#3E8370] hover:bg-[#326a5b] text-xs font-bold text-white border-2 border-[#3E8370] touch-btn shadow-sm">
         <span>PDF</span>
       </a>
-      <button type="button" id="btnToggleTheme" onclick="toggleTheme()" class="theme-toggle-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-1" title="Design wechseln (Hell/Dunkel)">
-        <span class="theme-toggle-icon">🌙</span>
-        <span class="theme-toggle-label hidden md:inline">Dunkel</span>
+      <button type="button" id="btnToggleTheme" onclick="toggleTheme()" role="switch" aria-checked="false" class="theme-toggle-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-2" title="Dark Mode ein- oder ausschalten">
+        <span class="theme-toggle-label">Dark Mode</span>
+        <span class="theme-switch-track relative inline-flex h-4 w-8 shrink-0 items-center rounded-full bg-slate-300 border border-slate-400 transition-colors duration-200">
+          <span class="theme-switch-knob inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform duration-200 translate-x-0.5"></span>
+        </span>
       </button>
       <button onclick="openModal('modalWbuImport')" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm">
         <span>WBU Import</span>
@@ -2676,4 +2678,7 @@ Bowlingfreunde Bielefeld 3: 655`;
   </script>
 </body>
 </html>
+
+
+
 

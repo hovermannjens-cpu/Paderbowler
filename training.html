@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de" class="h-full">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <!-- Shared Theme Engine & Stats -->
-  <script src="shared-stats.js?v=32"></script>
+  <script src="shared-stats.js?v=45"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -79,9 +79,8 @@
       <div>
         <h1 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-1.5 sm:gap-2">
           Pader-Bowler-06 e.V.
-          <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-[#3E8370] text-white font-black shadow-sm">🎯 Training</span>
+          <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-[#3E8370] text-white font-black shadow-sm">Training</span>
         </h1>
-        <p class="text-[11px] sm:text-xs text-slate-800">Trainings-Center &bull; Pin-Analyse &bull; Ölbilder</p>
       </div>
       <!-- Cloud Sync Status Pill -->
       <div id="cloudSyncStatusPill" class="ml-1 sm:ml-2"></div>
@@ -89,20 +88,22 @@
 
     <!-- Modus-Umschaltung & Theme -->
     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-      <!-- Dark Mode Switcher -->
-      <button id="btnToggleTheme" onclick="toggleTheme()" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-1.5" title="Dark Mode umschalten">
-        <span id="themeToggleIcon">🌙</span>
-        <span id="themeToggleText" class="hidden sm:inline">Dunkel</span>
+      <!-- Ölbilder ansehen -->
+      <button type="button" id="btnHeaderOilPatterns" onclick="openOilPatternGalleryModal()" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-black text-[#23548F] border-2 border-[#23548F]/60 touch-btn shadow-sm flex items-center gap-1.5" title="Ölbilder &amp; Bahngrafiken ansehen">
+        <span>Ölbilder</span>
+      </button>
+
+      <!-- Dark Mode Switch -->
+      <button type="button" id="btnToggleTheme" onclick="toggleTheme()" role="switch" aria-checked="false" class="theme-toggle-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-2" title="Dark Mode ein- oder ausschalten">
+        <span class="theme-toggle-label">Dark Mode</span>
+        <span class="theme-switch-track relative inline-flex h-4 w-8 shrink-0 items-center rounded-full bg-slate-300 border border-slate-400 transition-colors duration-200">
+          <span class="theme-switch-knob inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform duration-200 translate-x-0.5"></span>
+        </span>
       </button>
 
       <!-- Wechsel zum Liga-Betrieb -->
       <a href="index.html?mode=liga" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#23548F] hover:bg-[#1a4270] text-xs font-black text-white border-2 border-[#23548F] touch-btn shadow-md flex items-center gap-1.5" title="Zur Liga-Verwaltung wechseln">
-        <span>🏆 Liga-Betrieb</span>
-      </a>
-
-      <!-- Portalauswahl -->
-      <a href="index.html" onclick="sessionStorage.removeItem('paderbowler_active_mode')" class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm" title="Zur Portalauswahl">
-        <span>🔄 Modus</span>
+        <span>Liga-Betrieb</span>
       </a>
     </div>
   </header>
@@ -155,7 +156,6 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h2 id="playerNameGreeting" class="text-lg sm:text-xl font-black text-slate-900">Hallo, Spieler!</h2>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#3E8370]/10 text-[#3E8370] border border-[#3E8370]/30 font-bold">Angemeldet</span>
             </div>
             <p id="playerStatsSubline" class="text-xs text-slate-600 mt-0.5">Bereit für das nächste Training</p>
           </div>
@@ -165,6 +165,9 @@
           <button type="button" onclick="openStartTrainingModal()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#3E8370] hover:bg-[#326a5b] text-white font-black text-xs border-2 border-[#3E8370] touch-btn shadow-md flex items-center justify-center gap-1.5">
             <span>+ Trainingstag starten</span>
           </button>
+          <button id="btnOpenQuartettHeader" type="button" onclick="openQuartettModal()" class="px-3 py-2.5 rounded-xl bg-[#23548F] hover:bg-[#1a4270] text-white font-black text-xs border-2 border-[#23548F] touch-btn shadow-md flex items-center justify-center gap-1.5" title="Spieler vergleichen">
+            <span>Spieler vergleichen</span>
+          </button>
           <button type="button" onclick="handleTrainingLogout()" class="px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border-2 border-[#A499A7] touch-btn shadow-sm" title="Abmelden oder Spieler wechseln">
             <span>Abmelden</span>
           </button>
@@ -172,35 +175,54 @@
       </section>
 
       <!-- TABS: MEINE STATISTIK vs. VEREINSSTATISTIK -->
-      <div class="flex items-center border-b-2 border-[#A499A7]/40 gap-1 sm:gap-2 overflow-x-auto">
-        <button id="tabBtnPlayer" onclick="switchTrainingTab('player')" class="py-2.5 px-3 sm:px-4 font-black text-xs sm:text-sm border-b-4 border-[#3E8370] text-[#3E8370] transition flex items-center gap-1.5 shrink-0 touch-btn">
-          <span>🎯 Meine Spielerstatistik</span>
+      <div class="flex items-center justify-center border-b-2 border-[#A499A7]/40 gap-2 sm:gap-4 overflow-x-auto">
+        <button id="tabBtnPlayer" onclick="switchTrainingTab('player')" class="py-3 px-5 sm:px-7 font-black text-sm sm:text-base border-b-4 border-[#3E8370] text-[#3E8370] transition flex items-center justify-center gap-1.5 shrink-0 touch-btn">
+          <span>Meine Spielerstatistik</span>
         </button>
-        <button id="tabBtnClub" onclick="switchTrainingTab('club')" class="py-2.5 px-3 sm:px-4 font-bold text-xs sm:text-sm border-b-4 border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 shrink-0 touch-btn">
-          <span>👥 Vereinsstatistik (Training)</span>
+        <button id="tabBtnClub" onclick="switchTrainingTab('club')" class="py-3 px-5 sm:px-7 font-bold text-sm sm:text-base border-b-4 border-transparent text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5 shrink-0 touch-btn">
+          <span>Vereinsstatistik (Training)</span>
         </button>
       </div>
 
       <!-- TAB-INHALT 1: MEINE SPIELERSTATISTIK -->
       <section id="tabContentPlayer" class="space-y-6">
         
-        <!-- Filter-Leiste (Ölbild-Filter & Zeitraum) -->
-        <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-700">Ölbild-Filter:</span>
-            <select id="oilPatternFilter" onchange="renderPlayerStats()" class="bg-white border border-[#A499A7] rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#3E8370]">
-              <option value="all">Alle Ölbilder</option>
-              <option value="Hausölung (Standard)">Hausölung (Standard)</option>
-              <option value="PBA Shark (lang)">PBA Shark (lang)</option>
-              <option value="PBA Chameleon (mittel)">PBA Chameleon (mittel)</option>
-              <option value="PBA Cheetah (kurz)">PBA Cheetah (kurz)</option>
-              <option value="PBA Viper (mittel)">PBA Viper (mittel)</option>
-              <option value="Sportölung Flat (1:1)">Sportölung Flat (1:1)</option>
-            </select>
+        <!-- Filter-Leiste (Trainingsjahre, Ölbild-Filter & Übersicht) -->
+        <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-3.5 shadow-sm space-y-2.5">
+          <!-- Zeile 1: Trainingsjahre (automatisch je Kalenderjahr, dauerhaft gespeichert) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#A499A7]/30">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black text-slate-700">Trainingsjahr:</span>
+              <div id="playerTrainingYearsBar" class="flex items-center gap-1.5 flex-wrap">
+                <!-- Dynamisch befüllt -->
+              </div>
+            </div>
           </div>
-          <span id="playerFilterSummaryBadge" class="text-xs font-bold text-slate-600 bg-[#E4D7CF]/60 px-2.5 py-1 rounded-full border border-[#A499A7]/50">
-            0 Trainingstage erfasst
-          </span>
+
+          <!-- Zeile 2: Ölbild-Filter & Anzahl Tage -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-700">Ölbild-Filter:</span>
+              <select id="oilPatternFilter" onchange="renderPlayerStats()" class="bg-white border border-[#A499A7] rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#3E8370]">
+                <option value="all">Alle Ölbilder</option>
+                <option value="Open">Open</option>
+                <option value="Stone Street">Stone Street</option>
+                <option value="2025 Junior Gold">2025 Junior Gold</option>
+                <option value="Route 66 (50)">Route 66 (50)</option>
+                <option value="Beaten Path (40)">Beaten Path (40)</option>
+                <option value="Winding Road V2">Winding Road V2</option>
+                <option value="Statue of Liberty">Statue of Liberty</option>
+                <option value="Wall Street">Wall Street</option>
+                <option value="Helium">Helium</option>
+                <option value="Dead Man´s Curve">Dead Man´s Curve</option>
+                <option value="2021 USBC Team">2021 USBC Team</option>
+                <option value="QC Pattern">QC Pattern</option>
+              </select>
+            </div>
+            <span id="playerFilterSummaryBadge" class="text-xs font-bold text-slate-600 bg-[#E4D7CF]/60 px-2.5 py-1 rounded-full border border-[#A499A7]/50">
+              0 Trainingstage erfasst
+            </span>
+          </div>
         </div>
 
         <!-- Kacheln: Kern-Statistiken & Vergleich zu Liga -->
@@ -240,15 +262,93 @@
           </div>
         </div>
 
-        <!-- Schwachstellen-Analyse: Single-Pin Räumquoten (Pin 7 & Pin 10) & Quoten -->
+        <!-- Vergleich Training Liga -->
+        <div id="trainingVsLeagueCard" class="bg-white border-2 border-[#23548F]/60 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="border-b border-[#A499A7]/40 pb-2.5 text-center">
+            <h3 class="font-black text-sm text-slate-900">Vergleich Training Liga</h3>
+          </div>
+
+          <div id="trainingVsLeagueGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <!-- Schnitt -->
+            <div class="bg-[#E4D7CF]/25 border border-[#A499A7]/50 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-600">Schnitt (Ø)</span>
+                <span id="tvlAvgDiffBadge" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">-</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-1">
+                <div>
+                  <span class="text-[10px] text-slate-500 block">Training</span>
+                  <strong id="tvlTrainAvg" class="text-base font-black text-[#3E8370]">0.00</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-500 block">Liga</span>
+                  <strong id="tvlLeagueAvg" class="text-base font-black text-[#23548F]">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- High Game -->
+            <div class="bg-[#E4D7CF]/25 border border-[#A499A7]/50 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-600">Bestes Spiel</span>
+                <span id="tvlHighDiffBadge" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">-</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-1">
+                <div>
+                  <span class="text-[10px] text-slate-500 block">Training</span>
+                  <strong id="tvlTrainHigh" class="text-base font-black text-[#3E8370]">-</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-500 block">Liga</span>
+                  <strong id="tvlLeagueHigh" class="text-base font-black text-[#23548F]">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Low Game -->
+            <div class="bg-[#E4D7CF]/25 border border-[#A499A7]/50 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-600">Schwächstes Spiel</span>
+                <span id="tvlLowDiffBadge" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">-</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-1">
+                <div>
+                  <span class="text-[10px] text-slate-500 block">Training</span>
+                  <strong id="tvlTrainLow" class="text-base font-black text-[#3E8370]">-</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-500 block">Liga</span>
+                  <strong id="tvlLeagueLow" class="text-base font-black text-[#23548F]">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spiele & 210+ / Turkeys -->
+            <div class="bg-[#E4D7CF]/25 border border-[#A499A7]/50 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-600">Spiele &amp; Turkeys</span>
+                <span id="tvlGamesBadge" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">0 / 0</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-1">
+                <div>
+                  <span class="text-[10px] text-slate-500 block">Training (Sp. / 3X)</span>
+                  <strong id="tvlTrainVolume" class="text-sm font-black text-[#3E8370]">0 / 0</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-500 block">Liga (Sp. / 3X)</span>
+                  <strong id="tvlLeagueVolume" class="text-sm font-black text-[#23548F]">- / -</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schwachstellenanalyse & Quoten -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Pin-Level Schwachstellen-Analyse -->
+          <!-- Pin-Level Schwachstellenanalyse -->
           <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between border-b border-[#A499A7]/40 pb-2">
-              <h3 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
-                <span>🎯 Schwachstellen-Analyse: Corner Pins &amp; Spares</span>
-              </h3>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#E4D7CF] font-bold text-slate-700">Pin-Level</span>
+            <div class="border-b border-[#A499A7]/40 pb-2 text-center">
+              <h3 class="font-black text-sm text-slate-900">Schwachstellenanalyse</h3>
             </div>
 
             <div class="space-y-3 text-xs">
@@ -284,20 +384,13 @@
                   <div id="statSplitBar" class="bg-[#DE4341] h-2.5 rounded-full" style="width: 0%"></div>
                 </div>
               </div>
-
-              <p class="text-[10px] text-slate-500 pt-1 italic">
-                * Hinweis: Bei Schnelleingaben (nur Gesamtpins) wird hier automatisch „Keine Statistik vorhanden“ geführt.
-              </p>
             </div>
           </div>
 
           <!-- Quoten & Frame-Übersicht -->
           <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between border-b border-[#A499A7]/40 pb-2">
-              <h3 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
-                <span>📊 Quoten &amp; Frame-Verteilung</span>
-              </h3>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#E4D7CF] font-bold text-slate-700">Wurf-Statistik</span>
+            <div class="border-b border-[#A499A7]/40 pb-2 text-center">
+              <h3 class="font-black text-sm text-slate-900">Quoten &amp; Frame-Verteilung</h3>
             </div>
 
             <div class="grid grid-cols-3 gap-2 text-center py-2">
@@ -305,9 +398,10 @@
                 <span class="text-[11px] font-bold text-slate-600 block">Strike-Quote</span>
                 <span id="statStrikeQuote" class="text-lg font-black text-[#23548F]">- %</span>
               </div>
-              <div class="bg-[#E4D7CF]/40 p-2.5 rounded-xl border border-[#A499A7]/50">
-                <span class="text-[11px] font-bold text-slate-600 block">Spare-Quote</span>
+              <div class="bg-[#E4D7CF]/40 p-2.5 rounded-xl border border-[#A499A7]/50" title="Spares geteilt durch (Spares + Offene Frames) — ohne Strikes">
+                <span class="text-[11px] font-bold text-slate-600 block">Räum-Quote</span>
                 <span id="statSpareQuote" class="text-lg font-black text-[#70C04D]">- %</span>
+                <span id="statSpareQuoteSub" class="text-[9px] font-bold text-slate-500 block">ohne Strikes</span>
               </div>
               <div class="bg-[#E4D7CF]/40 p-2.5 rounded-xl border border-[#A499A7]/50">
                 <span class="text-[11px] font-bold text-slate-600 block">Offene Frames</span>
@@ -328,16 +422,10 @@
           </div>
         </div>
 
-        <!-- 📈 Grafische Auswertung nach Ölbildern -->
+        <!-- Grafische Auswertung nach Ölbildern -->
         <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-5 shadow-sm space-y-6">
-          <div class="flex items-center justify-between border-b border-[#A499A7]/40 pb-2">
-            <div>
-              <h3 class="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2">
-                <span>📈 Grafische Auswertung nach Ölbildern</span>
-              </h3>
-              <p class="text-[11px] text-slate-600">Vergleich deiner Trainingsleistungen über alle gespielten Ölbilder</p>
-            </div>
-            <span class="text-[10px] px-2.5 py-1 rounded-full bg-[#3E8370]/10 font-bold text-[#3E8370] border border-[#3E8370]/30 shrink-0">Meine Ölbilder</span>
+          <div class="border-b border-[#A499A7]/40 pb-2 text-center">
+            <h3 class="font-black text-sm sm:text-base text-slate-900">Auswertung nach Ölbildern</h3>
           </div>
 
           <!-- Platzhalter falls keine Trainingsdaten vorhanden sind -->
@@ -348,11 +436,8 @@
           <div id="playerChartsContent" class="space-y-6">
             <!-- Grafik 1: Schnitt nach Ölbild -->
             <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-                  <span>🎳 Pin-Durchschnitt nach Ölbild</span>
-                </h4>
-                <span class="text-[10px] text-slate-500 font-bold">Pins / Spiel</span>
+              <div class="text-center">
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800">Pin-Durchschnitt nach Ölbild</h4>
               </div>
               <div class="relative w-full h-56 sm:h-64 bg-slate-50/60 rounded-xl p-2 border border-slate-200">
                 <canvas id="chartPlayerOilAvg"></canvas>
@@ -361,11 +446,8 @@
 
             <!-- Grafik 2: Strike-Quote nach Ölbild -->
             <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-                  <span>⚡ Strike-Quote (%) nach Ölbild</span>
-                </h4>
-                <span class="text-[10px] text-slate-500 font-bold">Anteil aller Frames</span>
+              <div class="text-center">
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800">Strike-Quote (%) nach Ölbild</h4>
               </div>
               <div class="relative w-full h-56 sm:h-64 bg-slate-50/60 rounded-xl p-2 border border-slate-200">
                 <canvas id="chartPlayerOilStrikes"></canvas>
@@ -374,11 +456,8 @@
 
             <!-- Grafik 3: Räum-Quote nach Ölbild -->
             <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-                  <span>🎯 Räum-Quote (%) nach Ölbild</span>
-                </h4>
-                <span class="text-[10px] text-slate-500 font-bold">Spare-Quote in %</span>
+              <div class="text-center">
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800">Räum-Quote (%) nach Ölbild</h4>
               </div>
               <div class="relative w-full h-56 sm:h-64 bg-slate-50/60 rounded-xl p-2 border border-slate-200">
                 <canvas id="chartPlayerOilSpares"></canvas>
@@ -387,16 +466,40 @@
           </div>
         </div>
 
+        <!-- Entwicklung über die Trainingsjahre (Jahresvergleich, dauerhaft gespeichert) -->
+        <div id="playerYearlyProgressionSection" class="bg-white border-2 border-[#3E8370]/60 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="border-b border-[#A499A7]/40 pb-2.5 text-center">
+            <h3 class="font-black text-sm text-slate-900">Entwicklung über die Trainingsjahre</h3>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="bg-[#E4D7CF]/60 text-slate-700 font-bold uppercase tracking-wider border-b border-[#A499A7]">
+                <tr>
+                  <th class="py-2 px-3">Jahr</th>
+                  <th class="py-2 px-3 text-right">Tage</th>
+                  <th class="py-2 px-3 text-right">Spiele</th>
+                  <th class="py-2 px-3 text-right">Schnitt (Ø)</th>
+                  <th class="py-2 px-3 text-right">High</th>
+                  <th class="py-2 px-3 text-right">Strike-Quote</th>
+                  <th class="py-2 px-3 text-right">Räum-Quote</th>
+                  <th class="py-2 px-3 text-right">Splits (ger.)</th>
+                </tr>
+              </thead>
+              <tbody id="playerYearlyProgressionBody" class="divide-y divide-slate-100">
+                <!-- Dynamisch befüllt -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- Historie: Gespielte Trainingstage -->
         <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-[#A499A7]/40 pb-2">
+          <div class="border-b border-[#A499A7]/40 pb-2 text-center space-y-1">
+            <h3 class="font-black text-sm text-slate-900">Historie</h3>
             <div>
-              <h3 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
-                <span>📅 Historie der Trainingstage</span>
-              </h3>
-              <p class="text-[11px] text-slate-600">Übersicht aller gespielten Trainingstage mit Einzelfilter und Rangfolge</p>
+              <span id="historyCountBadge" class="inline-block text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-300">0 Einheiten</span>
             </div>
-            <span id="historyCountBadge" class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-300">0 Einheiten</span>
           </div>
 
           <!-- Steuerung: Ölbild-Filter & Sortierung -->
@@ -404,23 +507,23 @@
             <!-- 1. Zeile: Ölbild-Auswahl -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-black text-slate-700 flex items-center gap-1">
-                  <span>🎨</span>
-                  <span>Ölbild-Filter:</span>
-                </span>
+                <span class="text-xs font-black text-slate-700">Ölbild-Filter:</span>
                 <select id="historyOilFilter" onchange="renderHistoryList()" class="bg-white border-2 border-[#A499A7]/60 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#3E8370] shadow-xs">
                   <option value="all">Alle Ölbilder</option>
-                  <option value="Hausölung (Standard)">Hausölung (Standard)</option>
-                  <option value="PBA Shark (lang)">PBA Shark (lang)</option>
-                  <option value="PBA Chameleon (mittel)">PBA Chameleon (mittel)</option>
-                  <option value="PBA Cheetah (kurz)">PBA Cheetah (kurz)</option>
-                  <option value="PBA Viper (mittel)">PBA Viper (mittel)</option>
-                  <option value="Sportölung Flat (1:1)">Sportölung Flat (1:1)</option>
+                  <option value="Open">Open</option>
+                  <option value="Stone Street">Stone Street</option>
+                  <option value="2025 Junior Gold">2025 Junior Gold</option>
+                  <option value="Route 66 (50)">Route 66 (50)</option>
+                  <option value="Beaten Path (40)">Beaten Path (40)</option>
+                  <option value="Winding Road V2">Winding Road V2</option>
+                  <option value="Statue of Liberty">Statue of Liberty</option>
+                  <option value="Wall Street">Wall Street</option>
+                  <option value="Helium">Helium</option>
+                  <option value="Dead Man´s Curve">Dead Man´s Curve</option>
+                  <option value="2021 USBC Team">2021 USBC Team</option>
+                  <option value="QC Pattern">QC Pattern</option>
                 </select>
               </div>
-              <span id="historyOilFilterBadge" class="text-[11px] font-bold text-slate-500 self-start sm:self-auto">
-                Alle Ölbilder einbezogen
-              </span>
             </div>
 
             <!-- 2. Zeile: Sortier-Buttons (Datum, Schnitt, Bestes Spiel) -->
@@ -428,13 +531,13 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs font-bold text-slate-600 mr-1">Sortieren nach:</span>
                 <button type="button" id="btnSortHistoryDate" onclick="setHistorySort('date')" class="py-1.5 px-3 rounded-xl text-xs font-black border transition shadow-xs touch-btn flex items-center gap-1 bg-[#3E8370] text-white border-[#3E8370]">
-                  <span>📅 Datum</span>
+                  <span>Datum</span>
                 </button>
                 <button type="button" id="btnSortHistoryAvg" onclick="setHistorySort('avg')" class="py-1.5 px-3 rounded-xl text-xs font-bold border transition shadow-xs touch-btn flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300">
-                  <span>🎳 Schnitt</span>
+                  <span>Schnitt</span>
                 </button>
                 <button type="button" id="btnSortHistoryHigh" onclick="setHistorySort('high')" class="py-1.5 px-3 rounded-xl text-xs font-bold border transition shadow-xs touch-btn flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300">
-                  <span>⭐ Bestes Spiel</span>
+                  <span>Bestes Spiel</span>
                 </button>
               </div>
               <span id="historySortActiveBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#3E8370]/10 text-[#3E8370] border border-[#3E8370]/30 self-start sm:self-auto">
@@ -452,17 +555,22 @@
 
       <!-- TAB-INHALT 2: VEREINSSTATISTIK (TRAINING) -->
       <section id="tabContentClub" class="hidden space-y-6">
-        
+
+        <!-- Trainingsjahr-Auswahl (Verein) -->
+        <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-black text-slate-700">Trainingsjahr (Verein):</span>
+            <div id="clubTrainingYearsBar" class="flex items-center gap-1.5 flex-wrap">
+              <!-- Dynamisch befüllt -->
+            </div>
+          </div>
+        </div>
+
         <!-- Vereins-Trainingsrangliste -->
         <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#A499A7]/40 pb-2 gap-2">
-            <div>
-              <h3 class="font-black text-base text-slate-900 flex items-center gap-1.5">
-                <span>👥 Vereins-Trainingsrangliste</span>
-              </h3>
-              <p class="text-[11px] text-slate-600">Alle Mitglieder mit mindestens einem absolvierten Trainingstag &bull; Klicke auf die Spalten zum Sortieren</p>
-            </div>
-            <div class="flex items-center gap-2">
+          <div class="border-b border-[#A499A7]/40 pb-2.5 text-center space-y-2">
+            <h3 class="font-black text-base text-slate-900">Vereins-Trainingsrangliste</h3>
+            <div class="flex items-center justify-center gap-2 flex-wrap">
               <span id="clubSortActiveBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#3E8370]/10 text-[#3E8370] border border-[#3E8370]/30 shadow-sm">
                 Sortiert nach: Schnitt (absteigend)
               </span>
@@ -475,14 +583,41 @@
                 <tr>
                   <th class="py-2.5 px-3 text-center">Platz</th>
                   <th class="py-2.5 px-3">Spieler</th>
-                  <th id="thClubDays" onclick="setClubSort('daysCount')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach Trainingstagen sortieren">Tage ⇅</th>
-                  <th id="thClubGames" onclick="setClubSort('gamesCount')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach Spielen sortieren">Spiele ⇅</th>
-                  <th id="thClubPins" onclick="setClubSort('totalPins')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach Gesamtpins sortieren">Pins ⇅</th>
                   <th id="thClubAvg" onclick="setClubSort('average')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach Schnitt sortieren">Schnitt ⇅</th>
-                  <th id="thClubHigh" onclick="setClubSort('highGame')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach High Game sortieren">High ⇅</th>
+                  <th id="thClubHigh" onclick="setClubSort('highGame')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach High Game sortieren">High Game ⇅</th>
+                  <th id="thClubPins" onclick="setClubSort('totalPins')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach Gesamtpins sortieren">Pins ⇅</th>
+                  <th id="thClubGames" onclick="setClubSort('gamesCount')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach Spielen sortieren">Spiele ⇅</th>
+                  <th id="thClubDays" onclick="setClubSort('daysCount')" class="py-2 px-3 text-right cursor-pointer select-none rounded-xl transition touch-btn" title="Nach Trainingstagen sortieren">Tage ⇅</th>
                 </tr>
               </thead>
               <tbody id="clubTrainingLeaderboardBody" class="divide-y divide-slate-100">
+                <!-- Dynamisch befüllt -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Vereins-Entwicklung über die Trainingsjahre -->
+        <div id="clubYearlyProgressionSection" class="bg-white border-2 border-[#23548F]/60 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="border-b border-[#A499A7]/40 pb-2.5 text-center">
+            <h3 class="font-black text-sm text-slate-900">Entwicklung über die Trainingsjahre</h3>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="bg-[#E4D7CF]/60 text-slate-700 font-bold uppercase tracking-wider border-b border-[#A499A7]">
+                <tr>
+                  <th class="py-2 px-3">Jahr</th>
+                  <th class="py-2 px-3 text-right">Spieler</th>
+                  <th class="py-2 px-3 text-right">Tage</th>
+                  <th class="py-2 px-3 text-right">Spiele</th>
+                  <th class="py-2 px-3 text-right">Schnitt (Ø)</th>
+                  <th class="py-2 px-3 text-right">High</th>
+                  <th class="py-2 px-3 text-right">Strike-Quote</th>
+                  <th class="py-2 px-3 text-right">Räum-Quote</th>
+                </tr>
+              </thead>
+              <tbody id="clubYearlyProgressionBody" class="divide-y divide-slate-100">
                 <!-- Dynamisch befüllt -->
               </tbody>
             </table>
@@ -508,16 +643,10 @@
           </div>
         </div>
 
-        <!-- 📈 Grafische Vereins-Auswertung nach Ölbildern -->
+        <!-- Grafische Vereins-Auswertung nach Ölbildern -->
         <div class="bg-white border-2 border-[#A499A7] rounded-2xl p-5 shadow-sm space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#A499A7]/40 pb-2 gap-2">
-            <div>
-              <h3 class="font-black text-base text-slate-900 flex items-center gap-2">
-                <span>📈 Grafische Vereins-Auswertung nach Ölbildern</span>
-              </h3>
-              <p class="text-[11px] text-slate-600">Trainings-Entwicklung über die Spieltage und Vereinsvergleich je Ölbild</p>
-            </div>
-            <span class="text-[10px] px-2.5 py-1 rounded-full bg-[#23548F]/10 font-bold text-[#23548F] border border-[#23548F]/30 shrink-0 self-start sm:self-auto">Vereins-Statistik</span>
+          <div class="border-b border-[#A499A7]/40 pb-2 text-center">
+            <h3 class="font-black text-base text-slate-900">Vereins-Auswertung nach Ölbildern</h3>
           </div>
 
           <!-- Platzhalter falls keine Trainingsdaten vorhanden sind -->
@@ -528,26 +657,16 @@
           <div id="clubChartsContent" class="space-y-6">
             <!-- Liniendiagramm: Verlauf der Spieltage pro Ölbild -->
             <div class="space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="text-center space-y-1">
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800">Verlauf der Trainingstage pro Ölbild</h4>
                 <div>
-                  <h4 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-                    <span>📈 Verlauf der Trainingstage pro Ölbild</span>
-                  </h4>
-                  <p class="text-[10px] text-slate-500">Chronologischer Verlauf je Ölbild (1. Spieltag, 2. Spieltag, ...) im direkten Vergleich</p>
-                </div>
-                <!-- Anzeige: Schnitt / Spiel -->
-                <div class="flex items-center gap-1 self-start sm:self-auto">
-                  <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#3E8370]/10 text-[#3E8370] border border-[#3E8370]/30 shadow-xs flex items-center gap-1">
-                    <span>🎳</span>
-                    <span>Schnitt / Spiel</span>
-                  </span>
+                  <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#3E8370]/10 text-[#3E8370] border border-[#3E8370]/30">Schnitt / Spiel</span>
                 </div>
               </div>
 
               <!-- Farblegende & Infobox -->
               <div class="bg-[#E4D7CF]/40 border border-[#A499A7]/50 rounded-xl p-3">
-                <div class="flex items-center gap-1.5 mb-1.5">
-                  <span class="text-xs">ℹ️</span>
+                <div class="mb-1.5 text-center sm:text-left">
                   <span class="text-[11px] font-black text-slate-800">Ölbild-Farblegende &amp; Trainingstage:</span>
                 </div>
                 <div id="clubOilLegendBox" class="flex flex-wrap gap-2 text-xs">
@@ -563,11 +682,8 @@
 
             <!-- Vereins-Balkendiagramm 1: Schnitt aller Spieler pro Ölbild -->
             <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-                  <span>🎳 Vereins-Schnitt aller Spieler nach Ölbild</span>
-                </h4>
-                <span class="text-[10px] text-slate-500 font-bold">Pins-Durchschnitt</span>
+              <div class="text-center">
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800">Vereins-Schnitt nach Ölbild</h4>
               </div>
               <div class="relative w-full h-56 sm:h-64 bg-slate-50/60 rounded-xl p-2 border border-slate-200">
                 <canvas id="chartClubOilAvg"></canvas>
@@ -576,11 +692,8 @@
 
             <!-- Vereins-Balkendiagramm 2: Strike-Quote nach Ölbild -->
             <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-                  <span>⚡ Vereins-Strike-Quote (%) nach Ölbild</span>
-                </h4>
-                <span class="text-[10px] text-slate-500 font-bold">Strike-Anteil</span>
+              <div class="text-center">
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800">Vereins-Strike-Quote (%) nach Ölbild</h4>
               </div>
               <div class="relative w-full h-56 sm:h-64 bg-slate-50/60 rounded-xl p-2 border border-slate-200">
                 <canvas id="chartClubOilStrikes"></canvas>
@@ -589,11 +702,8 @@
 
             <!-- Vereins-Balkendiagramm 3: Räum-Quote nach Ölbild -->
             <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-                  <span>🎯 Vereins-Räum-Quote (%) nach Ölbild</span>
-                </h4>
-                <span class="text-[10px] text-slate-500 font-bold">Räum-Anteil</span>
+              <div class="text-center">
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800">Vereins-Räum-Quote (%) nach Ölbild</h4>
               </div>
               <div class="relative w-full h-56 sm:h-64 bg-slate-50/60 rounded-xl p-2 border border-slate-200">
                 <canvas id="chartClubOilSpares"></canvas>
@@ -641,14 +751,25 @@
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Ölbild:</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block font-bold text-slate-700 uppercase tracking-wider">Ölbild:</label>
+            <button type="button" onclick="openOilPatternGalleryModal(document.getElementById('trainOilInput').value)" class="text-[11px] font-black text-[#23548F] hover:underline flex items-center gap-1">
+              <span>🎨 Grafik ansehen</span>
+            </button>
+          </div>
           <select id="trainOilInput" class="w-full bg-white border-2 border-[#A499A7] rounded-lg p-2.5 text-slate-900 font-bold focus:outline-none focus:border-[#3E8370]">
-            <option value="Hausölung (Standard)" selected>Hausölung (Standard)</option>
-            <option value="PBA Shark (lang)">PBA Shark (lang)</option>
-            <option value="PBA Chameleon (mittel)">PBA Chameleon (mittel)</option>
-            <option value="PBA Cheetah (kurz)">PBA Cheetah (kurz)</option>
-            <option value="PBA Viper (mittel)">PBA Viper (mittel)</option>
-            <option value="Sportölung Flat (1:1)">Sportölung Flat (1:1)</option>
+            <option value="Open" selected>Open</option>
+            <option value="Stone Street">Stone Street</option>
+            <option value="2025 Junior Gold">2025 Junior Gold</option>
+            <option value="Route 66 (50)">Route 66 (50)</option>
+            <option value="Beaten Path (40)">Beaten Path (40)</option>
+            <option value="Winding Road V2">Winding Road V2</option>
+            <option value="Statue of Liberty">Statue of Liberty</option>
+            <option value="Wall Street">Wall Street</option>
+            <option value="Helium">Helium</option>
+            <option value="Dead Man´s Curve">Dead Man´s Curve</option>
+            <option value="2021 USBC Team">2021 USBC Team</option>
+            <option value="QC Pattern">QC Pattern</option>
           </select>
         </div>
       </div>
@@ -674,7 +795,7 @@
           </div>
           <div>
             <h3 id="recorderGameTitle" class="font-black text-base text-slate-900 leading-tight">Spiel 1 erfassen</h3>
-            <p id="recorderMetaSubtitle" class="text-[11px] text-slate-500">PaderBowling &bull; Hausölung</p>
+            <p id="recorderMetaSubtitle" class="text-[11px] text-slate-500">PaderBowling &bull; Open</p>
           </div>
         </div>
 
@@ -715,7 +836,7 @@
         </div>
 
         <!-- Aktueller Frame Status -->
-        <div class="bg-[#E4D7CF]/30 border border-[#A499A7] rounded-xl p-2.5 flex items-center justify-between text-xs">
+        <div class="bg-[#E4D7CF]/30 border border-[#A499A7] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="font-bold text-slate-700">Aktueller Wurf:</span>
             <span id="currentRollIndicator" class="font-black text-[#3E8370]">Frame 1 &bull; 1. Wurf</span>
@@ -723,9 +844,15 @@
               ↺ Vorwurf korrigieren
             </button>
           </div>
-          <div>
-            <span class="font-bold text-slate-700">Zwischenstand:</span>
-            <span id="currentLiveScore" class="font-black text-slate-900 ml-1">0 Pins</span>
+          <div class="flex items-center gap-3 flex-wrap">
+            <div>
+              <span class="font-bold text-slate-700">Zwischenstand:</span>
+              <span id="currentLiveScore" class="font-black text-slate-900 ml-1">0 Pins</span>
+            </div>
+            <div class="bg-white/80 px-2 py-0.5 rounded-lg border border-[#23548F]/30 shadow-2xs">
+              <span class="font-bold text-slate-600">Mögliches Ergebnis:</span>
+              <span id="currentMaxPossibleScore" class="font-black text-[#23548F] ml-1">300 Pins</span>
+            </div>
           </div>
         </div>
 
@@ -780,8 +907,8 @@
 
       <!-- Modal Footer: Spiel abschließen / nächstes Spiel -->
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-3 border-t border-[#A499A7]/50">
-        <button type="button" onclick="closeModal('modalGameRecorder')" class="py-2 px-3 rounded-lg bg-white border border-[#A499A7] text-xs text-slate-700 font-bold hover:bg-slate-50 text-center">
-          Abbrechen
+        <button id="btnEditLastFrame" type="button" onclick="editLastRecordedFrame()" class="py-2 px-3 rounded-xl bg-white border-2 border-[#3E8370]/60 text-xs text-[#3E8370] font-black hover:bg-[#3E8370]/10 text-center touch-btn flex items-center justify-center gap-1.5" title="Den zuletzt eingetragenen Frame korrigieren">
+          <span>✏️ Letzten Frame bearbeiten</span>
         </button>
 
         <div class="flex items-center gap-2 justify-end">
@@ -959,7 +1086,7 @@
           </div>
           <div>
             <h3 id="dayDetailTitle" class="font-black text-base text-slate-900 leading-tight">Trainingstag Details</h3>
-            <p id="dayDetailMeta" class="text-xs text-slate-600">PaderBowling &bull; Hausölung</p>
+            <p id="dayDetailMeta" class="text-xs text-slate-600">PaderBowling &bull; Open</p>
           </div>
         </div>
         <button onclick="closeModal('modalTrainingDayDetail')" class="text-slate-500 hover:text-slate-900 text-xl font-bold">&times;</button>
@@ -991,10 +1118,87 @@
       </div>
 
       <div class="pt-2 border-t border-[#A499A7]/40 flex items-center justify-between shrink-0">
-        <button id="btnDeleteDayFromDetail" type="button" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200 touch-btn">
-          🗑️ Trainingstag löschen
-        </button>
+        <span class="text-[11px] font-bold text-slate-500">🔒 Dauerhaft archiviert (nicht löschbar)</span>
         <button type="button" onclick="closeModal('modalTrainingDayDetail')" class="py-2 px-5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-md touch-btn">
+          Schließen
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- MODAL: 1:1 QUARTETT (MITSPIELER VERGLEICHEN)            -->
+  <!-- ======================================================= -->
+  <div id="modalQuartettComparison" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white border-2 border-[#23548F] rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 text-slate-900 my-auto max-h-[92vh] flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="relative flex items-center justify-center border-b border-[#23548F]/30 pb-3 shrink-0">
+        <div class="text-center">
+          <h3 class="font-black text-base text-slate-900 leading-tight">Spieler vergleichen</h3>
+        </div>
+        <button type="button" onclick="closeModal('modalQuartettComparison')" class="absolute right-0 top-0 text-slate-500 hover:text-slate-900 text-xl font-bold">&times;</button>
+      </div>
+
+      <!-- Spieler-Auswahl & Ölbild-Filter -->
+      <div class="quartett-filter-well bg-[#E4D7CF]/25 border border-[#A499A7]/60 rounded-2xl p-3.5 space-y-3 shrink-0 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-black uppercase tracking-wider text-[#3E8370] mb-1">Spieler 1 (Du / Auswahl):</label>
+            <select id="quartettPlayer1Select" onchange="renderQuartettComparison()" class="w-full bg-white border-2 border-[#3E8370]/60 rounded-xl p-2 font-bold text-slate-900 focus:outline-none focus:border-[#3E8370]">
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-black uppercase tracking-wider text-[#23548F] mb-1">Spieler 2 (Mitspieler wählen):</label>
+            <select id="quartettPlayer2Select" onchange="renderQuartettComparison()" class="w-full bg-white border-2 border-[#23548F]/60 rounded-xl p-2 font-bold text-slate-900 focus:outline-none focus:border-[#23548F]">
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-[#A499A7]/30">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-700">Ölbild:</span>
+            <select id="quartettOilFilter" onchange="renderQuartettComparison()" class="bg-white border border-[#A499A7] rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#23548F]">
+              <option value="all">Alle Ölbilder</option>
+              <option value="Open">Open</option>
+              <option value="Stone Street">Stone Street</option>
+              <option value="2025 Junior Gold">2025 Junior Gold</option>
+              <option value="Route 66 (50)">Route 66 (50)</option>
+              <option value="Beaten Path (40)">Beaten Path (40)</option>
+              <option value="Winding Road V2">Winding Road V2</option>
+              <option value="Statue of Liberty">Statue of Liberty</option>
+              <option value="Wall Street">Wall Street</option>
+              <option value="Helium">Helium</option>
+              <option value="Dead Man´s Curve">Dead Man´s Curve</option>
+              <option value="2021 USBC Team">2021 USBC Team</option>
+              <option value="QC Pattern">QC Pattern</option>
+            </select>
+          </div>
+          <span class="text-[10px] text-slate-500 italic">Grün markiert = Besserer Wert</span>
+        </div>
+      </div>
+
+      <!-- Vergleich-Punktestand Banner -->
+      <div id="quartettScoreBanner" class="bg-gradient-to-r from-[#3E8370]/15 via-slate-50 to-[#23548F]/15 border-2 border-[#A499A7]/50 rounded-2xl p-3 flex items-center justify-between text-center shrink-0">
+        <div class="flex-1 min-w-0">
+          <div id="quartettP1NameHeader" class="text-xs sm:text-sm font-black text-[#3E8370] truncate">Spieler 1</div>
+        </div>
+        <div class="px-4 shrink-0">
+          <div id="quartettDuelScore" class="text-2xl font-black text-slate-900 tracking-tight">0 : 0</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div id="quartettP2NameHeader" class="text-xs sm:text-sm font-black text-[#23548F] truncate">Spieler 2</div>
+        </div>
+      </div>
+
+      <!-- Quartett-Vergleichsliste -->
+      <div id="quartettRowsContainer" class="overflow-y-auto space-y-2 flex-1 pr-1 text-xs">
+        <!-- Dynamisch befüllt -->
+      </div>
+
+      <div class="pt-2 border-t border-[#A499A7]/40 flex justify-end shrink-0">
+        <button type="button" onclick="closeModal('modalQuartettComparison')" class="py-2 px-5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-md touch-btn">
           Schließen
         </button>
       </div>
@@ -1042,6 +1246,53 @@
     let appState = null;
     let currentUser = null;
     let activeTab = 'player'; // 'player' | 'club'
+    let selectedPlayerTrainingYear = String(new Date().getFullYear()); // Standard: aktuell laufendes Trainingsjahr
+    let selectedClubTrainingYear = String(new Date().getFullYear());   // Standard: aktuell laufendes Trainingsjahr
+
+    function renderTrainingYearPills(containerId, activeYear, handlerName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const currentYr = new Date().getFullYear();
+      const rawYears = (typeof getTrainingYears === 'function')
+        ? getTrainingYears(appState)
+        : [currentYr];
+      // Laufendes Trainingsjahr immer an erster Position priorisieren
+      const years = [
+        ...rawYears.filter(y => Number(y) === currentYr),
+        ...rawYears.filter(y => Number(y) !== currentYr)
+      ];
+
+      container.innerHTML = '';
+
+      const makeBtn = (val, label) => {
+        const isActive = String(activeYear) === String(val);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.setAttribute('onclick', `${handlerName}('${val}')`);
+        btn.className = isActive
+          ? 'py-1 px-2.5 rounded-lg text-xs font-black bg-[#3E8370] text-white border border-[#3E8370] shadow-xs touch-btn'
+          : 'py-1 px-2.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 touch-btn';
+        return btn;
+      };
+
+      years.forEach(yr => {
+        container.appendChild(makeBtn(String(yr), String(yr)));
+      });
+      container.appendChild(makeBtn('all', 'Alle Jahre'));
+    }
+
+    function setPlayerTrainingYear(yearVal) {
+      selectedPlayerTrainingYear = String(yearVal || 'all');
+      renderPlayerStats();
+    }
+    window.setPlayerTrainingYear = setPlayerTrainingYear;
+
+    function setClubTrainingYear(yearVal) {
+      selectedClubTrainingYear = String(yearVal || 'all');
+      renderClubStats();
+    }
+    window.setClubTrainingYear = setClubTrainingYear;
 
     // Sortierung für Vereins-Trainingsrangliste
     let clubSortKey = 'average'; // 'daysCount' | 'gamesCount' | 'totalPins' | 'average' | 'highGame'
@@ -1056,6 +1307,33 @@
     let standingPinsState = []; // Array von 1..10 Pins die markiert sind
     let currentGameFrames = []; // 10 Frames Daten
 
+    function getTrainingLoginMembersList() {
+      const deletedIds = (appState && Array.isArray(appState.deletedPlayerIds)) ? appState.deletedPlayerIds : [];
+      const normName = (n) => String(n || '').replace(/\s*\([^)]*\)/g, '').replace(/[éèêë]/gi, 'e').replace(/\s+/g, ' ').trim().toLowerCase();
+      const merged = [];
+      const seenIds = new Set();
+      const seenNames = new Set();
+
+      const addPlayer = (p) => {
+        if (!p || !p.id || deletedIds.includes(p.id)) return;
+        const nn = normName(p.name);
+        if (seenIds.has(p.id) || (nn && seenNames.has(nn))) return;
+        seenIds.add(p.id);
+        if (nn) seenNames.add(nn);
+        merged.push(p);
+      };
+
+      if (appState && Array.isArray(appState.players)) {
+        appState.players.forEach(addPlayer);
+      }
+      const wbuList = (typeof CLUB_MEMBERS_WBU !== 'undefined' && Array.isArray(CLUB_MEMBERS_WBU))
+        ? CLUB_MEMBERS_WBU
+        : (Array.isArray(window.CLUB_MEMBERS_WBU) ? window.CLUB_MEMBERS_WBU : []);
+      wbuList.forEach(addPlayer);
+
+      return merged;
+    }
+
     function initLoginDropdown() {
       const select = document.getElementById('loginPlayerSelect');
       if (!select) return;
@@ -1063,17 +1341,8 @@
       const currentSelected = select.value;
       select.innerHTML = '<option value="">-- Bitte Spieler wählen --</option>';
 
-      // Robuste Spieler-Ermittlung: App-Zustand oder fester WBU-Kader
-      let playerList = [];
-      if (appState && Array.isArray(appState.players) && appState.players.length > 0) {
-        playerList = appState.players;
-      } else if (typeof CLUB_MEMBERS_WBU !== 'undefined' && Array.isArray(CLUB_MEMBERS_WBU) && CLUB_MEMBERS_WBU.length > 0) {
-        playerList = CLUB_MEMBERS_WBU;
-      } else if (window.CLUB_MEMBERS_WBU && Array.isArray(window.CLUB_MEMBERS_WBU) && window.CLUB_MEMBERS_WBU.length > 0) {
-        playerList = window.CLUB_MEMBERS_WBU;
-      }
-
-      const sortedPlayers = [...playerList].sort((a,b) => (a.name || '').localeCompare(b.name || ''));
+      const playerList = getTrainingLoginMembersList();
+      const sortedPlayers = [...playerList].sort((a,b) => (a.name || '').localeCompare(b.name || '', 'de'));
       sortedPlayers.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.id;
@@ -1187,7 +1456,7 @@
       const initialsEl = document.getElementById('playerAvatarInitials');
       if (initialsEl) initialsEl.textContent = initials;
       const greetingEl = document.getElementById('playerNameGreeting');
-      if (greetingEl) greetingEl.textContent = `Hallo, ${formatPlayerDisplayName(currentUser)}! 🎳`;
+      if (greetingEl) greetingEl.textContent = `Hallo, ${formatPlayerDisplayName(currentUser)}!`;
 
       const playerDays = (appState.trainingDays || []).filter(d => d.playerId === currentUser.id);
       const totalGames = playerDays.reduce((acc, d) => acc + (d.games || []).length, 0);
@@ -1202,8 +1471,8 @@
       const secP = document.getElementById('tabContentPlayer');
       const secC = document.getElementById('tabContentClub');
 
-      const activeClass = "py-2.5 px-3 sm:px-4 font-black text-xs sm:text-sm border-b-4 border-[#3E8370] text-[#3E8370] transition flex items-center gap-1.5 shrink-0 touch-btn";
-      const inactiveClass = "py-2.5 px-3 sm:px-4 font-bold text-xs sm:text-sm border-b-4 border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 shrink-0 touch-btn";
+      const activeClass = "py-3 px-5 sm:px-7 font-black text-sm sm:text-base border-b-4 border-[#3E8370] text-[#3E8370] transition flex items-center justify-center gap-1.5 shrink-0 touch-btn";
+      const inactiveClass = "py-3 px-5 sm:px-7 font-bold text-sm sm:text-base border-b-4 border-transparent text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5 shrink-0 touch-btn";
 
       if (btnP) btnP.className = (tab === 'player') ? activeClass : inactiveClass;
       if (btnC) btnC.className = (tab === 'club') ? activeClass : inactiveClass;
@@ -1230,7 +1499,7 @@
     function confirmStartTrainingDay() {
       const dateVal = document.getElementById('trainDateInput').value || new Date().toISOString().split('T')[0];
       const centerVal = document.getElementById('trainCenterInput').value || 'PaderBowling (Heimatbahn)';
-      const oilVal = document.getElementById('trainOilInput').value || 'Hausölung (Standard)';
+      const oilVal = document.getElementById('trainOilInput').value || 'Open';
 
       currentDaySession = {
         id: `train_${Date.now()}`,
@@ -1255,6 +1524,7 @@
       document.getElementById('recorderGameTitle').textContent = `Spiel ${currentGameIndex} erfassen`;
       document.getElementById('recorderMetaSubtitle').textContent = `${currentDaySession.center} &bull; ${currentDaySession.oilPattern}`;
 
+      computeBowlingScores();
       renderScoreboard();
       updatePinDeckVisuals();
       setRecordingMode(currentRecordingMode);
@@ -1267,17 +1537,20 @@
       const btnQ = document.getElementById('btnModeQuick');
       const secP = document.getElementById('pinDeckSection');
       const secQ = document.getElementById('quickScoreSection');
+      const btnEditLast = document.getElementById('btnEditLastFrame');
 
       if (mode === 'pindeck') {
         btnP.className = "px-2.5 py-1 rounded-lg text-xs font-black bg-white text-[#3E8370] shadow-sm";
         btnQ.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
         secP.classList.remove('hidden');
         secQ.classList.add('hidden');
+        if (btnEditLast) btnEditLast.classList.remove('hidden');
       } else {
         btnQ.className = "px-2.5 py-1 rounded-lg text-xs font-black bg-white text-[#3E8370] shadow-sm";
         btnP.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
         secQ.classList.remove('hidden');
         secP.classList.add('hidden');
+        if (btnEditLast) btnEditLast.classList.add('hidden');
         const qInp = document.getElementById('quickScoreInput');
         if (qInp) { qInp.value = ''; setTimeout(() => qInp.focus(), 100); }
       }
@@ -1632,10 +1905,98 @@
       return lastScore !== null ? lastScore : rawPinsSum;
     }
 
+    function computeMaxPossibleScore(frames) {
+      if (!frames || !Array.isArray(frames) || frames.length < 10) return 300;
+      const sim = frames.map((f, idx) => ({
+        frameNumber: f?.frameNumber || (idx + 1),
+        rolls: Array.isArray(f?.rolls) ? [...f.rolls] : [],
+        isStrike: !!(f?.isStrike),
+        isSpare: !!(f?.isSpare),
+        isOpen: !!(f?.isOpen),
+        score: null
+      }));
+
+      for (let i = 0; i < 9; i++) {
+        const r = sim[i].rolls;
+        if (r.length === 0) {
+          sim[i].rolls = [10];
+          sim[i].isStrike = true;
+          sim[i].isSpare = false;
+        } else if (r.length === 1 && r[0] < 10) {
+          sim[i].rolls = [r[0], 10 - r[0]];
+          sim[i].isStrike = false;
+          sim[i].isSpare = true;
+        }
+      }
+
+      // 10. Frame
+      const r10 = sim[9].rolls;
+      if (r10.length === 0) {
+        sim[9].rolls = [10, 10, 10];
+        sim[9].isStrike = true;
+        sim[9].isSpare = false;
+      } else if (r10.length === 1) {
+        if (r10[0] === 10) {
+          sim[9].rolls = [10, 10, 10];
+          sim[9].isStrike = true;
+        } else {
+          sim[9].rolls = [r10[0], 10 - r10[0], 10];
+          sim[9].isSpare = true;
+        }
+      } else if (r10.length === 2) {
+        if (r10[0] === 10 && r10[1] === 10) {
+          sim[9].rolls = [10, 10, 10];
+        } else if (r10[0] === 10 && r10[1] < 10) {
+          sim[9].rolls = [10, r10[1], 10 - r10[1]];
+        } else if (r10[0] < 10 && (r10[0] + r10[1] === 10)) {
+          sim[9].rolls = [r10[0], r10[1], 10];
+        }
+      }
+
+      return computeScoresForFrames(sim);
+    }
+    window.computeMaxPossibleScore = computeMaxPossibleScore;
+
+    function formatFrameRollsDisplay(f) {
+      const rolls = f?.rolls || [];
+      let r1 = '';
+      if (rolls[0] !== undefined) {
+        r1 = rolls[0] === 10 ? 'X' : (rolls[0] === 0 ? '-' : String(rolls[0]));
+      }
+
+      let r2 = '';
+      if (rolls[1] !== undefined) {
+        const isR2Spare = (f.frameNumber === 10)
+          ? (rolls[0] !== undefined && rolls[0] < 10 && (rolls[0] + rolls[1] === 10))
+          : (!!f.isSpare || (rolls[0] !== undefined && rolls[0] + rolls[1] === 10));
+        if (isR2Spare) r2 = '/';
+        else if (rolls[1] === 10) r2 = 'X';
+        else if (rolls[1] === 0) r2 = '-';
+        else r2 = String(rolls[1]);
+      }
+
+      let r3 = '';
+      if (rolls[2] !== undefined) {
+        const isR3Spare = (rolls[0] === 10 && rolls[1] !== undefined && rolls[1] < 10 && (rolls[1] + rolls[2] === 10));
+        if (isR3Spare) r3 = '/';
+        else if (rolls[2] === 10) r3 = 'X';
+        else if (rolls[2] === 0) r3 = '-';
+        else r3 = String(rolls[2]);
+      }
+
+      return { r1, r2, r3 };
+    }
+    window.formatFrameRollsDisplay = formatFrameRollsDisplay;
+
     function computeBowlingScores() {
       const totalPins = computeScoresForFrames(currentGameFrames);
       const scoreEl = document.getElementById('currentLiveScore');
       if (scoreEl) scoreEl.textContent = `${totalPins} Pins`;
+
+      const maxPossible = computeMaxPossibleScore(currentGameFrames);
+      const maxEl = document.getElementById('currentMaxPossibleScore');
+      if (maxEl) maxEl.textContent = `${maxPossible} Pins`;
+
       return totalPins;
     }
 
@@ -1654,9 +2015,7 @@
         const r1Standing = f.standingRolls?.[0] || f.standingRoll1 || [];
         const isSplit = (f.rolls[0] !== undefined && f.rolls[0] < 10 && typeof isBowlingSplit === 'function' && isBowlingSplit(r1Standing));
 
-        let r1 = f.rolls[0] !== undefined ? (f.rolls[0] === 10 ? 'X' : (f.rolls[0] === 0 ? '-' : f.rolls[0])) : '';
-        let r2 = f.rolls[1] !== undefined ? (f.isSpare ? '/' : (f.rolls[1] === 10 ? 'X' : (f.rolls[1] === 0 ? '-' : f.rolls[1]))) : '';
-        let r3 = f.rolls[2] !== undefined ? (f.rolls[2] === 10 ? 'X' : (f.rolls[2] === 0 ? '-' : f.rolls[2])) : '';
+        const { r1, r2, r3 } = formatFrameRollsDisplay(f);
 
         const r1Display = isSplit
           ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-rose-500 text-rose-600 font-black text-[11px]" title="Split (${r1Standing.join('-')})">${r1}</span>`
@@ -1670,7 +2029,7 @@
           <div class="flex items-center justify-center gap-1 my-1 font-black text-xs">
             ${r1Display}
             <span class="${r2 === '/' ? 'text-[#70C04D]' : (r2 === 'X' ? 'text-[#23548F]' : 'text-slate-800')}">${r2}</span>
-            ${f.frameNumber === 10 ? `<span class="${r3 === 'X' ? 'text-[#23548F]' : 'text-slate-800'}">${r3}</span>` : ''}
+            ${f.frameNumber === 10 ? `<span class="${r3 === '/' ? 'text-[#70C04D]' : (r3 === 'X' ? 'text-[#23548F]' : 'text-slate-800')}">${r3}</span>` : ''}
           </div>
           <div class="text-[11px] font-black text-slate-900 pt-0.5 border-t border-slate-100">${f.score !== null && f.score !== undefined ? f.score : '-'}</div>
         `;
@@ -1689,6 +2048,21 @@
     };
     let editingRollIndex = 1;
     let editingFrameData = null;
+
+    function editLastRecordedFrame() {
+      let lastFrameNum = null;
+      for (let i = currentGameFrames.length - 1; i >= 0; i--) {
+        if (currentGameFrames[i] && Array.isArray(currentGameFrames[i].rolls) && currentGameFrames[i].rolls.length > 0) {
+          lastFrameNum = currentGameFrames[i].frameNumber || (i + 1);
+          break;
+        }
+      }
+      if (!lastFrameNum) {
+        alert("Es wurde noch kein Frame in diesem Spiel erfasst.");
+        return;
+      }
+      openEditFrameModal(lastFrameNum);
+    }
 
     function openEditFrameModal(frameNum) {
       if (frameNum < 1 || frameNum > 10) return;
@@ -1943,36 +2317,8 @@
     function updateEditFramePreview() {
       if (!editingFrameData) return;
       const rolls = editingFrameData.rolls || [];
-      let displayArr = [];
-
-      if (editingFrameData.frameNumber < 10) {
-        if (rolls[0] === 10) {
-          displayArr = ['X'];
-        } else {
-          displayArr.push(rolls[0] === 0 ? '-' : (rolls[0] !== undefined ? rolls[0] : ''));
-          if (rolls[1] !== undefined) {
-            if (rolls[0] + rolls[1] === 10) displayArr.push('/');
-            else if (rolls[1] === 0) displayArr.push('-');
-            else displayArr.push(rolls[1]);
-          }
-        }
-      } else {
-        // 10th frame
-        if (rolls[0] === 10) displayArr.push('X');
-        else displayArr.push(rolls[0] === 0 ? '-' : (rolls[0] !== undefined ? rolls[0] : ''));
-
-        if (rolls[1] !== undefined) {
-          if (rolls[0] === 10 && rolls[1] === 10) displayArr.push('X');
-          else if (rolls[0] < 10 && rolls[0] + rolls[1] === 10) displayArr.push('/');
-          else displayArr.push(rolls[1] === 0 ? '-' : rolls[1]);
-        }
-
-        if (rolls[2] !== undefined) {
-          if (rolls[2] === 10) displayArr.push('X');
-          else if (rolls[0] === 10 && rolls[1] < 10 && rolls[1] + rolls[2] === 10) displayArr.push('/');
-          else displayArr.push(rolls[2] === 0 ? '-' : rolls[2]);
-        }
-      }
+      const { r1, r2, r3 } = formatFrameRollsDisplay(editingFrameData);
+      const displayArr = [r1, r2, (editingFrameData.frameNumber === 10 ? r3 : '')].filter(x => x !== '');
 
       let typeStr = '-';
       if (editingFrameData.frameNumber < 10) {
@@ -2018,11 +2364,26 @@
       currentGameFrames[idx].isSpare = editingFrameData.isSpare;
       currentGameFrames[idx].isOpen = editingFrameData.isOpen;
 
+      if (currentFrameIndex === editingTarget.frameNumber) {
+        const savedRolls = currentGameFrames[idx].rolls || [];
+        if (idx < 9) {
+          if (currentGameFrames[idx].isStrike || savedRolls.length >= 2) {
+            currentFrameIndex = editingTarget.frameNumber + 1;
+            currentRollIndex = 1;
+            standingPinsState = [];
+          }
+        } else {
+          if (savedRolls.length >= 3 || (savedRolls.length === 2 && !currentGameFrames[idx].isStrike && !currentGameFrames[idx].isSpare)) {
+            currentFrameIndex = 11;
+            currentRollIndex = 1;
+            standingPinsState = [];
+          }
+        }
+      }
+
       computeBowlingScores();
       renderScoreboard();
-      if (currentFrameIndex === editingTarget.frameNumber) {
-        updatePinDeckVisuals();
-      }
+      updatePinDeckVisuals();
       autoSaveActiveSession();
 
       closeModal('modalEditFrame');
@@ -2192,77 +2553,42 @@
     }
 
     // ==========================================
-    // STATISTIKEN RENDERN
+    // STATISTIKEN BERECHNEN & RENDERN
     // ==========================================
-    function renderPlayerStats() {
-      if (!currentUser) return;
-      const oilFilter = document.getElementById('oilPatternFilter') ? document.getElementById('oilPatternFilter').value : 'all';
-
-      let playerDays = (appState.trainingDays || []).filter(d => d.playerId === currentUser.id);
-      if (oilFilter !== 'all') {
+    function calculateTrainingPlayerMetrics(playerId, oilFilter = 'all', yearFilter = 'all') {
+      let playerDays = ((appState && appState.trainingDays) || []).filter(d => d.playerId === playerId);
+      if (yearFilter && yearFilter !== 'all') {
+        playerDays = playerDays.filter(d => String(d.date || '').startsWith(String(yearFilter)));
+      }
+      if (oilFilter && oilFilter !== 'all') {
         playerDays = playerDays.filter(d => d.oilPattern === oilFilter);
       }
 
-      const summaryBadge = document.getElementById('playerFilterSummaryBadge');
-      if (summaryBadge) {
-        summaryBadge.textContent = `${playerDays.length} ${playerDays.length === 1 ? 'Trainingstag erfasst' : 'Trainingstage erfasst'}`;
-      }
-
-      let allGames = [];
+      const allGames = [];
       playerDays.forEach(d => {
         (d.games || []).forEach(g => allGames.push({ ...g, date: d.date, oilPattern: d.oilPattern }));
       });
 
+      const daysCount = playerDays.length;
+      const gamesCount = allGames.length;
       const totalPins = allGames.reduce((acc, g) => acc + (g.totalPins || 0), 0);
-      const avg = allGames.length > 0 ? (totalPins / allGames.length).toFixed(2) : '0.00';
-      const pinScores = allGames.map(g => g.totalPins);
-      const high = pinScores.length > 0 ? Math.max(...pinScores) : '-';
-      const low = pinScores.length > 0 ? Math.min(...pinScores) : '-';
+      const avg = gamesCount > 0 ? parseFloat((totalPins / gamesCount).toFixed(2)) : 0;
+      const pinScores = allGames.map(g => g.totalPins || 0);
+      const high = pinScores.length > 0 ? Math.max(...pinScores) : 0;
+      const low = pinScores.length > 0 ? Math.min(...pinScores) : 0;
 
-      document.getElementById('statTrainingAvg').textContent = avg;
-      document.getElementById('statHighGame').textContent = high;
-      document.getElementById('statLowGame').textContent = low;
-      document.getElementById('statGamesCount').textContent = allGames.length;
-      document.getElementById('statTotalPins').textContent = `${totalPins.toLocaleString('de-DE')} Pins`;
-
-      // Vergleich mit Ligaschnitt
-      let leagueAvg = null;
-      try {
-        const clubStats = calculateClubWidePlayerStats('all', appState);
-        const leaguePlayer = (clubStats || []).find(p => p.id === currentUser.id);
-        if (leaguePlayer && leaguePlayer.gamesPlayed > 0) {
-          leagueAvg = leaguePlayer.average;
-        }
-      } catch(e) {
-        console.warn("Ligaschnitt-Vergleich konnte nicht berechnet werden", e);
-      }
-      const compBadge = document.getElementById('statLeagueCompareBadge');
-      if (compBadge) {
-        if (leagueAvg && allGames.length > 0) {
-          const diff = (parseFloat(avg) - leagueAvg).toFixed(2);
-          const sign = diff >= 0 ? '+' : '';
-          compBadge.textContent = `Liga: ${leagueAvg.toFixed(2)} (${sign}${diff})`;
-          compBadge.className = diff >= 0 ? "text-[10px] font-bold text-emerald-600 block" : "text-[10px] font-bold text-rose-600 block";
-        } else {
-          compBadge.textContent = "vs. Liga: Keine Ligadaten";
-          compBadge.className = "text-[10px] font-bold text-slate-500 block";
-        }
-      }
-
-      // Pin-Level Schwachstellen-Analyse & Quoten
       let detailedFramesCount = 0;
       let strikesCount = 0;
       let sparesCount = 0;
       let openCount = 0;
-      let turkeysCount = 0;
+      let turkeysCount = 0;       // Je 3 Strikes in Folge
+      let chains3PlusCount = 0;   // Anzahl eigenständiger Strike-Ketten mit mindestens 3 Strikes (Turkey+)
       let longestChain = 0;
 
       let pin10Chances = 0;
       let pin10Converted = 0;
-
       let pin7Chances = 0;
       let pin7Converted = 0;
-
       let splitChances = 0;
       let splitConverted = 0;
 
@@ -2272,33 +2598,40 @@
           g.frames.forEach(f => {
             detailedFramesCount++;
             const rolls = f.rolls || [];
+            const fNum = f.frameNumber;
 
-            // Strike / Spare / Open Auswertung
-            if (f.frameNumber === 10) {
+            if (fNum === 10) {
               if (rolls[0] === 10) {
                 strikesCount++;
                 currentChain++;
                 if (currentChain > longestChain) longestChain = currentChain;
+                if (currentChain === 3) chains3PlusCount++;
                 if (currentChain >= 3 && currentChain % 3 === 0) turkeysCount++;
 
                 if (rolls[1] === 10) {
                   strikesCount++;
                   currentChain++;
                   if (currentChain > longestChain) longestChain = currentChain;
+                  if (currentChain === 3) chains3PlusCount++;
                   if (currentChain >= 3 && currentChain % 3 === 0) turkeysCount++;
 
                   if (rolls[2] === 10) {
                     strikesCount++;
                     currentChain++;
                     if (currentChain > longestChain) longestChain = currentChain;
+                    if (currentChain === 3) chains3PlusCount++;
                     if (currentChain >= 3 && currentChain % 3 === 0) turkeysCount++;
                   } else {
                     currentChain = 0;
                   }
                 } else {
                   currentChain = 0;
-                  if (rolls[1] !== undefined && rolls[2] !== undefined && (rolls[1] + rolls[2] === 10)) {
-                    sparesCount++;
+                  if (rolls[1] !== undefined && rolls[2] !== undefined) {
+                    if (rolls[1] + rolls[2] === 10) {
+                      sparesCount++;
+                    } else {
+                      openCount++;
+                    }
                   }
                 }
               } else {
@@ -2315,11 +2648,11 @@
                 }
               }
             } else {
-              // Frames 1-9
               if (f.isStrike || rolls[0] === 10) {
                 strikesCount++;
                 currentChain++;
                 if (currentChain > longestChain) longestChain = currentChain;
+                if (currentChain === 3) chains3PlusCount++;
                 if (currentChain >= 3 && currentChain % 3 === 0) turkeysCount++;
               } else {
                 currentChain = 0;
@@ -2331,24 +2664,18 @@
               }
             }
 
-            // Pin 10, Pin 7 und Split Analyse
             const r1Standing = f.standingRolls?.[0] || f.standingRoll1 || [];
             if (r1Standing.length > 0) {
               const isSpareConverted = f.isSpare || (rolls.length >= 2 && (rolls[0] + rolls[1] === 10));
-
-              // 10er-Pin Single-Pin Chance
               if (r1Standing.length === 1 && r1Standing[0] === 10) {
                 pin10Chances++;
                 if (isSpareConverted) pin10Converted++;
               }
-              // 7er-Pin Single-Pin Chance
               if (r1Standing.length === 1 && r1Standing[0] === 7) {
                 pin7Chances++;
                 if (isSpareConverted) pin7Converted++;
               }
-              // Split Erkennung nach USBC & DBU Regeln (Kopfpin gefallen, mindestens 2 Pins mit Lücke)
-              const isSplit = isBowlingSplit(r1Standing);
-              if (isSplit) {
+              if (isBowlingSplit(r1Standing)) {
                 splitChances++;
                 if (isSpareConverted) splitConverted++;
               }
@@ -2357,37 +2684,264 @@
         }
       });
 
-      document.getElementById('statDetailedFramesCount').textContent = `${detailedFramesCount} Frames`;
-      document.getElementById('statStrikesCount').textContent = strikesCount;
-      document.getElementById('statLongestChain').textContent = longestChain > 0 ? `Längste Kette: ${longestChain} in Folge` : 'Längste Kette: -';
-      document.getElementById('statTurkeysCount').textContent = turkeysCount;
+      const strikeRate = detailedFramesCount > 0 ? Number(((strikesCount / detailedFramesCount) * 100).toFixed(1)) : null;
+      // Räum-Quote = Spares im Verhältnis zu (Spares + Offene Frames) — Strikes werden herausgerechnet!
+      const spareAttempts = sparesCount + openCount;
+      const spareRate = spareAttempts > 0 ? Number(((sparesCount / spareAttempts) * 100).toFixed(1)) : null;
+      const openRate = detailedFramesCount > 0 ? Number(((openCount / detailedFramesCount) * 100).toFixed(1)) : null;
+      const splitRate = splitChances > 0 ? Number(((splitConverted / splitChances) * 100).toFixed(1)) : null;
 
-      const strikeRate = detailedFramesCount > 0 ? ((strikesCount / detailedFramesCount) * 100).toFixed(1) : '-';
-      const spareRate = detailedFramesCount > 0 ? ((sparesCount / detailedFramesCount) * 100).toFixed(1) : '-';
-      const openRate = detailedFramesCount > 0 ? ((openCount / detailedFramesCount) * 100).toFixed(1) : '-';
+      return {
+        playerId,
+        daysCount,
+        gamesCount,
+        allGames,
+        totalPins,
+        avg,
+        avgFormatted: avg.toFixed(2),
+        high,
+        low,
+        detailedFramesCount,
+        strikesCount,
+        sparesCount,
+        openCount,
+        spareAttempts,
+        turkeysCount,
+        chains3PlusCount,
+        longestChain,
+        strikeRate,
+        spareRate,
+        openRate,
+        pin10Chances,
+        pin10Converted,
+        pin7Chances,
+        pin7Converted,
+        splitChances,
+        splitConverted,
+        splitRate
+      };
+    }
+    window.calculateTrainingPlayerMetrics = calculateTrainingPlayerMetrics;
 
-      document.getElementById('statStrikeQuote').textContent = strikeRate !== '-' ? `${strikeRate} %` : '- %';
-      document.getElementById('statSpareQuote').textContent = spareRate !== '-' ? `${spareRate} %` : '- %';
-      document.getElementById('statOpenQuote').textContent = openRate !== '-' ? `${openRate} %` : '- %';
+    function renderPlayerStats() {
+      if (!currentUser) return;
+      renderTrainingYearPills('playerTrainingYearsBar', selectedPlayerTrainingYear, 'setPlayerTrainingYear');
+
+      const oilFilter = document.getElementById('oilPatternFilter') ? document.getElementById('oilPatternFilter').value : 'all';
+      const m = calculateTrainingPlayerMetrics(currentUser.id, oilFilter, selectedPlayerTrainingYear);
+
+      const summaryBadge = document.getElementById('playerFilterSummaryBadge');
+      if (summaryBadge) {
+        const yearPrefix = selectedPlayerTrainingYear !== 'all' ? `${selectedPlayerTrainingYear}: ` : '';
+        summaryBadge.textContent = `${yearPrefix}${m.daysCount} ${m.daysCount === 1 ? 'Trainingstag erfasst' : 'Trainingstage erfasst'}`;
+      }
+
+      document.getElementById('statTrainingAvg').textContent = m.avgFormatted;
+      document.getElementById('statHighGame').textContent = m.gamesCount > 0 ? m.high : '-';
+      document.getElementById('statLowGame').textContent = m.gamesCount > 0 ? m.low : '-';
+      document.getElementById('statGamesCount').textContent = m.gamesCount;
+      document.getElementById('statTotalPins').textContent = `${m.totalPins.toLocaleString('de-DE')} Pins`;
+
+      // Vergleich mit Liga-Statistik (alle Saisons)
+      let leaguePlayer = null;
+      try {
+        const clubStats = calculateClubWidePlayerStats('all', appState);
+        const found = (clubStats || []).find(p => p.id === currentUser.id);
+        if (found && found.gamesPlayed > 0) {
+          leaguePlayer = found;
+        }
+      } catch(e) {
+        console.warn("Ligaschnitt-Vergleich konnte nicht berechnet werden", e);
+      }
+
+      const compBadge = document.getElementById('statLeagueCompareBadge');
+      if (compBadge) {
+        if (leaguePlayer && m.gamesCount > 0) {
+          const diff = (m.avg - leaguePlayer.average).toFixed(2);
+          const sign = diff >= 0 ? '+' : '';
+          compBadge.textContent = `Liga: ${leaguePlayer.average.toFixed(2)} (${sign}${diff})`;
+          compBadge.className = diff >= 0 ? "text-[10px] font-bold text-emerald-600 block" : "text-[10px] font-bold text-rose-600 block";
+        } else {
+          compBadge.textContent = "vs. Liga: Keine Ligadaten";
+          compBadge.className = "text-[10px] font-bold text-slate-500 block";
+        }
+      }
+
+      // Erweiterte Vergleichskarte: Vergleich Training Liga
+      const tvlTrainAvgEl = document.getElementById('tvlTrainAvg');
+      const tvlLeagueAvgEl = document.getElementById('tvlLeagueAvg');
+      const tvlAvgDiffBadge = document.getElementById('tvlAvgDiffBadge');
+      const tvlTrainHighEl = document.getElementById('tvlTrainHigh');
+      const tvlLeagueHighEl = document.getElementById('tvlLeagueHigh');
+      const tvlHighDiffBadge = document.getElementById('tvlHighDiffBadge');
+      const tvlTrainLowEl = document.getElementById('tvlTrainLow');
+      const tvlLeagueLowEl = document.getElementById('tvlLeagueLow');
+      const tvlLowDiffBadge = document.getElementById('tvlLowDiffBadge');
+      const tvlTrainVolEl = document.getElementById('tvlTrainVolume');
+      const tvlLeagueVolEl = document.getElementById('tvlLeagueVolume');
+      const tvlGamesBadge = document.getElementById('tvlGamesBadge');
+
+      if (tvlTrainAvgEl) tvlTrainAvgEl.textContent = m.gamesCount > 0 ? m.avgFormatted : '-';
+      if (tvlTrainHighEl) tvlTrainHighEl.textContent = m.gamesCount > 0 ? m.high : '-';
+      if (tvlTrainLowEl) tvlTrainLowEl.textContent = m.gamesCount > 0 ? m.low : '-';
+      if (tvlTrainVolEl) tvlTrainVolEl.textContent = `${m.gamesCount} / ${m.chains3PlusCount}`;
+
+      if (leaguePlayer) {
+        if (tvlLeagueAvgEl) tvlLeagueAvgEl.textContent = leaguePlayer.average.toFixed(2);
+        if (tvlLeagueHighEl) tvlLeagueHighEl.textContent = leaguePlayer.highGame > 0 ? leaguePlayer.highGame : '-';
+        if (tvlLeagueLowEl) tvlLeagueLowEl.textContent = leaguePlayer.lowGame > 0 ? leaguePlayer.lowGame : '-';
+        if (tvlLeagueVolEl) tvlLeagueVolEl.textContent = `${leaguePlayer.gamesPlayed} / ${leaguePlayer.totalDrilling || 0}`;
+        if (tvlGamesBadge) tvlGamesBadge.textContent = `${m.gamesCount} vs. ${leaguePlayer.gamesPlayed}`;
+
+        if (m.gamesCount > 0) {
+          const avgDiff = m.avg - leaguePlayer.average;
+          const avgDiffStr = `${avgDiff >= 0 ? '+' : ''}${avgDiff.toFixed(2)}`;
+          if (tvlAvgDiffBadge) {
+            tvlAvgDiffBadge.textContent = avgDiffStr;
+            tvlAvgDiffBadge.className = avgDiff >= 0
+              ? "text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700"
+              : "text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-100 text-rose-700";
+          }
+
+          if (tvlHighDiffBadge && leaguePlayer.highGame > 0) {
+            const hDiff = m.high - leaguePlayer.highGame;
+            tvlHighDiffBadge.textContent = `${hDiff >= 0 ? '+' : ''}${hDiff}`;
+            tvlHighDiffBadge.className = hDiff >= 0
+              ? "text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700"
+              : "text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-100 text-rose-700";
+          }
+
+          if (tvlLowDiffBadge && leaguePlayer.lowGame > 0) {
+            const lDiff = m.low - leaguePlayer.lowGame;
+            tvlLowDiffBadge.textContent = `${lDiff >= 0 ? '+' : ''}${lDiff}`;
+            tvlLowDiffBadge.className = lDiff >= 0
+              ? "text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700"
+              : "text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-100 text-rose-700";
+          }
+        } else {
+          if (tvlAvgDiffBadge) { tvlAvgDiffBadge.textContent = '-'; tvlAvgDiffBadge.className = "text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"; }
+          if (tvlHighDiffBadge) { tvlHighDiffBadge.textContent = '-'; tvlHighDiffBadge.className = "text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"; }
+          if (tvlLowDiffBadge) { tvlLowDiffBadge.textContent = '-'; tvlLowDiffBadge.className = "text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"; }
+        }
+      } else {
+        if (tvlLeagueAvgEl) tvlLeagueAvgEl.textContent = '-';
+        if (tvlLeagueHighEl) tvlLeagueHighEl.textContent = '-';
+        if (tvlLeagueLowEl) tvlLeagueLowEl.textContent = '-';
+        if (tvlLeagueVolEl) tvlLeagueVolEl.textContent = '- / -';
+        if (tvlGamesBadge) tvlGamesBadge.textContent = `${m.gamesCount} vs. 0`;
+        if (tvlAvgDiffBadge) { tvlAvgDiffBadge.textContent = '-'; tvlAvgDiffBadge.className = "text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"; }
+        if (tvlHighDiffBadge) { tvlHighDiffBadge.textContent = '-'; tvlHighDiffBadge.className = "text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"; }
+        if (tvlLowDiffBadge) { tvlLowDiffBadge.textContent = '-'; tvlLowDiffBadge.className = "text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"; }
+      }
+
+      document.getElementById('statDetailedFramesCount').textContent = `${m.detailedFramesCount} Frames`;
+      document.getElementById('statStrikesCount').textContent = m.strikesCount;
+      document.getElementById('statLongestChain').textContent = m.longestChain > 0 ? `Längste Kette: ${m.longestChain} in Folge` : 'Längste Kette: -';
+      document.getElementById('statTurkeysCount').textContent = m.turkeysCount;
+
+      document.getElementById('statStrikeQuote').textContent = m.strikeRate !== null ? `${m.strikeRate.toFixed(1)} %` : '- %';
+      document.getElementById('statSpareQuote').textContent = m.spareRate !== null ? `${m.spareRate.toFixed(1)} %` : '- %';
+      const spareSubEl = document.getElementById('statSpareQuoteSub');
+      if (spareSubEl) {
+        spareSubEl.textContent = m.spareAttempts > 0 ? `${m.sparesCount}/${m.spareAttempts} Räumversuche` : 'ohne Strikes';
+      }
+      document.getElementById('statOpenQuote').textContent = m.openRate !== null ? `${m.openRate.toFixed(1)} %` : '- %';
 
       // Pin 10
-      const p10Rate = pin10Chances > 0 ? `${((pin10Converted / pin10Chances) * 100).toFixed(1)} % (${pin10Converted}/${pin10Chances})` : 'Keine Statistik vorhanden';
+      const p10Rate = m.pin10Chances > 0 ? `${((m.pin10Converted / m.pin10Chances) * 100).toFixed(1)} % (${m.pin10Converted}/${m.pin10Chances})` : 'Keine Statistik vorhanden';
       document.getElementById('statPin10Rate').textContent = p10Rate;
-      document.getElementById('statPin10Bar').style.width = pin10Chances > 0 ? `${(pin10Converted / pin10Chances) * 100}%` : '0%';
+      document.getElementById('statPin10Bar').style.width = m.pin10Chances > 0 ? `${(m.pin10Converted / m.pin10Chances) * 100}%` : '0%';
 
       // Pin 7
-      const p7Rate = pin7Chances > 0 ? `${((pin7Converted / pin7Chances) * 100).toFixed(1)} % (${pin7Converted}/${pin7Chances})` : 'Keine Statistik vorhanden';
+      const p7Rate = m.pin7Chances > 0 ? `${((m.pin7Converted / m.pin7Chances) * 100).toFixed(1)} % (${m.pin7Converted}/${m.pin7Chances})` : 'Keine Statistik vorhanden';
       document.getElementById('statPin7Rate').textContent = p7Rate;
-      document.getElementById('statPin7Bar').style.width = pin7Chances > 0 ? `${(pin7Converted / pin7Chances) * 100}%` : '0%';
+      document.getElementById('statPin7Bar').style.width = m.pin7Chances > 0 ? `${(m.pin7Converted / m.pin7Chances) * 100}%` : '0%';
 
       // Split
-      const splitRate = splitChances > 0 ? `${((splitConverted / splitChances) * 100).toFixed(1)} % (${splitConverted}/${splitChances})` : 'Keine Statistik vorhanden';
-      document.getElementById('statSplitRate').textContent = splitRate;
-      document.getElementById('statSplitBar').style.width = splitChances > 0 ? `${(splitConverted / splitChances) * 100}%` : '0%';
+      const splitRateStr = m.splitChances > 0 ? `${((m.splitConverted / m.splitChances) * 100).toFixed(1)} % (${m.splitConverted}/${m.splitChances})` : 'Keine Statistik vorhanden';
+      document.getElementById('statSplitRate').textContent = splitRateStr;
+      document.getElementById('statSplitBar').style.width = m.splitChances > 0 ? `${(m.splitConverted / m.splitChances) * 100}%` : '0%';
 
-      // Historie der Trainingstage aktualisieren
+      // Jahresvergleich, Historie & Diagramme aktualisieren
+      renderPlayerYearlyProgression();
       renderHistoryList();
       renderPlayerCharts();
+    }
+
+    function renderPlayerYearlyProgression() {
+      if (!currentUser) return;
+      const tbody = document.getElementById('playerYearlyProgressionBody');
+      if (!tbody) return;
+
+      const oilFilter = document.getElementById('oilPatternFilter') ? document.getElementById('oilPatternFilter').value : 'all';
+      const years = (typeof getTrainingYears === 'function' ? getTrainingYears(appState) : [new Date().getFullYear()])
+        .slice()
+        .sort((a, b) => a - b); // Chronologisch (ältestes -> neuestes) für klaren Vorjahresvergleich
+
+      const rows = years.map(yr => ({
+        year: yr,
+        metrics: calculateTrainingPlayerMetrics(currentUser.id, oilFilter, String(yr))
+      }));
+
+      tbody.innerHTML = '';
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-4 text-center text-slate-500 italic">Noch keine Trainingsjahre vorhanden.</td></tr>';
+        return;
+      }
+
+      // Vorjahres-Differenz (gegen das jeweils vorherige Jahr mit Spielen)
+      let prevAvg = null;
+      let prevSpare = null;
+
+      const enriched = rows.map(r => {
+        const m = r.metrics;
+        const avgDelta = (m.gamesCount > 0 && prevAvg !== null) ? (m.avg - prevAvg) : null;
+        const spareDelta = (m.spareRate !== null && prevSpare !== null) ? (m.spareRate - prevSpare) : null;
+        if (m.gamesCount > 0) prevAvg = m.avg;
+        if (m.spareRate !== null) prevSpare = m.spareRate;
+        return { ...r, avgDelta, spareDelta };
+      });
+
+      // Neuestes Jahr oben darstellen
+      enriched.reverse().forEach(r => {
+        const m = r.metrics;
+        const isSelected = String(selectedPlayerTrainingYear) === String(r.year);
+        const tr = document.createElement('tr');
+        tr.className = `cursor-pointer transition border-b border-slate-100 ${isSelected ? 'bg-[#3E8370]/15 font-black' : 'hover:bg-slate-50'}`;
+        tr.title = `Klicken, um das Trainingsjahr ${r.year} auszuwählen`;
+        tr.onclick = () => setPlayerTrainingYear(isSelected ? 'all' : String(r.year));
+
+        let avgDeltaBadge = '';
+        if (r.avgDelta !== null) {
+          const sign = r.avgDelta >= 0 ? '+' : '';
+          const col = r.avgDelta >= 0 ? 'text-emerald-600' : 'text-rose-600';
+          avgDeltaBadge = `<span class="text-[10px] font-black ml-1 ${col}">(${sign}${r.avgDelta.toFixed(2)})</span>`;
+        }
+
+        let spareDeltaBadge = '';
+        if (r.spareDelta !== null) {
+          const sign = r.spareDelta >= 0 ? '+' : '';
+          const col = r.spareDelta >= 0 ? 'text-emerald-600' : 'text-rose-600';
+          spareDeltaBadge = `<span class="text-[10px] font-black ml-1 ${col}">(${sign}${r.spareDelta.toFixed(1)}%)</span>`;
+        }
+
+        const splitText = m.splitChances > 0 ? `${m.splitChances} (${m.splitConverted})` : '-';
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-black text-slate-900 flex items-center gap-1.5">
+            <span>${r.year}</span>
+            ${isSelected ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#3E8370] text-white">Aktiv</span>' : ''}
+          </td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-700">${m.daysCount}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-700">${m.gamesCount}</td>
+          <td class="py-2.5 px-3 text-right font-black text-[#3E8370]">${m.gamesCount > 0 ? m.avgFormatted : '-'}${avgDeltaBadge}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#70C04D]">${m.gamesCount > 0 ? m.high : '-'}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#23548F]">${m.strikeRate !== null ? `${m.strikeRate.toFixed(1)} %` : '-'}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#70C04D]">${m.spareRate !== null ? `${m.spareRate.toFixed(1)} %` : '-'}${spareDeltaBadge}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-700">${splitText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
     }
 
     let historySortField = 'date'; // 'date' | 'avg' | 'high'
@@ -2432,17 +2986,16 @@
 
       let playerDays = (appState.trainingDays || []).filter(d => d.playerId === currentUser.id);
 
+      if (selectedPlayerTrainingYear && selectedPlayerTrainingYear !== 'all') {
+        playerDays = playerDays.filter(d => String(d.date || '').startsWith(String(selectedPlayerTrainingYear)));
+      }
+
       if (oilFilter !== 'all') {
         playerDays = playerDays.filter(d => d.oilPattern === oilFilter);
       }
 
       const badge = document.getElementById('historyCountBadge');
       if (badge) badge.textContent = `${playerDays.length} ${playerDays.length === 1 ? 'Einheit' : 'Einheiten'}`;
-
-      const filterBadge = document.getElementById('historyOilFilterBadge');
-      if (filterBadge) {
-        filterBadge.textContent = oilFilter === 'all' ? 'Alle Ölbilder einbezogen' : `Gefiltert: ${oilFilter}`;
-      }
 
       if (playerDays.length === 0) {
         container.innerHTML = '<p class="text-slate-500 italic p-4 text-center bg-slate-50 rounded-xl border border-dashed border-[#A499A7]">Keine Trainingstage für das ausgewählte Ölbild vorhanden.</p>';
@@ -2512,6 +3065,10 @@
       if (!currentUser) return;
       const oilFilter = document.getElementById('dedicatedHistoryOilFilter') ? document.getElementById('dedicatedHistoryOilFilter').value : 'all';
       let playerDays = (appState.trainingDays || []).filter(d => d.playerId === currentUser.id);
+
+      if (selectedPlayerTrainingYear && selectedPlayerTrainingYear !== 'all') {
+        playerDays = playerDays.filter(d => String(d.date || '').startsWith(String(selectedPlayerTrainingYear)));
+      }
 
       if (oilFilter !== 'all') {
         playerDays = playerDays.filter(d => d.oilPattern === oilFilter);
@@ -2589,7 +3146,7 @@
       }
 
       document.getElementById('dayDetailTitle').textContent = `Trainingstag vom ${formatDate(day.date)}`;
-      document.getElementById('dayDetailMeta').textContent = `${day.center || 'PaderBowling (Heimatbahn)'} • Ölbild: ${day.oilPattern || 'Hausölung'}`;
+      document.getElementById('dayDetailMeta').textContent = `${day.center || 'PaderBowling (Heimatbahn)'} • Ölbild: ${day.oilPattern || 'Open'}`;
 
       const games = day.games || [];
       const totalPins = games.reduce((acc, g) => acc + (g.totalPins || 0), 0);
@@ -2633,9 +3190,8 @@
                       const r1Standing = f.standingRolls?.[0] || f.standingRoll1 || [];
                       const isSplit = (f.rolls[0] !== undefined && f.rolls[0] < 10 && typeof isBowlingSplit === 'function' && isBowlingSplit(r1Standing));
 
-                      let r1 = f.rolls[0] !== undefined ? (f.rolls[0] === 10 ? 'X' : (f.rolls[0] === 0 ? '-' : f.rolls[0])) : '';
-                      let r2 = f.rolls[1] !== undefined ? (f.isSpare ? '/' : (f.rolls[1] === 10 ? 'X' : (f.rolls[1] === 0 ? '-' : f.rolls[1]))) : '';
-                      let r3 = f.rolls[2] !== undefined ? (f.rolls[2] === 10 ? 'X' : (f.rolls[2] === 0 ? '-' : f.rolls[2])) : '';
+                      const fObj = { ...f, frameNumber: f.frameNumber || (fIdx + 1) };
+                      const { r1, r2, r3 } = formatFrameRollsDisplay(fObj);
 
                       const r1Display = isSplit
                         ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-rose-500 text-rose-600 font-black text-[10px]" title="Split: ${r1Standing.join('-')}">${r1}</span>`
@@ -2650,7 +3206,7 @@
                           <div class="flex items-center justify-center gap-1 my-1 font-black text-xs">
                             ${r1Display}
                             <span class="${r2 === '/' ? 'text-[#70C04D]' : (r2 === 'X' ? 'text-[#23548F]' : 'text-slate-800')}">${r2}</span>
-                            ${(f.frameNumber === 10 || fIdx === 9) ? `<span class="${r3 === 'X' ? 'text-[#23548F]' : 'text-slate-800'}">${r3}</span>` : ''}
+                            ${(f.frameNumber === 10 || fIdx === 9) ? `<span class="${r3 === '/' ? 'text-[#70C04D]' : (r3 === 'X' ? 'text-[#23548F]' : 'text-slate-800')}">${r3}</span>` : ''}
                           </div>
                           <div class="text-[11px] font-black text-slate-900 pt-0.5 border-t border-slate-100">${f.score !== null && f.score !== undefined ? f.score : '-'}</div>
                         </div>
@@ -2686,32 +3242,17 @@
         });
       }
 
-      const delBtn = document.getElementById('btnDeleteDayFromDetail');
-      if (delBtn) {
-        delBtn.onclick = () => deleteTrainingDay(day.id);
-      }
-
       openModal('modalTrainingDayDetail');
     }
 
-    function deleteTrainingDay(dayId) {
-      if (confirm("Möchtest du diesen Trainingstag wirklich unwiderruflich löschen?")) {
-        appState.deletedTrainingDayIds = appState.deletedTrainingDayIds || [];
-        if (!appState.deletedTrainingDayIds.includes(dayId)) {
-          appState.deletedTrainingDayIds.push(dayId);
-        }
-        appState.trainingDays = (appState.trainingDays || []).filter(d => d.id !== dayId);
-        saveAppState(appState);
-        closeModal('modalTrainingDayDetail');
-        renderPlayerStats();
-        if (activeTab === 'history') renderDedicatedHistoryTab();
-        renderClubStats();
-        alert("Trainingstag wurde gelöscht.");
-      }
-    }
-
     function renderClubStats() {
-      const allDays = (appState.trainingDays || []).filter(d => d && !d.id?.startsWith('train_test_') && d.id !== 'train_test_1795165622725');
+      renderTrainingYearPills('clubTrainingYearsBar', selectedClubTrainingYear, 'setClubTrainingYear');
+
+      const allDays = (appState.trainingDays || []).filter(d => {
+        if (!d || d.id?.startsWith('train_test_') || d.id === 'train_test_1795165622725') return false;
+        if (selectedClubTrainingYear !== 'all' && d.date && !String(d.date).startsWith(selectedClubTrainingYear + '-')) return false;
+        return true;
+      });
       const playerMap = {};
 
       allDays.forEach(d => {
@@ -2760,11 +3301,11 @@
 
       // Spaltenköpfe hervorheben & Indikatoren aktualisieren
       const sortHeaders = [
-        { id: 'thClubDays', key: 'daysCount', label: 'Tage' },
-        { id: 'thClubGames', key: 'gamesCount', label: 'Spiele' },
-        { id: 'thClubPins', key: 'totalPins', label: 'Pins' },
         { id: 'thClubAvg', key: 'average', label: 'Schnitt' },
-        { id: 'thClubHigh', key: 'highGame', label: 'High' }
+        { id: 'thClubHigh', key: 'highGame', label: 'High Game' },
+        { id: 'thClubPins', key: 'totalPins', label: 'Pins' },
+        { id: 'thClubGames', key: 'gamesCount', label: 'Spiele' },
+        { id: 'thClubDays', key: 'daysCount', label: 'Tage' }
       ];
 
       const arrow = clubSortDirection === 'desc' ? '▼' : '▲';
@@ -2812,11 +3353,11 @@
                 ${idx + 1}
               </td>
               <td class="py-2.5 px-3 font-bold text-slate-900">${p.name}</td>
-              ${tdDays}
-              ${tdGames}
-              ${tdPins}
               ${tdAvg}
               ${tdHigh}
+              ${tdPins}
+              ${tdGames}
+              ${tdDays}
             `;
             tbody.appendChild(tr);
           });
@@ -2838,8 +3379,117 @@
           document.getElementById('clubRecordBestAvg').textContent = sortedByAvg[0].average.toFixed(2);
           document.getElementById('clubRecordAvgHolder').textContent = `${sortedByAvg[0].name} (${sortedByAvg[0].gamesCount} Spiele)`;
         }
+      } else {
+        document.getElementById('clubRecordHighGame').textContent = '-';
+        document.getElementById('clubRecordHighHolder').textContent = 'Keine Daten';
+        document.getElementById('clubRecordMostGames').textContent = '-';
+        document.getElementById('clubRecordGamesHolder').textContent = 'Keine Daten';
+        document.getElementById('clubRecordBestAvg').textContent = '-';
+        document.getElementById('clubRecordAvgHolder').textContent = 'Keine Daten';
       }
+      renderClubYearlyProgression();
       renderClubCharts();
+    }
+
+    function renderClubYearlyProgression() {
+      const tbody = document.getElementById('clubYearlyProgressionBody');
+      if (!tbody) return;
+
+      const years = (typeof getTrainingYears === 'function' ? getTrainingYears(appState) : [new Date().getFullYear()])
+        .slice()
+        .sort((a, b) => a - b); // Chronologisch für Vorjahresvergleich
+
+      tbody.innerHTML = '';
+      if (years.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-4 text-center text-slate-500 italic">Noch keine Trainingsjahre vorhanden.</td></tr>';
+        return;
+      }
+
+      const validClubDays = (appState.trainingDays || []).filter(d => {
+        if (!d || d.id?.startsWith('train_test_') || d.id === 'train_test_1795165622725') return false;
+        return (appState.players || []).some(x => x.id === d.playerId);
+      });
+
+      const rows = years.map(yr => {
+        const prefix = String(yr) + '-';
+        const yearDays = validClubDays.filter(d => d.date && String(d.date).startsWith(prefix));
+        const activePlayers = new Set();
+        const yearGames = [];
+        let totalPins = 0;
+        let highGame = 0;
+
+        yearDays.forEach(d => {
+          activePlayers.add(d.playerId);
+          (d.games || []).forEach(g => {
+            yearGames.push(g);
+            const pins = g.totalPins || 0;
+            totalPins += pins;
+            if (pins > highGame) highGame = pins;
+          });
+        });
+
+        const gamesCount = yearGames.length;
+        const avg = gamesCount > 0 ? (totalPins / gamesCount) : 0;
+        const fm = calculateFrameMetrics(yearGames);
+
+        return {
+          year: yr,
+          playersCount: activePlayers.size,
+          daysCount: yearDays.length,
+          gamesCount,
+          avg,
+          highGame,
+          strikeRate: fm.detailedFramesCount > 0 ? fm.strikeRate : null,
+          spareRate: fm.spareAttempts > 0 ? fm.spareRate : null
+        };
+      });
+
+      let prevAvg = null;
+      let prevSpare = null;
+      const enriched = rows.map(r => {
+        const avgDelta = (r.gamesCount > 0 && prevAvg !== null) ? (r.avg - prevAvg) : null;
+        const spareDelta = (r.spareRate !== null && prevSpare !== null) ? (r.spareRate - prevSpare) : null;
+        if (r.gamesCount > 0) prevAvg = r.avg;
+        if (r.spareRate !== null) prevSpare = r.spareRate;
+        return { ...r, avgDelta, spareDelta };
+      });
+
+      enriched.reverse().forEach(r => {
+        const isSelected = String(selectedClubTrainingYear) === String(r.year);
+        const tr = document.createElement('tr');
+        tr.className = `cursor-pointer transition border-b border-slate-100 ${isSelected ? 'bg-[#23548F]/10 font-black' : 'hover:bg-slate-50'}`;
+        tr.title = `Klicken, um die Vereinsstatistik für ${r.year} auszuwählen`;
+        tr.onclick = () => setClubTrainingYear(isSelected ? 'all' : String(r.year));
+
+        let avgDeltaBadge = '';
+        if (r.avgDelta !== null) {
+          const sign = r.avgDelta >= 0 ? '+' : '';
+          const col = r.avgDelta >= 0 ? 'text-emerald-600' : 'text-rose-600';
+          avgDeltaBadge = `<span class="text-[10px] font-black ml-1 ${col}">(${sign}${r.avgDelta.toFixed(2)})</span>`;
+        }
+
+        let spareDeltaBadge = '';
+        if (r.spareDelta !== null) {
+          const sign = r.spareDelta >= 0 ? '+' : '';
+          const col = r.spareDelta >= 0 ? 'text-emerald-600' : 'text-rose-600';
+          spareDeltaBadge = `<span class="text-[10px] font-black ml-1 ${col}">(${sign}${r.spareDelta.toFixed(1)}%)</span>`;
+        }
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-black text-slate-900 flex items-center gap-1.5">
+            <span>${r.year}</span>
+            ${isSelected ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#23548F] text-white">Aktiv</span>' : ''}
+          </td>
+          <td class="py-2.5 px-3 text-right text-slate-700">${r.playersCount}</td>
+          <td class="py-2.5 px-3 text-right text-slate-700">${r.daysCount}</td>
+          <td class="py-2.5 px-3 text-right text-slate-700 font-semibold">${r.gamesCount}</td>
+          <td class="py-2.5 px-3 text-right font-black text-[#3E8370]">${r.gamesCount > 0 ? r.avg.toFixed(2) : '-'}${avgDeltaBadge}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#70C04D]">${r.gamesCount > 0 ? r.highGame : '-'}</td>
+          <td class="py-2.5 px-3 text-right text-slate-700">${r.strikeRate !== null ? r.strikeRate.toFixed(1) + '%' : '-'}</td>
+          <td class="py-2.5 px-3 text-right font-semibold text-[#23548F]">${r.spareRate !== null ? r.spareRate.toFixed(1) + '%' : '-'}${spareDeltaBadge}</td>
+        `;
+        tbody.appendChild(tr);
+      });
     }
 
     function setClubSort(key) {
@@ -2875,14 +3525,20 @@
     let clubProgressionMetric = 'pins'; // 'pins' oder 'avg'
 
     const OIL_PATTERN_COLORS = {
-      'Hausölung (Standard)': '#3E8370',
-      'PBA Shark (lang)': '#23548F',
-      'PBA Chameleon (mittel)': '#E8C543',
-      'PBA Cheetah (kurz)': '#DE4341',
-      'PBA Viper (mittel)': '#8E44AD',
-      'Sportölung Flat (1:1)': '#D35400'
+      'Open': '#3E8370',
+      'Stone Street': '#23548F',
+      '2025 Junior Gold': '#E8C543',
+      'Route 66 (50)': '#DE4341',
+      'Beaten Path (40)': '#8E44AD',
+      'Winding Road V2': '#0284C7',
+      'Statue of Liberty': '#10B981',
+      'Wall Street': '#F59E0B',
+      'Helium': '#D35400',
+      'Dead Man´s Curve': '#DC2626',
+      '2021 USBC Team': '#4F46E5',
+      'QC Pattern': '#EC4899'
     };
-    const FALLBACK_OIL_COLORS = ['#0284c7', '#059669', '#d946ef', '#6366f1', '#14b8a6', '#f59e0b', '#ec4899'];
+    const FALLBACK_OIL_COLORS = ['#0284c7', '#059669', '#d946ef', '#6366f1', '#14b8a6', '#f59e0b', '#ec4899', '#8b5cf6', '#ef4444', '#0ea5e9', '#10b981', '#f97316'];
 
     function getOilPatternColor(patternName, index = 0) {
       if (patternName && OIL_PATTERN_COLORS[patternName]) {
@@ -2917,8 +3573,12 @@
                 strikesCount++;
                 if (rolls[1] === 10) strikesCount++;
                 if (rolls[2] === 10) strikesCount++;
-                if (rolls[1] !== 10 && rolls[1] !== undefined && rolls[2] !== undefined && (rolls[1] + rolls[2] === 10)) {
-                  sparesCount++;
+                if (rolls[1] !== 10 && rolls[1] !== undefined && rolls[2] !== undefined) {
+                  if (rolls[1] + rolls[2] === 10) {
+                    sparesCount++;
+                  } else {
+                    openCount++;
+                  }
                 }
               } else {
                 if (rolls.length >= 2 && (rolls[0] + rolls[1] === 10)) {
@@ -2941,8 +3601,9 @@
         }
       });
 
+      const spareAttempts = sparesCount + openCount;
       const strikeRate = detailedFramesCount > 0 ? Number(((strikesCount / detailedFramesCount) * 100).toFixed(1)) : 0;
-      const spareRate = detailedFramesCount > 0 ? Number(((sparesCount / detailedFramesCount) * 100).toFixed(1)) : 0;
+      const spareRate = spareAttempts > 0 ? Number(((sparesCount / spareAttempts) * 100).toFixed(1)) : 0;
       const openRate = detailedFramesCount > 0 ? Number(((openCount / detailedFramesCount) * 100).toFixed(1)) : 0;
 
       return {
@@ -2950,6 +3611,7 @@
         strikesCount,
         sparesCount,
         openCount,
+        spareAttempts,
         strikeRate,
         spareRate,
         openRate
@@ -2961,7 +3623,11 @@
       const secP = document.getElementById('tabContentPlayer');
       if (secP && secP.classList.contains('hidden')) return;
 
-      const playerDays = (appState.trainingDays || []).filter(d => d.playerId === currentUser.id);
+      const playerDays = (appState.trainingDays || []).filter(d => {
+        if (d.playerId !== currentUser.id) return false;
+        if (selectedPlayerTrainingYear !== 'all' && d.date && !String(d.date).startsWith(selectedPlayerTrainingYear + '-')) return false;
+        return true;
+      });
       const emptyNotice = document.getElementById('playerChartsEmptyNotice');
       const content = document.getElementById('playerChartsContent');
 
@@ -2976,7 +3642,7 @@
       // Gruppierung aller gespielten Ölbilder des Spielers
       const patternMap = {};
       playerDays.forEach(d => {
-        const pattern = d.oilPattern || 'Hausölung (Standard)';
+        const pattern = d.oilPattern || 'Open';
         if (!patternMap[pattern]) {
           patternMap[pattern] = {
             name: pattern,
@@ -3148,7 +3814,8 @@
                   label: (ctx) => {
                     const item = patterns[ctx.dataIndex];
                     if (item.detailedFramesCount === 0) return 'Keine Pin-Deck Daten vorhanden';
-                    return `${item.spareRate}% Räum-Quote (${item.sparesCount} von ${item.detailedFramesCount} Frames)`;
+                    if (item.spareAttempts === 0) return 'Keine Räumversuche (nur Strikes)';
+                    return `${item.spareRate}% Räum-Quote (${item.sparesCount} von ${item.spareAttempts} Räumversuchen)`;
                   }
                 }
               }
@@ -3197,7 +3864,11 @@
       const secC = document.getElementById('tabContentClub');
       if (secC && secC.classList.contains('hidden')) return;
 
-      const allDays = (appState.trainingDays || []).filter(d => d && !d.id?.startsWith('train_test_') && d.id !== 'train_test_1795165622725');
+      const allDays = (appState.trainingDays || []).filter(d => {
+        if (!d || d.id?.startsWith('train_test_') || d.id === 'train_test_1795165622725') return false;
+        if (selectedClubTrainingYear !== 'all' && d.date && !String(d.date).startsWith(selectedClubTrainingYear + '-')) return false;
+        return true;
+      });
       const emptyNotice = document.getElementById('clubChartsEmptyNotice');
       const content = document.getElementById('clubChartsContent');
 
@@ -3212,7 +3883,7 @@
       // Gruppierung aller Trainingstage nach Ölbild
       const patternMap = {};
       allDays.forEach(d => {
-        const pattern = d.oilPattern || 'Hausölung (Standard)';
+        const pattern = d.oilPattern || 'Open';
         if (!patternMap[pattern]) {
           patternMap[pattern] = {
             name: pattern,
@@ -3535,7 +4206,8 @@
                   label: (ctx) => {
                     const item = patterns[ctx.dataIndex];
                     if (item.detailedFramesCount === 0) return 'Keine Pin-Deck Frames erfasst';
-                    return `Vereins-Räum-Quote: ${item.spareRate}% (${item.sparesCount} von ${item.detailedFramesCount} Frames)`;
+                    if (item.spareAttempts === 0) return 'Keine Räumversuche (nur Strikes)';
+                    return `Vereins-Räum-Quote: ${item.spareRate}% (${item.sparesCount} von ${item.spareAttempts} Räumversuchen)`;
                   }
                 }
               }
@@ -3581,6 +4253,249 @@
       };
       window.addEventListener('paderbowler-theme-changed', renderActiveCharts);
     }
+
+    // ==========================================
+    // 1:1 QUARTETT (MITSPIELER VERGLEICHEN)
+    // ==========================================
+    function openQuartettModal() {
+      populateQuartettSelectors();
+      renderQuartettComparison();
+      openModal('modalQuartettComparison');
+    }
+    window.openQuartettModal = openQuartettModal;
+
+    function populateQuartettSelectors() {
+      const sel1 = document.getElementById('quartettPlayer1Select');
+      const sel2 = document.getElementById('quartettPlayer2Select');
+      if (!sel1 || !sel2) return;
+
+      const prev1 = sel1.value;
+      const prev2 = sel2.value;
+
+      const players = getTrainingLoginMembersList();
+
+      // Spielezahl für bessere Orientierung im Dropdown berechnen
+      const days = (appState && Array.isArray(appState.trainingDays)) ? appState.trainingDays : [];
+      const gamesByPlayer = {};
+      days.forEach(d => {
+        if (!d.playerId) return;
+        gamesByPlayer[d.playerId] = (gamesByPlayer[d.playerId] || 0) + (d.games ? d.games.length : 0);
+      });
+
+      const sorted = [...players].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'de'));
+
+      sel1.innerHTML = '';
+      sel2.innerHTML = '';
+
+      sorted.forEach(p => {
+        const disp = (typeof formatPlayerDisplayName === 'function') ? formatPlayerDisplayName(p) : (p.name || p.id);
+        const gCount = gamesByPlayer[p.id] || 0;
+        const label = gCount > 0 ? `${disp} (${gCount} Sp.)` : disp;
+
+        const o1 = document.createElement('option');
+        o1.value = p.id;
+        o1.textContent = label;
+        sel1.appendChild(o1);
+
+        const o2 = document.createElement('option');
+        o2.value = p.id;
+        o2.textContent = label;
+        sel2.appendChild(o2);
+      });
+
+      // Standard-Auswahl: Spieler 1 = aktueller Nutzer, Spieler 2 = anderer aktiver Trainingsspieler
+      const defaultP1 = prev1 || (currentUser ? currentUser.id : (sorted[0]?.id || ''));
+      if (defaultP1) sel1.value = defaultP1;
+
+      if (prev2 && prev2 !== sel1.value) {
+        sel2.value = prev2;
+      } else {
+        const otherActive = sorted.find(p => p.id !== sel1.value && (gamesByPlayer[p.id] || 0) > 0);
+        const otherFallback = sorted.find(p => p.id !== sel1.value);
+        if (otherActive) sel2.value = otherActive.id;
+        else if (otherFallback) sel2.value = otherFallback.id;
+      }
+    }
+
+    function renderQuartettComparison() {
+      const sel1 = document.getElementById('quartettPlayer1Select');
+      const sel2 = document.getElementById('quartettPlayer2Select');
+      const oilSel = document.getElementById('quartettOilFilter');
+      const container = document.getElementById('quartettRowsContainer');
+      if (!sel1 || !sel2 || !container) return;
+
+      const p1Id = sel1.value;
+      const p2Id = sel2.value;
+      const oilFilter = oilSel ? oilSel.value : 'all';
+
+      const players = (appState && Array.isArray(appState.players) && appState.players.length > 0)
+        ? appState.players
+        : (typeof CLUB_MEMBERS_WBU !== 'undefined' ? CLUB_MEMBERS_WBU : []);
+
+      const p1Obj = players.find(p => p.id === p1Id);
+      const p2Obj = players.find(p => p.id === p2Id);
+
+      const p1Name = p1Obj ? ((typeof formatPlayerDisplayName === 'function') ? formatPlayerDisplayName(p1Obj) : p1Obj.name) : 'Spieler 1';
+      const p2Name = p2Obj ? ((typeof formatPlayerDisplayName === 'function') ? formatPlayerDisplayName(p2Obj) : p2Obj.name) : 'Spieler 2';
+
+      const p1Header = document.getElementById('quartettP1NameHeader');
+      const p2Header = document.getElementById('quartettP2NameHeader');
+      if (p1Header) p1Header.textContent = p1Name;
+      if (p2Header) p2Header.textContent = p2Name;
+
+      const m1 = calculateTrainingPlayerMetrics(p1Id, oilFilter);
+      const m2 = calculateTrainingPlayerMetrics(p2Id, oilFilter);
+
+      // Vergleichs-Kategorien (Spieler vergleichen)
+      const categories = [
+        {
+          label: 'Trainingstage',
+          val1: m1.daysCount,
+          val2: m2.daysCount,
+          disp1: `${m1.daysCount}`,
+          disp2: `${m2.daysCount}`,
+          higherWins: true,
+          comparable: m1.daysCount > 0 || m2.daysCount > 0
+        },
+        {
+          label: 'Spiele',
+          val1: m1.gamesCount,
+          val2: m2.gamesCount,
+          disp1: `${m1.gamesCount}`,
+          disp2: `${m2.gamesCount}`,
+          higherWins: true,
+          comparable: m1.gamesCount > 0 || m2.gamesCount > 0
+        },
+        {
+          label: 'Trainingsschnitt',
+          val1: m1.avg,
+          val2: m2.avg,
+          disp1: m1.gamesCount > 0 ? m1.avgFormatted : '-',
+          disp2: m2.gamesCount > 0 ? m2.avgFormatted : '-',
+          higherWins: true,
+          comparable: m1.gamesCount > 0 && m2.gamesCount > 0
+        },
+        {
+          label: 'Bestes Spiel',
+          val1: m1.high,
+          val2: m2.high,
+          disp1: m1.gamesCount > 0 ? `${m1.high}` : '-',
+          disp2: m2.gamesCount > 0 ? `${m2.high}` : '-',
+          higherWins: true,
+          comparable: m1.gamesCount > 0 && m2.gamesCount > 0
+        },
+        {
+          label: 'Strikes gesamt',
+          val1: m1.strikesCount,
+          val2: m2.strikesCount,
+          disp1: m1.detailedFramesCount > 0 ? `${m1.strikesCount}` : 'Keine Pin-Deck Daten',
+          disp2: m2.detailedFramesCount > 0 ? `${m2.strikesCount}` : 'Keine Pin-Deck Daten',
+          higherWins: true,
+          comparable: m1.detailedFramesCount > 0 && m2.detailedFramesCount > 0
+        },
+        {
+          label: 'Strike-Quote',
+          val1: m1.strikeRate ?? -1,
+          val2: m2.strikeRate ?? -1,
+          disp1: m1.strikeRate !== null ? `${m1.strikeRate.toFixed(1)} %` : '-',
+          disp2: m2.strikeRate !== null ? `${m2.strikeRate.toFixed(1)} %` : '-',
+          higherWins: true,
+          comparable: m1.strikeRate !== null && m2.strikeRate !== null
+        },
+        {
+          label: 'Räum-Quote',
+          val1: m1.spareRate ?? -1,
+          val2: m2.spareRate ?? -1,
+          disp1: m1.spareRate !== null ? `${m1.spareRate.toFixed(1)} %` : '-',
+          disp2: m2.spareRate !== null ? `${m2.spareRate.toFixed(1)} %` : '-',
+          higherWins: true,
+          comparable: m1.spareRate !== null && m2.spareRate !== null
+        },
+        {
+          label: 'Splits',
+          val1: m1.splitChances,
+          val2: m2.splitChances,
+          disp1: m1.detailedFramesCount > 0 ? `${m1.splitChances} (${m1.splitConverted} ger.)` : '-',
+          disp2: m2.detailedFramesCount > 0 ? `${m2.splitChances} (${m2.splitConverted} ger.)` : '-',
+          higherWins: false,
+          comparable: m1.detailedFramesCount > 0 && m2.detailedFramesCount > 0
+        },
+        {
+          label: 'Splits geräumt',
+          val1: m1.splitRate ?? -1,
+          val2: m2.splitRate ?? -1,
+          disp1: m1.splitRate !== null ? `${m1.splitRate.toFixed(1)} %` : '-',
+          disp2: m2.splitRate !== null ? `${m2.splitRate.toFixed(1)} %` : '-',
+          higherWins: true,
+          comparable: m1.splitRate !== null && m2.splitRate !== null
+        },
+        {
+          label: 'Turkeys / ≥3er Ketten',
+          val1: m1.chains3PlusCount,
+          val2: m2.chains3PlusCount,
+          disp1: m1.detailedFramesCount > 0 ? `${m1.chains3PlusCount}` : '-',
+          disp2: m2.detailedFramesCount > 0 ? `${m2.chains3PlusCount}` : '-',
+          higherWins: true,
+          comparable: m1.detailedFramesCount > 0 && m2.detailedFramesCount > 0
+        },
+        {
+          label: 'Längste Strike-Kette',
+          val1: m1.longestChain,
+          val2: m2.longestChain,
+          disp1: m1.longestChain > 0 ? `${m1.longestChain}x` : '-',
+          disp2: m2.longestChain > 0 ? `${m2.longestChain}x` : '-',
+          higherWins: true,
+          comparable: m1.detailedFramesCount > 0 && m2.detailedFramesCount > 0
+        }
+      ];
+
+      let wins1 = 0;
+      let wins2 = 0;
+
+      container.innerHTML = '';
+      categories.forEach(c => {
+        let winner = 0; // 0 = tie/not comparable, 1 = p1, 2 = p2
+        if (c.comparable && c.val1 !== c.val2) {
+          if (c.higherWins) {
+            winner = c.val1 > c.val2 ? 1 : 2;
+          } else {
+            winner = c.val1 < c.val2 ? 1 : 2;
+          }
+        }
+        if (winner === 1) wins1++;
+        else if (winner === 2) wins2++;
+
+        const c1Class = winner === 1
+          ? 'quartett-cell-win bg-emerald-50 border-emerald-400 text-emerald-800 font-black'
+          : 'quartett-cell-default bg-white border-slate-200 text-slate-800 font-bold';
+        const c2Class = winner === 2
+          ? 'quartett-cell-win bg-emerald-50 border-emerald-400 text-emerald-800 font-black'
+          : 'quartett-cell-default bg-white border-slate-200 text-slate-800 font-bold';
+
+        const row = document.createElement('div');
+        row.className = 'quartett-row grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-slate-50/70 border border-[#A499A7]/40 rounded-xl p-2';
+        row.innerHTML = `
+          <div class="border rounded-lg py-1.5 px-2.5 text-center transition ${c1Class}">
+            ${c.disp1}
+          </div>
+          <div class="text-center px-1 min-w-[105px] sm:min-w-[140px]">
+            <div class="font-black text-[11px] text-slate-900">
+              ${c.label}
+            </div>
+          </div>
+          <div class="border rounded-lg py-1.5 px-2.5 text-center transition ${c2Class}">
+            ${c.disp2}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      const scoreEl = document.getElementById('quartettDuelScore');
+      if (scoreEl) scoreEl.textContent = `${wins1} : ${wins2}`;
+    }
+    window.renderQuartettComparison = renderQuartettComparison;
   </script>
 </body>
 </html>
+
+

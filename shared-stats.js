@@ -206,7 +206,52 @@ var CLUB_MEMBERS_WBU = [
   { id: "player_m_hoffmann", name: "Marvin Hoffmann", nickname: "", email: "", password: "70362", trainingPassword: "70362", edv: "40519" },
   { id: "player_dutkowski", name: "André Dutkowski", nickname: "", email: "", password: "49185", trainingPassword: "49185", edv: "40307" },
   { id: "player_bronnikow", name: "Leon Bronnikow", nickname: "", email: "", password: "62830", trainingPassword: "62830", edv: "40517" },
-  { id: "player_beiersdoerfer", name: "Armin Beiersdörfer", nickname: "", email: "", password: "38504", trainingPassword: "38504", edv: "40518" }
+  { id: "player_beiersdoerfer", name: "Armin Beiersdörfer", nickname: "", email: "", password: "38504", trainingPassword: "38504", edv: "40518" },
+  { id: "player_s_winter", name: "Sascha Winter", nickname: "", email: "", password: "14283", trainingPassword: "14283", edv: "" },
+  { id: "player_j_hecht", name: "Joachim Hecht", nickname: "", email: "", password: "26519", trainingPassword: "26519", edv: "" },
+  { id: "player_t_hecht", name: "Tim Hecht", nickname: "", email: "", password: "39472", trainingPassword: "39472", edv: "" },
+  { id: "player_b_bunte", name: "Bastian Bunte", nickname: "", email: "", password: "51846", trainingPassword: "51846", edv: "" },
+  { id: "player_wegesin", name: "Markus Wegesin", nickname: "", email: "", password: "63920", trainingPassword: "63920", edv: "" },
+  { id: "player_ritzenhoff", name: "Hermann Ritzenhoff", nickname: "", email: "", password: "75314", trainingPassword: "75314", edv: "" },
+  { id: "player_laas", name: "Ernst-Ulrich Laas", nickname: "", email: "", password: "84629", trainingPassword: "84629", edv: "" },
+  { id: "player_g_bunte", name: "Georg Bunte", nickname: "", email: "", password: "92705", trainingPassword: "92705", edv: "" },
+  { id: "player_brandhoff", name: "Rita Brandhoff", nickname: "", email: "", password: "18364", trainingPassword: "18364", edv: "" },
+  { id: "player_schniedermeier", name: "Jens Schniedermeier", nickname: "", email: "", password: "29741", trainingPassword: "29741", edv: "" },
+  { id: "player_d_winter", name: "Dirk Winter", nickname: "", email: "", password: "31685", trainingPassword: "31685", edv: "" },
+  { id: "player_belemann", name: "Jan-Philip Belemann", nickname: "", email: "", password: "44902", trainingPassword: "44902", edv: "" },
+  { id: "player_roessler", name: "Vinzent Rößler", nickname: "", email: "", password: "56238", trainingPassword: "56238", edv: "" },
+  { id: "player_ellis", name: "Jason Ellis", nickname: "", email: "", password: "68491", trainingPassword: "68491", edv: "" },
+  { id: "player_liebig", name: "Lukas Liebig", nickname: "", email: "", password: "79153", trainingPassword: "79153", edv: "" },
+  { id: "player_marion_burshile", name: "Marion Burshile", nickname: "", email: "", password: "83517", trainingPassword: "83517", edv: "" },
+  { id: "player_dantas_de_ramas", name: "Marcel Dantas de Ramas", nickname: "", email: "", password: "94062", trainingPassword: "94062", edv: "" },
+  { id: "player_hetfleisch", name: "Jessica Hetfleisch", nickname: "", email: "", password: "12795", trainingPassword: "12795", edv: "" },
+  { id: "player_melina_huewelhans", name: "Melina Hüwelhans", nickname: "", email: "", password: "24836", trainingPassword: "24836", edv: "" },
+  { id: "player_focht", name: "Stephan Focht", nickname: "", email: "", password: "37194", trainingPassword: "37194", edv: "" },
+  { id: "player_antipin", name: "Viktor Antipin", nickname: "", email: "", password: "45628", trainingPassword: "45628", edv: "" },
+  { id: "player_pawlik", name: "Stefan Pawlik", nickname: "", email: "", password: "57390", trainingPassword: "57390", edv: "" },
+  { id: "player_brummack", name: "Nick Brummack", nickname: "", email: "", password: "69247", trainingPassword: "69247", edv: "" },
+  { id: "player_freter", name: "Luca Freter", nickname: "", email: "", password: "72816", trainingPassword: "72816", edv: "" },
+  { id: "player_schulte", name: "Claudia Schulte", nickname: "", email: "", password: "81459", trainingPassword: "81459", edv: "" },
+  { id: "player_henzel", name: "Tim Henzel", nickname: "", email: "", password: "93618", trainingPassword: "93618", edv: "" },
+  { id: "player_kochanauski", name: "Tobias Kochanauski", nickname: "", email: "", password: "16527", trainingPassword: "16527", edv: "" },
+  { id: "player_doll", name: "Patrick Doll", nickname: "", email: "", password: "28403", trainingPassword: "28403", edv: "" },
+  { id: "player_haensch", name: "Benjamin Hänsch", nickname: "", email: "", password: "34961", trainingPassword: "34961", edv: "" },
+  { id: "player_schedler", name: "Kerstin Schedler", nickname: "", email: "", password: "46179", trainingPassword: "46179", edv: "" },
+  { id: "player_lange", name: "Marvin Lange", nickname: "", email: "", password: "52984", trainingPassword: "52984", edv: "" },
+  { id: "player_lewin", name: "Daniel Lewin", nickname: "", email: "", password: "65302", trainingPassword: "65302", edv: "" },
+  { id: "player_brune", name: "Mark Brune", nickname: "", email: "", password: "77439", trainingPassword: "77439", edv: "" },
+  { id: "player_boemelburg", name: "Jan Bömelburg", nickname: "", email: "", password: "88261", trainingPassword: "88261", edv: "" },
+  { id: "player_fornefeld", name: "Andreas Fornefeld", nickname: "", email: "", password: "96540", trainingPassword: "96540", edv: "" },
+  { id: "player_schmidt", name: "Jasmin Schmidt", nickname: "", email: "", password: "11938", trainingPassword: "11938", edv: "" },
+  { id: "player_gerhardas", name: "Jan-Hendrik Gerhardas", nickname: "", email: "", password: "22475", trainingPassword: "22475", edv: "" },
+  { id: "player_niklas_huewelhans", name: "Niklas Hüwelhans", nickname: "", email: "", password: "33812", trainingPassword: "33812", edv: "" },
+  { id: "player_anikin", name: "Gennadi Anikin", nickname: "", email: "", password: "47256", trainingPassword: "47256", edv: "" },
+  { id: "player_scholz", name: "Jonas Scholz", nickname: "", email: "", password: "59410", trainingPassword: "59410", edv: "" },
+  { id: "player_marius_kaeune", name: "Marius Käune", nickname: "", email: "", password: "61793", trainingPassword: "61793", edv: "" },
+  { id: "player_feliz_munoz", name: "Daniel Feliz Munoz", nickname: "", email: "", password: "73648", trainingPassword: "73648", edv: "" },
+  { id: "player_zandpour", name: "Frank Zandpour", nickname: "", email: "", password: "85921", trainingPassword: "85921", edv: "" },
+  { id: "player_moritz_burshile", name: "Moritz Burshile", nickname: "", email: "", password: "97104", trainingPassword: "97104", edv: "" },
+  { id: "player_dana_stoewer", name: "Dana Stöwer", nickname: "", email: "", password: "13579", trainingPassword: "13579", edv: "" }
 ];
 window.CLUB_MEMBERS_WBU = CLUB_MEMBERS_WBU;
 
@@ -270,6 +315,32 @@ var INITIAL_TEAMS = [
 ];
 window.INITIAL_TEAMS = INITIAL_TEAMS;
 
+var OFFICIAL_OIL_PATTERNS = [
+  "Open",
+  "Stone Street",
+  "2025 Junior Gold",
+  "Route 66 (50)",
+  "Beaten Path (40)",
+  "Winding Road V2",
+  "Statue of Liberty",
+  "Wall Street",
+  "Helium",
+  "Dead Man´s Curve",
+  "2021 USBC Team",
+  "QC Pattern"
+];
+window.OFFICIAL_OIL_PATTERNS = OFFICIAL_OIL_PATTERNS;
+
+var LEGACY_OIL_PATTERNS = [
+  "Hausölung (Standard)",
+  "Hausölung",
+  "PBA Shark (lang)",
+  "PBA Chameleon (mittel)",
+  "PBA Cheetah (kurz)",
+  "PBA Viper (mittel)",
+  "Sportölung Flat (1:1)"
+];
+
 // Synchronisationsfunktion für Vereinsmitglieder & Mannschaften
 function syncClubState(appStateObj) {
   if (!appStateObj) return false;
@@ -289,13 +360,28 @@ function syncClubState(appStateObj) {
     if (appStateObj.teams.length !== origLen) changed = true;
   }
 
-  // 2. Vereinsmitglieder abgleichen (alle 23 WBU-Spieler mit 5-stelligem Passwort)
+  // 2. Vereinsmitglieder abgleichen (alle Vereinsmitglieder mit 5-stelligem Passwort, ohne bestehende Spieler zu überschreiben)
   if (!Array.isArray(appStateObj.players)) {
     appStateObj.players = [];
     changed = true;
   }
+  const deletedPlayers = Array.isArray(appStateObj.deletedPlayerIds) ? appStateObj.deletedPlayerIds : [];
+  if (deletedPlayers.length > 0) {
+    const origPlLen = appStateObj.players.length;
+    appStateObj.players = appStateObj.players.filter(p => !deletedPlayers.includes(p.id));
+    if (appStateObj.players.length !== origPlLen) changed = true;
+  }
+  const normalizeMemberName = (name) => String(name || '')
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/[éèêë]/gi, 'e')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+
   CLUB_MEMBERS_WBU.forEach(wbuP => {
-    const existing = appStateObj.players.find(p => p.id === wbuP.id);
+    if (deletedPlayers.includes(wbuP.id)) return;
+    const existing = appStateObj.players.find(p => p.id === wbuP.id)
+      || appStateObj.players.find(p => normalizeMemberName(p.name) === normalizeMemberName(wbuP.name));
     if (!existing) {
       appStateObj.players.push({ ...wbuP });
       changed = true;
@@ -308,11 +394,11 @@ function syncClubState(appStateObj) {
         existing.email = "";
         changed = true;
       }
-      if (!existing.trainingPassword || String(existing.trainingPassword).length !== 5) {
+      if (String(existing.trainingPassword || '') !== String(wbuP.trainingPassword)) {
         existing.trainingPassword = wbuP.trainingPassword;
         changed = true;
       }
-      if (!existing.password || String(existing.password).length !== 5) {
+      if (String(existing.password || '') !== String(wbuP.password)) {
         existing.password = wbuP.password;
         changed = true;
       }
@@ -405,15 +491,76 @@ function syncClubState(appStateObj) {
     });
   }
 
-  // 4. Trainings-Datenstruktur absichern
+  // 4. Trainings-Datenstruktur absichern, alte Ölbilder migrieren & Trainingsjahre automatisch anlegen
   if (!Array.isArray(appStateObj.trainingDays)) {
     appStateObj.trainingDays = [];
+    changed = true;
+  } else {
+    appStateObj.trainingDays.forEach(d => {
+      if (!d || typeof d !== 'object') return;
+      const curOil = (d.oilPattern || '').trim();
+      const isLegacy = !curOil || LEGACY_OIL_PATTERNS.includes(curOil);
+      if (d.date === '2026-12-02' && isLegacy) {
+        d.oilPattern = 'Stone Street';
+        changed = true;
+      } else if (curOil === 'Sportölung Flat (1:1)') {
+        d.oilPattern = 'Helium';
+        changed = true;
+      } else if (isLegacy) {
+        d.oilPattern = 'Open';
+        changed = true;
+      }
+    });
+  }
+
+  // Trainingsjahre (automatisch pro Kalenderjahr anlegen, niemals löschbar)
+  const yearsSet = new Set();
+  const currentCalYear = new Date().getFullYear();
+  if (currentCalYear >= 2020 && currentCalYear <= 2100) {
+    yearsSet.add(currentCalYear);
+  }
+  if (Array.isArray(appStateObj.trainingYears)) {
+    appStateObj.trainingYears.forEach(y => {
+      const yr = parseInt(y, 10);
+      if (!isNaN(yr) && yr >= 2020 && yr <= 2100) yearsSet.add(yr);
+    });
+  }
+  (appStateObj.trainingDays || []).forEach(d => {
+    if (d && d.date) {
+      const yr = parseInt(String(d.date).substring(0, 4), 10);
+      if (!isNaN(yr) && yr >= 2020 && yr <= 2100) yearsSet.add(yr);
+    }
+  });
+  const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+  if (!Array.isArray(appStateObj.trainingYears) || JSON.stringify(appStateObj.trainingYears) !== JSON.stringify(sortedYears)) {
+    appStateObj.trainingYears = sortedYears;
     changed = true;
   }
 
   return changed;
 }
 window.syncClubState = syncClubState;
+
+function getTrainingYears(appStateObj = null) {
+  const state = appStateObj || (typeof getAppState === 'function' ? getAppState() : null);
+  const yearsSet = new Set();
+  const curYear = new Date().getFullYear();
+  if (curYear >= 2020 && curYear <= 2100) yearsSet.add(curYear);
+  if (state) {
+    (state.trainingYears || []).forEach(y => {
+      const yr = parseInt(y, 10);
+      if (!isNaN(yr) && yr >= 2020 && yr <= 2100) yearsSet.add(yr);
+    });
+    (state.trainingDays || []).forEach(d => {
+      if (d && d.date) {
+        const yr = parseInt(String(d.date).substring(0, 4), 10);
+        if (!isNaN(yr) && yr >= 2020 && yr <= 2100) yearsSet.add(yr);
+      }
+    });
+  }
+  return Array.from(yearsSet).sort((a, b) => b - a);
+}
+window.getTrainingYears = getTrainingYears;
 
 // 3. Standard-Ausgangszustand für den Hub
 var defaultInitialAppState = window.defaultInitialAppState || {
@@ -1485,10 +1632,15 @@ function applyIncomingCloudData(data) {
     const local = getAppState();
     const deletedIds = local.deletedTeamIds || (data.hub ? data.hub.deletedTeamIds : []) || [];
     const deletedTrainingIds = local.deletedTrainingDayIds || (data.hub ? data.hub.deletedTrainingDayIds : []) || [];
+    const deletedPlayerIds = Array.from(new Set([
+      ...(Array.isArray(local.deletedPlayerIds) ? local.deletedPlayerIds : []),
+      ...(data.hub && Array.isArray(data.hub.deletedPlayerIds) ? data.hub.deletedPlayerIds : [])
+    ]));
 
     if (data.hub && Array.isArray(data.hub.teams) && data.hub.teams.length > 0) {
       data.hub.deletedTeamIds = deletedIds;
       data.hub.deletedTrainingDayIds = deletedTrainingIds;
+      data.hub.deletedPlayerIds = deletedPlayerIds;
 
       // 1. Trainingstage intelligent zusammenführen (Union by ID)
       // Damit gehen keine lokal neu erfassten Trainingstage verloren und die Einheiten aller Spieler werden vereint.
@@ -2144,19 +2296,24 @@ window.areAllTeamsSeasonFinalized = areAllTeamsSeasonFinalized;
 // =========================================================================
 function getTrainingPlayerPassword(player) {
   if (!player) return '';
-  if (player.trainingPassword && String(player.trainingPassword).length === 5) {
-    return String(player.trainingPassword);
-  }
-  if (player.password && String(player.password).length === 5) {
-    return String(player.password);
-  }
 
-  const wbu = (typeof CLUB_MEMBERS_WBU !== 'undefined' ? CLUB_MEMBERS_WBU : []).find(m => m.id === player.id);
+  const normPlayerName = String(player.name || '').replace(/\s*\([^)]*\)/g, '').replace(/[éèêë]/gi, 'e').replace(/\s+/g, ' ').trim().toLowerCase();
+  const wbu = (typeof CLUB_MEMBERS_WBU !== 'undefined' ? CLUB_MEMBERS_WBU : []).find(m =>
+    m.id === player.id ||
+    String(m.name || '').replace(/[éèêë]/gi, 'e').replace(/\s+/g, ' ').trim().toLowerCase() === normPlayerName
+  );
   if (wbu && (wbu.trainingPassword || wbu.password)) {
     const pw = String(wbu.trainingPassword || wbu.password);
     player.trainingPassword = pw;
     player.password = pw;
     return pw;
+  }
+
+  if (player.trainingPassword && String(player.trainingPassword).length === 5) {
+    return String(player.trainingPassword);
+  }
+  if (player.password && String(player.password).length === 5) {
+    return String(player.password);
   }
 
   // Deterministischer 5-stelliger Zufallsgenerator basierend auf Spieler-ID & Name
@@ -2261,12 +2418,25 @@ function toggleTheme() {
 
 function updateThemeToggleButtons(theme) {
   const isDark = (theme === 'dark');
-  document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
-    const icon = btn.querySelector('.theme-toggle-icon');
-    const label = btn.querySelector('.theme-toggle-label');
-    if (icon) icon.textContent = isDark ? '☀️' : '🌙';
-    if (label) label.textContent = isDark ? 'Hell' : 'Dunkel';
-    btn.setAttribute('title', isDark ? 'Zu hellem Design wechseln' : 'Zu dunklem Design (Dark Mode) wechseln');
+  document.querySelectorAll('.theme-toggle-btn, #btnToggleTheme').forEach(btn => {
+    const label = btn.querySelector('.theme-toggle-label') || btn.querySelector('#themeToggleText');
+    const track = btn.querySelector('.theme-switch-track');
+    const knob = btn.querySelector('.theme-switch-knob');
+    if (label) label.textContent = 'Dark Mode';
+    btn.setAttribute('role', 'switch');
+    btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    btn.setAttribute('title', isDark ? 'Dark Mode ausschalten' : 'Dark Mode einschalten');
+    if (track) {
+      track.setAttribute('data-active', isDark ? 'true' : 'false');
+      track.className = isDark
+        ? 'theme-switch-track relative inline-flex h-4 w-8 shrink-0 items-center rounded-full bg-[#3E8370] border border-[#3E8370] transition-colors duration-200'
+        : 'theme-switch-track relative inline-flex h-4 w-8 shrink-0 items-center rounded-full bg-slate-300 border border-slate-400 transition-colors duration-200';
+    }
+    if (knob) {
+      knob.className = isDark
+        ? 'theme-switch-knob inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform duration-200 translate-x-4'
+        : 'theme-switch-knob inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform duration-200 translate-x-0.5';
+    }
   });
 }
 
@@ -2276,6 +2446,13 @@ function injectDarkStyles() {
   const style = document.createElement('style');
   style.id = 'paderbowler-dark-styles';
   style.textContent = `
+    .theme-switch-knob {
+      background-color: #ffffff !important;
+    }
+    html.dark .theme-switch-track[data-active="true"] {
+      background-color: #14b8a6 !important;
+      border-color: #14b8a6 !important;
+    }
     html.dark {
       color-scheme: dark;
     }
@@ -2340,9 +2517,43 @@ function injectDarkStyles() {
       color: #f1f5f9 !important;
     }
     html.dark .bg-slate-50,
-    html.dark .bg-slate-50\\/80 {
-      background-color: #182234 !important;
+    html.dark .bg-slate-50\\/80,
+    html.dark .bg-slate-50\\/70,
+    html.dark .bg-slate-50\\/60,
+    html.dark .quartett-row {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
       color: #f8fafc !important;
+    }
+    html.dark .bg-\\[\\#E4D7CF\\]\\/25 {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark #quartettScoreBanner {
+      background: #0f172a !important;
+      background-image: none !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    html.dark .quartett-cell-default {
+      background-color: #1e293b !important;
+      border-color: #475569 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .dropdown-menu-item:hover {
+      background-color: #334155 !important;
+    }
+    html.dark .quartett-cell-win,
+    html.dark .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.18) !important;
+      border-color: #f59e0b !important;
+      color: #fcd34d !important;
     }
 
     /* 2. RAHMEN (BORDERS) KLAR KONTURIERT */
@@ -2825,3 +3036,325 @@ if (typeof document !== 'undefined') {
     initTheme();
   }
 }
+
+// =========================================================================
+// 10. ÖLBILD-GALERIE & KEGEL-PATTERN-VIEWER (FÜR LIGA & TRAINING)
+// =========================================================================
+var OIL_PATTERN_CATALOG = [
+  {
+    id: "open",
+    name: "Open",
+    distance: "Standard-Hausölung",
+    ratio: "Standard",
+    volume: "-",
+    category: "Hausölung",
+    image: null,
+    description: "Klassische Hausölung (Open Play / Hausbahn-Standard) ohne spezielles Kegel-Turnierblatt."
+  },
+  {
+    id: "stone_street",
+    name: "Stone Street",
+    distance: "42 Feet",
+    ratio: "10.50:1",
+    volume: "23.15 mL",
+    category: "Recreation (9642)",
+    image: "oil-patterns/oil-stone-street.png",
+    description: "42 Fuß Recreation-Ölbild mit 10.50:1 Ratio und 23.15 mL Gesamtvolumen."
+  },
+  {
+    id: "junior_gold_2025",
+    name: "2025 Junior Gold",
+    distance: "43 Feet",
+    ratio: "15.63:1",
+    volume: "27.3 mL",
+    category: "USBC Survivor",
+    image: "oil-patterns/oil-2025-junior-gold.png",
+    description: "2025 Junior Gold - Survivor: 43 Fuß, 15.63:1 Ratio, 27.3 mL (Reverse Drop Brush)."
+  },
+  {
+    id: "route_66",
+    name: "Route 66 (50)",
+    distance: "45 Feet",
+    ratio: "3.67:1",
+    volume: "23.3 mL",
+    category: "Challenge (4545)",
+    image: "oil-patterns/oil-route-66-50.png",
+    description: "Route 66 (50 µL): Langes Challenge-Pattern (45 Fuß) mit 3.67:1 Ratio."
+  },
+  {
+    id: "beaten_path",
+    name: "Beaten Path (40)",
+    distance: "41 Feet",
+    ratio: "4.06:1",
+    volume: "24.4 mL",
+    category: "Challenge (4541)",
+    image: "oil-patterns/oil-beaten-path-40.png",
+    description: "Beaten Path (40 µL): 41 Fuß Challenge-Pattern mit 4.06:1 Ratio."
+  },
+  {
+    id: "winding_road_v2",
+    name: "Winding Road V2",
+    distance: "39 Feet",
+    ratio: "3.39:1",
+    volume: "26.7 mL",
+    category: "Sport (3939)",
+    image: "oil-patterns/oil-winding-road-v2.png",
+    description: "Winding Road V2: Kürzeres Sport-Pattern (39 Fuß) mit anspruchsvoller 3.39:1 Ratio."
+  },
+  {
+    id: "statue_of_liberty",
+    name: "Statue of Liberty",
+    distance: "47 Feet",
+    ratio: "3.05:1",
+    volume: "24.73 mL",
+    category: "Challenge (3447)",
+    image: "oil-patterns/oil-statue-of-liberty.png",
+    description: "Statue of Liberty: Sehr langes 47 Fuß Challenge-Pattern (Fire & Ice, 3.05:1 Ratio)."
+  },
+  {
+    id: "wall_street",
+    name: "Wall Street",
+    distance: "40 Feet",
+    ratio: "9.00:1",
+    volume: "19.7 mL",
+    category: "Recreation (7240)",
+    image: "oil-patterns/oil-wall-street.png",
+    description: "Wall Street: 40 Fuß Recreation-Ölbild mit 9.00:1 Ratio und geringem Ölvolumen (19.7 mL)."
+  },
+  {
+    id: "helium",
+    name: "Helium",
+    distance: "41 Feet",
+    ratio: "11.45:1",
+    volume: "25.095 mL",
+    category: "Recreation (11441)",
+    image: "oil-patterns/oil-helium.png",
+    description: "Helium: 41 Fuß Recreation-Ölbild mit 11.45:1 Ratio und 25.095 mL Ölvolumen."
+  },
+  {
+    id: "dead_mans_curve",
+    name: "Dead Man´s Curve",
+    distance: "43 Feet",
+    ratio: "2.89:1",
+    volume: "24.48 mL",
+    category: "Sport (3043)",
+    image: "oil-patterns/oil-dead-mans-curve.png",
+    description: "Dead Man's Curve (40 µL): Anspruchsvolles 43 Fuß Sport-Pattern mit flacher 2.89:1 Ratio."
+  },
+  {
+    id: "usbc_team_2021",
+    name: "2021 USBC Team",
+    distance: "41 Feet",
+    ratio: "2.64:1",
+    volume: "25.75 mL",
+    category: "USBC Open (Sport)",
+    image: "oil-patterns/oil-2021-usbc-team.png",
+    description: "2021 USBC Open Championships (Team): 41 Fuß Sport-Pattern mit 2.64:1 Ratio."
+  },
+  {
+    id: "qc_pattern",
+    name: "QC Pattern",
+    distance: "Turnier-Ölung",
+    ratio: "-",
+    volume: "-",
+    category: "Spezial / Turnier",
+    image: null,
+    description: "QC Pattern: Spezial- bzw. Turnierölung ohne gesondert hinterlegtes Kegel-Grafikblatt."
+  }
+];
+window.OIL_PATTERN_CATALOG = OIL_PATTERN_CATALOG;
+
+let currentOilGalleryIndex = -1;
+
+function ensureOilPatternGalleryModal() {
+  if (typeof document === 'undefined') return null;
+  let modal = document.getElementById('modalOilPatternGallery');
+  if (modal) return modal;
+
+  modal = document.createElement('div');
+  modal.id = 'modalOilPatternGallery';
+  modal.className = 'fixed inset-0 z-[70] bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto';
+  modal.onclick = (e) => {
+    if (e.target === modal) closeOilPatternGalleryModal();
+  };
+
+  modal.innerHTML = `
+    <div class="bg-white border-2 border-[#23548F] rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl space-y-4 text-slate-900 my-auto max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="relative flex items-center justify-center border-b border-[#A499A7]/40 pb-3 shrink-0 px-8">
+        <div class="min-w-0 text-center">
+          <h3 id="oilGalleryModalTitle" class="font-black text-base sm:text-lg text-slate-900 leading-tight">Offizielle Ölbilder</h3>
+          <p id="oilGalleryModalSubtitle" class="text-[11px] text-slate-600 mt-0.5">Klicke auf ein Ölbild, um die Bahngrafik anzuzeigen</p>
+        </div>
+        <button type="button" onclick="closeOilPatternGalleryModal()" class="absolute right-0 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 text-2xl font-bold px-2 leading-none shrink-0" title="Schließen">&times;</button>
+      </div>
+
+      <!-- ANSICHT 1: LISTE ALLER ÖLBILDER -->
+      <div id="oilGalleryListView" class="overflow-y-auto flex-1 pr-1">
+        <div id="oilGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <!-- Dynamisch befüllt -->
+        </div>
+      </div>
+
+      <!-- ANSICHT 2: EINZELANSICHT MIT GROSSER GRAFIK -->
+      <div id="oilGalleryDetailView" class="hidden overflow-y-auto flex-1 space-y-3">
+        <!-- Specs Pills (Länge, Ratio, Volumen ohne Symbole) -->
+        <div id="oilDetailSpecsBar" class="flex flex-wrap items-center justify-center gap-2 text-xs">
+          <!-- Dynamisch befüllt -->
+        </div>
+
+        <!-- Großes Bild -->
+        <div id="oilDetailGraphicContainer" class="flex flex-col items-center justify-center bg-slate-50 border border-[#A499A7]/50 rounded-2xl p-2 sm:p-3">
+          <!-- Dynamisch befüllt -->
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+  return modal;
+}
+
+function renderOilPatternListGrid() {
+  const grid = document.getElementById('oilGalleryGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  OIL_PATTERN_CATALOG.forEach((item, idx) => {
+    const hasImg = !!item.image;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.onclick = () => showOilPatternDetailView(idx);
+    card.className = "text-left p-3.5 rounded-2xl bg-white hover:bg-[#23548F]/5 border-2 border-[#A499A7]/60 hover:border-[#23548F] transition shadow-xs touch-btn flex flex-col justify-between gap-2";
+
+    const badge = hasImg
+      ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 shrink-0">Grafik</span>'
+      : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300 shrink-0">Info</span>';
+
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-2 w-full">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-md bg-[#23548F] text-white text-[10px] font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+            <strong class="text-sm font-black text-slate-900 truncate">${item.name}</strong>
+          </div>
+          <span class="text-[10px] font-bold text-[#3E8370] block mt-0.5">${item.category}</span>
+        </div>
+        ${badge}
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-100 text-[10px] font-bold text-slate-600">
+        <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">${item.distance}</span>
+        ${item.ratio !== '-' ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">${item.ratio}</span>` : ''}
+        ${item.volume !== '-' ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">${item.volume}</span>` : ''}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function showOilPatternListView() {
+  currentOilGalleryIndex = -1;
+  const listV = document.getElementById('oilGalleryListView');
+  const detV = document.getElementById('oilGalleryDetailView');
+  const titleEl = document.getElementById('oilGalleryModalTitle');
+  const subEl = document.getElementById('oilGalleryModalSubtitle');
+
+  if (titleEl) {
+    titleEl.textContent = 'Offizielle Ölbilder';
+    titleEl.className = 'font-black text-base sm:text-lg text-slate-900 leading-tight';
+  }
+  if (subEl) {
+    subEl.textContent = 'Klicke auf ein Ölbild, um die Bahngrafik anzuzeigen';
+    subEl.classList.remove('hidden');
+  }
+  if (listV) listV.classList.remove('hidden');
+  if (detV) detV.classList.add('hidden');
+}
+
+function showOilPatternDetailView(index) {
+  if (index < 0 || index >= OIL_PATTERN_CATALOG.length) return;
+  currentOilGalleryIndex = index;
+  const item = OIL_PATTERN_CATALOG[index];
+
+  const listV = document.getElementById('oilGalleryListView');
+  const detV = document.getElementById('oilGalleryDetailView');
+  const titleEl = document.getElementById('oilGalleryModalTitle');
+  const subEl = document.getElementById('oilGalleryModalSubtitle');
+  const specsBar = document.getElementById('oilDetailSpecsBar');
+  const graphicBox = document.getElementById('oilDetailGraphicContainer');
+
+  if (titleEl) {
+    titleEl.textContent = item.name;
+    titleEl.className = 'font-black text-xl sm:text-3xl text-slate-900 leading-tight tracking-tight text-center';
+  }
+  if (subEl) {
+    subEl.textContent = '';
+    subEl.classList.add('hidden');
+  }
+
+  if (specsBar) {
+    specsBar.innerHTML = `
+      <span class="px-3 py-1 rounded-full bg-[#23548F]/10 text-[#23548F] border border-[#23548F]/30 font-black">Länge: ${item.distance}</span>
+      <span class="px-3 py-1 rounded-full bg-[#3E8370]/10 text-[#3E8370] border border-[#3E8370]/30 font-black">Ratio: ${item.ratio}</span>
+      <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-black">Volumen: ${item.volume}</span>
+    `;
+  }
+
+  if (graphicBox) {
+    if (item.image) {
+      graphicBox.innerHTML = `
+        <img src="${item.image}" alt="Ölbild ${item.name}" class="w-full max-w-4xl max-h-[68vh] rounded-xl border border-slate-300 shadow-md bg-white object-contain">
+      `;
+    } else {
+      graphicBox.innerHTML = `
+        <div class="py-12 px-4 text-center max-w-md space-y-2">
+          <h4 class="font-black text-lg text-slate-900">${item.name}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.description}</p>
+          <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700">Kein separates Kegel-Grafikblatt hinterlegt</span>
+        </div>
+      `;
+    }
+  }
+
+  if (listV) listV.classList.add('hidden');
+  if (detV) detV.classList.remove('hidden');
+}
+
+function stepOilPatternDetail(delta) {
+  if (currentOilGalleryIndex < 0) {
+    showOilPatternDetailView(0);
+    return;
+  }
+  const len = OIL_PATTERN_CATALOG.length;
+  const nextIdx = (currentOilGalleryIndex + delta + len) % len;
+  showOilPatternDetailView(nextIdx);
+}
+
+function openOilPatternGalleryModal(preselectName = null) {
+  const modal = ensureOilPatternGalleryModal();
+  if (!modal) return;
+  renderOilPatternListGrid();
+
+  if (preselectName && preselectName !== 'all') {
+    const idx = OIL_PATTERN_CATALOG.findIndex(o => o.name.toLowerCase() === String(preselectName).trim().toLowerCase());
+    if (idx >= 0) {
+      showOilPatternDetailView(idx);
+    } else {
+      showOilPatternListView();
+    }
+  } else {
+    showOilPatternListView();
+  }
+  modal.classList.remove('hidden');
+}
+
+function closeOilPatternGalleryModal() {
+  const modal = document.getElementById('modalOilPatternGallery');
+  if (modal) modal.classList.add('hidden');
+}
+
+window.openOilPatternGalleryModal = openOilPatternGalleryModal;
+window.closeOilPatternGalleryModal = closeOilPatternGalleryModal;
+window.showOilPatternListView = showOilPatternListView;
+window.showOilPatternDetailView = showOilPatternDetailView;
+window.stepOilPatternDetail = stepOilPatternDetail;

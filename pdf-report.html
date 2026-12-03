@@ -20,7 +20,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Shared Stats Engine -->
-  <script src="shared-stats.js?v=32"></script>
+  <script src="shared-stats.js?v=45"></script>
   <!-- html2pdf.js for direct PDF file generation & download -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
@@ -215,9 +215,11 @@
         </button>
 
         <!-- Dark Mode Toggle Button -->
-        <button id="btnToggleTheme" onclick="toggleTheme()" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-1.5" title="Dark Mode umschalten">
-          <span id="themeToggleIcon">🌙</span>
-          <span id="themeToggleText" class="hidden sm:inline">Dunkel</span>
+        <button type="button" id="btnToggleTheme" onclick="toggleTheme()" role="switch" aria-checked="false" class="theme-toggle-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-2" title="Dark Mode ein- oder ausschalten">
+          <span class="theme-toggle-label">Dark Mode</span>
+          <span class="theme-switch-track relative inline-flex h-4 w-8 shrink-0 items-center rounded-full bg-slate-300 border border-slate-400 transition-colors duration-200">
+            <span class="theme-switch-knob inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform duration-200 translate-x-0.5"></span>
+          </span>
         </button>
 
         <!-- Navigation zu anderen Modulen -->
@@ -1512,4 +1514,7 @@
   </script>
 </body>
 </html>
+
+
+
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de" class="h-full bg-[#E4D7CF] text-slate-900">
 <head>
   <meta charset="UTF-8">
@@ -16,7 +16,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <!-- Shared Stats Engine & Cloud-Sync -->
-  <script src="shared-stats.js?v=32"></script>
+  <script src="shared-stats.js?v=45"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -82,7 +82,7 @@
       </div>
 
       <div class="pt-2 border-t border-slate-200 text-center">
-        <p class="text-[11px] text-slate-500">Du kannst oben über „Modus“ oder die Direkt-Buttons jederzeit wechseln.</p>
+        <p class="text-[11px] text-slate-500">Du kannst oben jederzeit zwischen Training und Liga-Betrieb wechseln.</p>
       </div>
     </div>
   </div>
@@ -107,16 +107,18 @@
     <!-- Saison-Wahl & Aktionen: Sauber umbrechend, passt immer ins Fenster -->
     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
       <a href="training.html" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#3E8370] hover:bg-[#326a5b] text-xs font-black text-white border-2 border-[#3E8370] touch-btn shadow-md flex items-center gap-1.5" title="Ins Trainings-Center wechseln">
-        <span>🎯 Training</span>
+        <span>Training</span>
       </a>
 
-      <button onclick="openPortalModal()" class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm" title="Zwischen Liga und Training wechseln">
-        <span>🔄 Modus</span>
+      <button type="button" id="btnHeaderOilPatterns" onclick="openOilPatternGalleryModal()" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-black text-[#23548F] border-2 border-[#23548F]/60 touch-btn shadow-sm flex items-center gap-1.5" title="Ölbilder &amp; Bahngrafiken ansehen">
+        <span>Ölbilder</span>
       </button>
 
-      <button id="btnToggleTheme" onclick="toggleTheme()" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-1.5" title="Dark Mode umschalten">
-        <span id="themeToggleIcon">🌙</span>
-        <span id="themeToggleText" class="hidden sm:inline">Dunkel</span>
+      <button type="button" id="btnToggleTheme" onclick="toggleTheme()" role="switch" aria-checked="false" class="theme-toggle-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center gap-2" title="Dark Mode ein- oder ausschalten">
+        <span class="theme-toggle-label">Dark Mode</span>
+        <span class="theme-switch-track relative inline-flex h-4 w-8 shrink-0 items-center rounded-full bg-slate-300 border border-slate-400 transition-colors duration-200">
+          <span class="theme-switch-knob inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform duration-200 translate-x-0.5"></span>
+        </span>
       </button>
       <div class="flex items-center bg-white border-2 border-[#8e8292] rounded-xl px-2 sm:px-2.5 py-1">
         <span class="text-xs text-slate-700 mr-1.5 font-bold">Saison:</span>
@@ -125,21 +127,32 @@
         </select>
       </div>
 
-      <a id="btnHeaderClubStats" href="awards-rankings.html?team=all" onclick="selectActiveTeam('all', appState.currentSeasonId)" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#43447D] hover:bg-[#343564] text-xs font-bold text-white border-2 border-[#43447D] touch-btn shadow">
-        <span>Vereinsstatistik</span>
-      </a>
+      <!-- Drei-Punkte-Menü (Vereinsstatistik, Vereins-Diagramme, + Saison, + Mannschaft, Saison löschen) -->
+      <div class="relative" id="headerActionsDropdownWrapper">
+        <button type="button" id="btnHeaderActionsMenu" onclick="toggleHeaderActionsMenu(event)" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-black text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm flex items-center justify-center" title="Weitere Aktionen" aria-expanded="false" aria-haspopup="true">
+          <span class="text-base leading-none tracking-widest">&#8942;</span>
+        </button>
 
-      <button onclick="openSuperAdminSeasonModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-900 border-2 border-[#A499A7] touch-btn shadow-sm">
-        <span>+ Saison</span>
-      </button>
-
-      <button onclick="openDeleteSeasonModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-red-50 text-xs font-bold text-[#DE4341] border-2 border-[#DE4341]/40 hover:border-[#DE4341] touch-btn shadow-sm" title="Aktuell ausgewählte Saison löschen">
-        <span>Saison löschen</span>
-      </button>
-
-      <button onclick="openModal('modalNewTeam')" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#23548F] hover:bg-[#1a4270] text-xs font-black text-white border-2 border-[#23548F] touch-btn shadow-md">
-        <span>+ Mannschaft</span>
-      </button>
+        <div id="headerActionsMenu" class="hidden absolute right-0 mt-2 w-52 bg-white border-2 border-[#A499A7] rounded-2xl shadow-2xl p-1.5 z-50 space-y-1">
+          <a id="btnHeaderClubStats" href="awards-rankings.html?team=all" onclick="closeAllDropdownMenus(); selectActiveTeam('all', appState.currentSeasonId)" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-100 transition">
+            <span>Vereinsstatistik</span>
+          </a>
+          <a id="btnHeaderClubCharts" href="dashboard-charts.html?team=all" onclick="closeAllDropdownMenus(); selectActiveTeam('all', appState.currentSeasonId)" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-[#23548F] hover:bg-slate-100 transition">
+            <span>Vereins-Diagramme</span>
+          </a>
+          <div class="border-t border-[#A499A7]/40 my-1"></div>
+          <button type="button" onclick="closeAllDropdownMenus(); openSuperAdminSeasonModal()" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-100 transition">
+            <span>+ Saison</span>
+          </button>
+          <button type="button" onclick="closeAllDropdownMenus(); openModal('modalNewTeam')" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-[#23548F] hover:bg-slate-100 transition">
+            <span>+ Mannschaft</span>
+          </button>
+          <div class="border-t border-[#A499A7]/40 my-1"></div>
+          <button type="button" onclick="closeAllDropdownMenus(); openDeleteSeasonModal()" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-[#DE4341] hover:bg-rose-50 transition">
+            <span>Saison löschen</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -156,28 +169,16 @@
         <p class="text-xs text-slate-600 mt-0.5">Wähle eine Mannschaft oder öffne die Gesamtstatistik.</p>
       </div>
 
-      <!-- Vereinsstatistik & Schnelle Stammdaten-Buttons -->
+      <!-- Schnelle Stammdaten-Buttons -->
       <div class="flex flex-wrap items-center gap-2">
-        <a id="btnClubStats" href="awards-rankings.html?team=all" onclick="selectActiveTeam('all', appState.currentSeasonId)" class="px-3.5 py-2 rounded-xl bg-[#43447D] hover:bg-[#343564] font-extrabold text-xs text-white border-2 border-[#43447D] shadow touch-btn transition">
-          <span>Vereinsstatistik</span>
-        </a>
-        <a id="btnClubCharts" href="dashboard-charts.html?team=all" onclick="selectActiveTeam('all', appState.currentSeasonId)" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 font-bold text-xs text-[#43447D] border-2 border-[#43447D] touch-btn shadow-sm">
-          <span>Vereins-Diagramme</span>
-        </a>
         <button onclick="openModal('modalCentersCatalog')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm">
           <span>Center: <span id="countCenters" class="font-black text-[#23548F]">5</span></span>
         </button>
         <button onclick="openModal('modalPlayersCatalog')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm">
           <span>Spieler: <span id="countPlayers" class="font-black text-[#23548F]">6</span></span>
         </button>
-        <button onclick="openModal('modalInstallApp')" class="px-3.5 py-2 rounded-xl bg-[#23548F] hover:bg-[#1a4170] text-xs font-black text-white border-2 border-[#23548F] touch-btn shadow-sm">
-          <span>App auf Handy</span>
-        </button>
         <button onclick="openModal('modalBackupData')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 border-2 border-[#A499A7] touch-btn shadow-sm" title="Daten sichern oder wiederherstellen">
           <span>💾 Backup</span>
-        </button>
-        <button onclick="openDeleteSeasonModal()" class="px-3 py-2 rounded-xl bg-white hover:bg-red-50 text-xs font-bold text-[#DE4341] border-2 border-[#DE4341]/40 hover:border-[#DE4341] touch-btn shadow-sm" title="Aktuell ausgewählte Saison löschen">
-          <span>🗑️ Saison löschen</span>
         </button>
       </div>
     </div>
@@ -808,6 +809,34 @@
   </div>
 
   <!-- ======================================================= -->
+  <!-- MODAL: SPIELER LÖSCHEN (SPIELER-PASSWORT / SUPER-ADMIN) -->
+  <!-- ======================================================= -->
+  <div id="modalDeletePlayerPassword" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#DE4341] rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-slate-900">
+      <div class="flex items-center justify-between border-b border-[#DE4341]/30 pb-3">
+        <h3 class="font-bold text-base text-[#DE4341]">Spieler löschen</h3>
+        <button type="button" onclick="closeModal('modalDeletePlayerPassword')" class="text-slate-500 hover:text-slate-900 text-lg font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <p class="text-slate-700">
+          Möchtest du den Spieler <strong id="deletePlayerTargetName" class="text-slate-900"></strong> wirklich aus dem System löschen?
+        </p>
+        <div class="bg-[#E4D7CF]/30 p-3 rounded-xl border border-[#A499A7] space-y-1.5">
+          <label class="block text-slate-700 font-bold text-xs uppercase tracking-wider">Passwort des Spielers oder Super-Admin:</label>
+          <input type="password" id="deletePlayerPasswordInput" placeholder="Passwort eingeben" class="w-full bg-white border-2 border-[#A499A7] rounded-lg p-2.5 text-slate-900 font-bold tracking-widest text-center focus:ring-2 focus:ring-[#DE4341] focus:outline-none" onkeydown="if(event.key==='Enter') confirmDeletePlayerWithPassword()">
+          <span id="deletePlayerError" class="text-[#DE4341] text-xs font-bold block hidden">Falsches Passwort! Bitte Spieler-Passwort oder Super-Admin-Passwort eingeben.</span>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-[#A499A7]/50">
+        <button type="button" onclick="closeModal('modalDeletePlayerPassword')" class="px-4 py-2 rounded-lg bg-white border border-[#A499A7] text-xs text-slate-700 font-bold hover:bg-slate-50">Abbrechen</button>
+        <button type="button" onclick="confirmDeletePlayerWithPassword()" class="px-4 py-2 rounded-lg bg-[#DE4341] hover:bg-[#c23634] font-black text-xs text-white border-2 border-[#DE4341] shadow-md">Spieler löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
   <!-- MODAL: APP AUF HANDY INSTALLIEREN (.APK & PWA)          -->
   <!-- ======================================================= -->
   <div id="modalInstallApp" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
@@ -1006,13 +1035,53 @@
       document.getElementById('currentSeasonHeading').textContent = `Saison ${current.name}`;
       document.getElementById('currentSeasonBadge').textContent = current.isCurrent ? 'Laufende Saison' : 'Abgeschlossene Saison';
 
-      const btnClubStats = document.getElementById('btnClubStats');
-      if (btnClubStats) btnClubStats.href = `awards-rankings.html?team=all&season=${appState.currentSeasonId}`;
-      const btnClubCharts = document.getElementById('btnClubCharts');
-      if (btnClubCharts) btnClubCharts.href = `dashboard-charts.html?team=all&season=${appState.currentSeasonId}`;
       const btnHeaderClubStats = document.getElementById('btnHeaderClubStats');
       if (btnHeaderClubStats) btnHeaderClubStats.href = `awards-rankings.html?team=all&season=${appState.currentSeasonId}`;
+      const btnHeaderClubCharts = document.getElementById('btnHeaderClubCharts');
+      if (btnHeaderClubCharts) btnHeaderClubCharts.href = `dashboard-charts.html?team=all&season=${appState.currentSeasonId}`;
     }
+
+    function closeAllDropdownMenus() {
+      const hm = document.getElementById('headerActionsMenu');
+      if (hm) hm.classList.add('hidden');
+      const hBtn = document.getElementById('btnHeaderActionsMenu');
+      if (hBtn) hBtn.setAttribute('aria-expanded', 'false');
+
+      document.querySelectorAll('.team-action-menu').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.team-menu-toggle-btn').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+    }
+
+    function toggleHeaderActionsMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('headerActionsMenu');
+      const btn = document.getElementById('btnHeaderActionsMenu');
+      if (!menu) return;
+      const wasHidden = menu.classList.contains('hidden');
+      closeAllDropdownMenus();
+      if (wasHidden) {
+        menu.classList.remove('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function toggleTeamActionMenu(teamId, event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById(`teamMenu_${teamId}`);
+      const btn = document.getElementById(`teamMenuBtn_${teamId}`);
+      if (!menu) return;
+      const wasHidden = menu.classList.contains('hidden');
+      closeAllDropdownMenus();
+      if (wasHidden) {
+        menu.classList.remove('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#headerActionsDropdownWrapper') && !e.target.closest('.team-menu-wrapper')) {
+        closeAllDropdownMenus();
+      }
+    });
 
     function renderTeams() {
       const container = document.getElementById('teamsGrid');
@@ -1046,24 +1115,48 @@
 
         card.innerHTML = `
           <div class="space-y-3">
-            <!-- Kopfbereich -->
-            <div class="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
-              <div>
-                <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-1.5 flex-wrap">
-                  <span>${team.name}</span>
-                  ${isFinalized ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-black">✓ Beendet</span>' : ''}
-                </h4>
-                <span class="text-xs text-[#23548F] font-bold">${team.league}</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                ${!isFinalized ? `
-                  <button type="button" onclick="openFinishSeasonModalIndex('${team.id}')" title="Saison für diese Mannschaft offiziell beenden" class="px-2.5 py-1.5 rounded-xl bg-[#E8C543] hover:bg-[#d8b535] border-2 border-[#cfae2e] font-black text-xs text-slate-950 shadow-sm flex items-center gap-1 touch-btn">
-                    <span>🏆 Beenden</span>
-                  </button>
-                ` : ''}
-                <span class="text-xs px-2.5 py-1 rounded-full bg-[#E4D7CF]/70 border border-[#A499A7] font-bold text-slate-800">
+            <!-- Kopfbereich: Zentrierter großer Mannschaftsname + Liga + Drei-Punkte-Menü -->
+            <div class="relative pt-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#E4D7CF]/70 border border-[#A499A7] font-bold text-slate-800">
                   ${team.matchdaysCount} Spieltage
                 </span>
+
+                <div class="relative team-menu-wrapper">
+                  <button type="button" id="teamMenuBtn_${team.id}" onclick="toggleTeamActionMenu('${team.id}', event)" class="team-menu-toggle-btn w-8 h-8 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-[#A499A7] touch-btn shadow-xs flex items-center justify-center font-black text-base leading-none" title="Mannschafts-Optionen" aria-expanded="false" aria-haspopup="true">
+                    &#8942;
+                  </button>
+                  <div id="teamMenu_${team.id}" class="team-action-menu hidden absolute right-0 mt-1.5 w-48 bg-white border-2 border-[#A499A7] rounded-2xl shadow-2xl p-1.5 z-40 space-y-1 text-left">
+                    <a href="awards-rankings.html?team=${team.id}&season=${team.seasonId}" onclick="closeAllDropdownMenus(); selectActiveTeam('${team.id}', '${team.seasonId}')" class="dropdown-menu-item flex items-center w-full px-3 py-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-100 transition">
+                      <span>Awards</span>
+                    </a>
+                    <a href="pdf-report.html?team=${team.id}&season=${team.seasonId}" onclick="closeAllDropdownMenus(); selectActiveTeam('${team.id}', '${team.seasonId}')" class="dropdown-menu-item flex items-center w-full px-3 py-2 rounded-xl text-xs font-bold text-[#3E8370] hover:bg-slate-100 transition">
+                      <span>PDF</span>
+                    </a>
+                    <button type="button" onclick="closeAllDropdownMenus(); openAssignSquadModal('${team.id}')" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-100 transition">
+                      <span>Kader</span>
+                    </button>
+                    ${!isFinalized ? `
+                      <button type="button" onclick="closeAllDropdownMenus(); openFinishSeasonModalIndex('${team.id}')" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-[#85650d] hover:bg-slate-100 transition">
+                        <span>Saison abschließen</span>
+                      </button>
+                    ` : ''}
+                    <div class="border-t border-[#A499A7]/40 my-1"></div>
+                    <button type="button" onclick="closeAllDropdownMenus(); deleteTeamPrompt('${team.id}')" class="dropdown-menu-item flex items-center w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-[#DE4341] hover:bg-rose-50 transition">
+                      <span>Mannschaft löschen</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center space-y-0.5">
+                <h4 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight uppercase">
+                  ${team.name}
+                </h4>
+                <div class="text-xs sm:text-sm text-[#23548F] font-bold">
+                  ${team.league}
+                </div>
+                ${isFinalized ? '<div class="pt-1"><span class="inline-block text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-black">Abgeschlossen</span></div>' : ''}
               </div>
             </div>
 
@@ -1096,32 +1189,14 @@
             </div>
           </div>
 
-          <!-- Aktionsleiste: Passt immer komplett ins Display ohne seitliches Scrollen -->
-          <div class="pt-3 border-t border-[#A499A7]/50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 w-full">
-            <div class="grid grid-cols-4 gap-1.5 flex-1 w-full sm:w-auto">
-              <button type="button" onclick="handleErfassenClick('${team.id}', '${team.seasonId}')" class="py-2 px-1 text-center rounded-xl bg-[#23548F] hover:bg-[#1a4270] text-white font-extrabold text-xs flex items-center justify-center border-2 border-[#23548F] touch-btn shadow-md">
-                <span>Erfassen</span>
-              </button>
-              <a href="dashboard-charts.html?team=${team.id}&season=${team.seasonId}" onclick="selectActiveTeam('${team.id}', '${team.seasonId}')" class="py-2 px-1 text-center rounded-xl bg-white hover:bg-slate-50 text-[#23548F] text-xs font-bold border-2 border-[#23548F] touch-btn shadow-sm flex items-center justify-center">
-                <span>Diagramme</span>
-              </a>
-              <a href="awards-rankings.html?team=${team.id}&season=${team.seasonId}" onclick="selectActiveTeam('${team.id}', '${team.seasonId}')" class="py-2 px-1 text-center rounded-xl bg-[#E8C543] hover:bg-[#d8b535] text-slate-950 text-xs font-bold border-2 border-[#cfae2e] touch-btn shadow-sm flex items-center justify-center">
-                <span>Awards</span>
-              </a>
-              <a href="pdf-report.html?team=${team.id}&season=${team.seasonId}" onclick="selectActiveTeam('${team.id}', '${team.seasonId}')" class="py-2 px-1 text-center rounded-xl bg-[#3E8370] hover:bg-[#326a5b] text-white text-xs font-bold border-2 border-[#3E8370] touch-btn shadow-sm flex items-center justify-center">
-                <span>PDF</span>
-              </a>
-            </div>
-
-            <!-- Verwaltung & Löschen -->
-            <div class="grid grid-cols-2 sm:flex items-center gap-1.5 w-full sm:w-auto justify-end">
-              <button type="button" onclick="openAssignSquadModal('${team.id}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border-2 border-[#A499A7] touch-btn shadow-sm text-center">
-                <span>Kader</span>
-              </button>
-              <button type="button" onclick="deleteTeamPrompt('${team.id}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-rose-50 text-[#DE4341] border-2 border-[#DE4341] touch-btn text-xs font-bold shadow-sm text-center">
-                <span>Löschen</span>
-              </button>
-            </div>
+          <!-- Aktionsleiste: Zwei große Hauptbuttons (Erfassen & Diagramme) -->
+          <div class="pt-3 border-t border-[#A499A7]/50 grid grid-cols-2 gap-2.5 w-full">
+            <button type="button" onclick="handleErfassenClick('${team.id}', '${team.seasonId}')" class="py-3 px-3 text-center rounded-xl bg-[#23548F] hover:bg-[#1a4270] text-white font-black text-sm flex items-center justify-center border-2 border-[#23548F] touch-btn shadow-md">
+              <span>Erfassen</span>
+            </button>
+            <a href="dashboard-charts.html?team=${team.id}&season=${team.seasonId}" onclick="selectActiveTeam('${team.id}', '${team.seasonId}')" class="py-3 px-3 text-center rounded-xl bg-white hover:bg-slate-50 text-[#23548F] text-sm font-black border-2 border-[#23548F] touch-btn shadow-sm flex items-center justify-center">
+              <span>Diagramme</span>
+            </a>
           </div>
         `;
 
@@ -2192,18 +2267,7 @@
     }
 
     function deletePlayerFromManagedTeam(playerId) {
-      const player = appState.players.find(p => p.id === playerId);
-      const pName = player ? player.name : 'Spieler';
-      if (!confirm(`Möchtest du "${pName}" wirklich aus dem System löschen?`)) return;
-
-      appState.players = appState.players.filter(p => p.id !== playerId);
-      appState.teams.forEach(t => {
-        if (t.playerIds) t.playerIds = t.playerIds.filter(id => id !== playerId);
-      });
-      saveState();
-      const team = appState.teams.find(t => t.id === managedTeamId);
-      if (team) renderManagedTeamPlayers(team);
-      updateCounters();
+      openDeletePlayerPasswordModal(playerId);
     }
 
     function addNewPlayerToManagedTeam() {
@@ -2599,13 +2663,79 @@
       render();
     }
 
-    function deleteCatalogPlayer(id) {
-      appState.players = appState.players.filter(p => p.id !== id);
-      newTeamAssignedPlayers = newTeamAssignedPlayers.filter(p => p.id !== id);
+    let pendingDeletePlayerId = null;
+
+    function openDeletePlayerPasswordModal(playerId) {
+      const player = appState.players.find(p => p.id === playerId);
+      if (!player) return;
+      pendingDeletePlayerId = playerId;
+      const cleanName = (player.name || 'Spieler').replace(/\s*\([^)]*\)/g, '').trim();
+      const nameEl = document.getElementById('deletePlayerTargetName');
+      const pwInput = document.getElementById('deletePlayerPasswordInput');
+      const errEl = document.getElementById('deletePlayerError');
+      if (nameEl) nameEl.textContent = `"${cleanName}"`;
+      if (pwInput) {
+        pwInput.value = '';
+        pwInput.classList.remove('border-red-500');
+      }
+      if (errEl) errEl.classList.add('hidden');
+      openModal('modalDeletePlayerPassword');
+      setTimeout(() => { if (pwInput) pwInput.focus(); }, 150);
+    }
+
+    function confirmDeletePlayerWithPassword() {
+      if (!pendingDeletePlayerId) return;
+      const player = appState.players.find(p => p.id === pendingDeletePlayerId);
+      if (!player) {
+        closeModal('modalDeletePlayerPassword');
+        pendingDeletePlayerId = null;
+        return;
+      }
+
+      const pwInput = document.getElementById('deletePlayerPasswordInput');
+      const errEl = document.getElementById('deletePlayerError');
+      const entered = pwInput ? pwInput.value.trim() : '';
+
+      const expectedPlayerPw = (typeof getTrainingPlayerPassword === 'function')
+        ? getTrainingPlayerPassword(player)
+        : String(player.trainingPassword || player.password || '');
+
+      const isPlayerPwMatch = expectedPlayerPw && entered.toLowerCase() === expectedPlayerPw.toLowerCase();
+      const isSuperAdminMatch = entered.toLowerCase() === 'supermarius' || entered === 'SuperMarius';
+
+      if (!entered || (!isPlayerPwMatch && !isSuperAdminMatch)) {
+        if (errEl) errEl.classList.remove('hidden');
+        if (pwInput) {
+          pwInput.classList.add('border-red-500');
+          pwInput.focus();
+        }
+        return;
+      }
+
+      const delId = pendingDeletePlayerId;
+      pendingDeletePlayerId = null;
+      appState.deletedPlayerIds = appState.deletedPlayerIds || [];
+      if (!appState.deletedPlayerIds.includes(delId)) {
+        appState.deletedPlayerIds.push(delId);
+      }
+      appState.players = appState.players.filter(p => p.id !== delId);
+      appState.teams.forEach(t => {
+        if (t.playerIds) t.playerIds = t.playerIds.filter(pid => pid !== delId);
+      });
+      newTeamAssignedPlayers = newTeamAssignedPlayers.filter(p => p.id !== delId);
+
       saveState();
+      closeModal('modalDeletePlayerPassword');
       renderCatalogLists();
       renderNewTeamSquadChips();
+      const mTeam = managedTeamId ? appState.teams.find(t => t.id === managedTeamId) : null;
+      if (mTeam) renderManagedTeamPlayers(mTeam);
       updateCounters();
+      render();
+    }
+
+    function deleteCatalogPlayer(id) {
+      openDeletePlayerPasswordModal(id);
     }
 
     // 6. MODAL UTILS
@@ -2718,3 +2848,6 @@
   </script>
 </body>
 </html>
+
+
+

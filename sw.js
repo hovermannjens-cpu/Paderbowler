@@ -1,5 +1,5 @@
 // Paderbowler Stats 2.0 - Service Worker für PWA Offline & Installation
-const CACHE_NAME = 'paderbowler-stats-v48';
+const CACHE_NAME = 'paderbowler-stats-v47';
 const ASSETS = [
   './index.html',
   './training.html',
@@ -10,7 +10,6 @@ const ASSETS = [
   './shared-stats.js',
   './manifest.json',
   './app-logo.png',
-  './intro-video.mov',
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
@@ -39,8 +38,8 @@ self.addEventListener('activate', event => {
 
 // Network-First Strategie: Immer die neueste Version von GitHub laden wenn online, Fallback auf Cache wenn offline
 self.addEventListener('fetch', event => {
-  // Externe Requests (Firebase, Google Fonts, CDNs) sowie Range-Requests (z.B. iOS Video) nicht abfangen
-  if (!event.request.url.startsWith(self.location.origin) || event.request.headers.get('range')) {
+  // Externe Requests (Firebase, Google Fonts, CDNs) nicht abfangen
+  if (!event.request.url.startsWith(self.location.origin)) {
     return;
   }
 

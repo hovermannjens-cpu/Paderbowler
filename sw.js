@@ -1,56 +1,54 @@
-// Paderbowler Stats 2.0 - Service Worker für PWA Offline & Installation
-const CACHE_NAME = 'paderbowler-stats-v47';
-const ASSETS = [
+const CACHE_NAME = 'jdg-pwa-shell-v4';
+const SHELL_ASSETS = [
+  './',
   './index.html',
-  './training.html',
-  './matchday-input.html',
-  './dashboard-charts.html',
-  './awards-rankings.html',
-  './pdf-report.html',
-  './shared-stats.js',
-  './manifest.json',
-  './app-logo.png',
-  './apple-touch-icon.png',
-  './icon-192.png',
-  './icon-512.png',
-  './favicon.png'
+  './style.css',
+  './stats-engine.js',
+  './app.js',
+  './manifest.webmanifest',
+  './icons/jdg-logo.png'
 ];
 
-self.addEventListener('install', event => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS).catch(err => console.log('PWA cache prefetch note:', err));
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-self.addEventListener('activate', event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-      );
-    })
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Network-First Strategie: Immer die neueste Version von GitHub laden wenn online, Fallback auf Cache wenn offline
-self.addEventListener('fetch', event => {
-  // Externe Requests (Firebase, Google Fonts, CDNs) nicht abfangen
-  if (!event.request.url.startsWith(self.location.origin)) {
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET') return;
+
+  // Daten, Fotos & Firebase-Live-Stream immer frisch aus dem Netz holen
+  if (
+    url.pathname.includes('/data/') ||
+    url.pathname.includes('/photos/') ||
+    url.hostname.includes('firebasedatabase.app') ||
+    url.hostname.includes('firebaseio.com')
+  ) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
+    );
     return;
   }
 
+  // App Shell: Network-first mit Offline-Fallback
   event.respondWith(
     fetch(event.request)
-      .then(response => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+      .then((res) => {
+        if (res && res.ok && url.origin === self.location.origin) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
-        return response;
+        return res;
       })
       .catch(() => caches.match(event.request))
   );

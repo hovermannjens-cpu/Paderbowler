@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "Saison 2026/2027",
+    "isActive": true,
+    "createdAt": "2026-10-26 12:20:16",
+    "gamedays": [
+      {
+        "id": 6,
+        "seasonId": 1,
+        "name": "Spieltag November 26",
+        "date": "2026-11-28",
+        "createdAt": "2026-11-28 09:48:39"
+      }
+    ]
+  }
+]

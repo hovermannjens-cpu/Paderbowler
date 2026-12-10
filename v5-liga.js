@@ -1016,18 +1016,18 @@
       lState.openTeamMenuId = null;
       if (!team) return true;
       openModal({
-        title: `Mannschaft löschen: ${team.name}`,
+        title: `Mannschaft löschen (Super-Admin): ${team.name}`,
         danger: true,
         bodyHtml: `
-          <p class="pb-muted">Bitte Lösch-Passwort (<code>12345</code> oder <code>SuperMarius</code>) eingeben:</p>
+          <p class="pb-muted">Bitte Super-Admin-Passwort eingeben:</p>
           <input type="password" id="v5-del-tpw" class="pb-input" placeholder="Passwort" />
           <div id="v5-del-terr" class="inline-error"></div>
         `,
         confirmText: 'Löschen',
         onConfirm: () => {
           const pw = (document.getElementById('v5-del-tpw')?.value || '').trim();
-          if (pw !== '12345' && pw.toLowerCase() !== 'supermarius') {
-            document.getElementById('v5-del-terr').textContent = 'Falsches Passwort!';
+          if (pw.toLowerCase() !== 'supermarius') {
+            document.getElementById('v5-del-terr').textContent = 'Falsches Super-Admin-Passwort!';
             return;
           }
           appState.deletedTeamIds = appState.deletedTeamIds || [];

@@ -1,11 +1,11 @@
 {
-  "name": "Paderbowler Stats 2.0",
-  "short_name": "Paderbowler",
-  "description": "Bowling Spieltags- und Saisonverwaltung für Pader-Bowler 06",
+  "name": "PaderBowler v5",
+  "short_name": "PaderBowler v5",
+  "description": "Bowling Trainings-Center und Ligaverwaltung für Pader-Bowler 06 e.V.",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#E4D7CF",
-  "theme_color": "#23548F",
+  "background_color": "#141821",
+  "theme_color": "#141821",
   "orientation": "portrait-primary",
   "icons": [
     {

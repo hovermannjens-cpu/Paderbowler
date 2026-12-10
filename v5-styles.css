@@ -743,15 +743,17 @@ html[data-theme="light"] .kpi-tile.highlight {
   overflow-x: auto;
   padding-bottom: 6px;
 }
-.a4-sheet {
-  background: #ffffff;
-  color: #000000;
+.a4-sheet,
+html.dark .a4-sheet,
+html.dark .a4-sheet.a4-page {
+  background: #ffffff !important;
+  color: #000000 !important;
   min-width: 620px;
   max-width: 800px;
   margin: 0 auto;
   border-radius: 8px;
   padding: 24px;
-  border: 2px solid #1e293b;
+  border: 2px solid #1e293b !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 .a4-header-band {
@@ -759,14 +761,15 @@ html[data-theme="light"] .kpi-tile.highlight {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  border-bottom: 3px solid #0f172a;
+  border-bottom: 3px solid #0f172a !important;
   padding-bottom: 12px;
   margin-bottom: 14px;
 }
-.a4-sub {
+.a4-sub,
+html.dark .a4-sheet .a4-sub {
   font-size: 0.78rem;
   font-weight: 900;
-  color: #1e3a5f;
+  color: #1e3a5f !important;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -776,61 +779,97 @@ html[data-theme="light"] .kpi-tile.highlight {
   gap: 8px;
   margin-bottom: 14px;
 }
-.a4-meta-box {
-  background: #f1f5f9;
-  border: 1.5px solid #334155;
+.a4-meta-box,
+html.dark .a4-sheet .a4-meta-box {
+  background: #f1f5f9 !important;
+  border: 1.5px solid #334155 !important;
   border-radius: 6px;
   padding: 7px 10px;
-  color: #000000;
+  color: #000000 !important;
 }
-.a4-meta-label {
+.a4-meta-label,
+html.dark .a4-sheet .a4-meta-label {
   font-size: 0.68rem;
   font-weight: 800;
-  color: #1e293b;
+  color: #1e293b !important;
   text-transform: uppercase;
 }
-.a4-meta-val {
+.a4-meta-val,
+html.dark .a4-sheet .a4-meta-val {
   font-size: 1rem;
   font-weight: 900;
-  color: #000000;
+  color: #000000 !important;
   margin-top: 2px;
 }
-.a4-table {
+.a4-table,
+html.dark .a4-sheet .a4-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.86rem;
   margin-top: 8px;
-  color: #000000;
+  color: #000000 !important;
+  background: #ffffff !important;
 }
-.a4-table th, .a4-table td {
-  border: 1px solid #475569;
+.a4-table th,
+.a4-table td,
+html.dark .a4-sheet .a4-table th,
+html.dark .a4-sheet .a4-table td {
+  border: 1px solid #475569 !important;
   padding: 7px 9px;
   text-align: right;
-  color: #000000;
+  color: #000000 !important;
+  background-color: #ffffff !important;
 }
-.a4-table th:first-child, .a4-table td:first-child { text-align: left; }
-.a4-table th {
-  background: #1e3a5f;
-  color: #ffffff;
-  border-color: #0f172a;
-  font-weight: 800;
+.a4-table th:first-child,
+.a4-table td:first-child,
+html.dark .a4-sheet .a4-table th:first-child,
+html.dark .a4-sheet .a4-table td:first-child { text-align: left; }
+.a4-table th,
+html.dark .a4-sheet .a4-table th {
+  background-color: #1e3a5f !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+  font-weight: 800 !important;
 }
-.a4-table tbody tr:nth-child(even) td { background: #f1f5f9; }
-.a4-table tbody tr.a4-sum-row td {
-  background: #dbeafe;
-  color: #0f172a;
-  font-weight: 900;
-  border-top: 2px solid #0f172a;
+.a4-table tbody tr:nth-child(even) td,
+html.dark .a4-sheet .a4-table tbody tr:nth-child(even) td {
+  background-color: #f1f5f9 !important;
+  color: #000000 !important;
 }
-.a4-tally-box {
+html.dark .a4-sheet .a4-table tbody tr,
+html.dark .a4-sheet .a4-table tbody tr:nth-child(even),
+html.dark .a4-sheet .a4-table tbody tr:hover {
+  background-color: transparent !important;
+}
+html.dark .a4-sheet .a4-table tbody tr:hover td {
+  background-color: #ffffff !important;
+}
+html.dark .a4-sheet .a4-table tbody tr:nth-child(even):hover td {
+  background-color: #f1f5f9 !important;
+}
+.a4-table tbody tr.a4-sum-row td,
+html.dark .a4-sheet .a4-table tbody tr.a4-sum-row td,
+html.dark .a4-sheet .a4-table tbody tr.a4-sum-row:hover td {
+  background-color: #dbeafe !important;
+  color: #0f172a !important;
+  font-weight: 900 !important;
+  border-top: 2px solid #0f172a !important;
+}
+.a4-tally-box,
+html.dark .a4-sheet .a4-tally-box {
   margin-top: 14px;
   padding: 10px 12px;
-  background: #f8fafc;
-  border: 1.5px solid #1e293b;
+  background: #f8fafc !important;
+  border: 1.5px solid #1e293b !important;
   border-radius: 6px;
-  color: #000000;
+  color: #000000 !important;
   font-size: 0.84rem;
   line-height: 1.5;
+}
+html.dark .a4-sheet strong,
+html.dark .a4-sheet h2,
+html.dark .a4-sheet p {
+  color: #000000 !important;
 }
 
 /* ==========================================================================

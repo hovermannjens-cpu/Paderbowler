@@ -690,7 +690,7 @@
       </div>
 
       <div class="a4-scroll-wrap">
-        <div class="a4-sheet">
+        <div class="a4-sheet a4-page">
           <div class="a4-header-band">
             <div>
               <div class="a4-sub">Pader-Bowler 06 e.V. · Offizieller Spieltagsbericht</div>

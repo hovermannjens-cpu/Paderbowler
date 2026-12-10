@@ -1,5 +1,5 @@
 // PaderBowler v5 - Service Worker für SPA PWA Offline & Installation
-const CACHE_NAME = 'paderbowler-stats-v53';
+const CACHE_NAME = 'paderbowler-stats-v54';
 const ASSETS = [
   './index.html',
   './v5-styles.css',
